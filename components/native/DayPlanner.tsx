@@ -154,7 +154,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const dayStartMin = parseTime(dayStart) ?? 540;
   const dayEndMin = parseTime(dayEnd) ?? 720;
   const validDay = dayEndMin > dayStartMin;
-  const canPlan = tasks.length > 0 && validDay;
+  // A single filled task row already gives the planner something to schedule.
+  const rowDuration = durationMinutes(taskDuration);
+  const rowValid = taskTitle.trim().length > 0 && rowDuration !== null && isValidDuration(rowDuration);
+  const canPlan = validDay && (tasks.length > 0 || rowValid);
   const span = Math.max(dayEndMin - dayStartMin, 1);
 
   const addFixed = useCallback(() => {
@@ -231,17 +234,25 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
       setStatus(t.errorPlanNeedsTask);
       return;
     }
-    const result = buildPlan(dayStartMin, dayEndMin, fixed, tasks);
+    let nextTasks = tasks;
+    if (!tasks.length) {
+      // The visitor typed a task without pressing Add: take the row as it stands.
+      const priority = (Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3);
+      nextTasks = [{ id: nextId(), title: taskTitle.trim(), duration: rowDuration as number, priority }];
+      setTasks(nextTasks);
+    }
+    const result = buildPlan(dayStartMin, dayEndMin, fixed, nextTasks);
     setPlan(result);
     setState("success");
-    const fitted = tasks.length - result.unscheduled.length;
+    const fitted = nextTasks.length - result.unscheduled.length;
     setStatus(
       result.unscheduled.length
-        ? `${fitted} of ${tasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
-        : `All ${tasks.length} ${tasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
+        ? `${fitted} of ${nextTasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
+        : `All ${nextTasks.length} ${nextTasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
     );
     timelineRef.current?.scrollIntoView({ block: "nearest" });
-  }, [canPlan, dayStartMin, dayEndMin, fixed, tasks, t]);
+    persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+  }, [canPlan, dayStartMin, dayEndMin, fixed, tasks, t, taskTitle, taskDuration, taskPriority, rowDuration, date, dayStart, dayEnd, persist]);
 
   // Keyboard: a selected block moves by 15 minutes; Delete unschedules it.
   const onBlockKeyDown = useCallback(
@@ -376,7 +387,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
-    requestAnimationFrame(() => window.print());
+    window.print();
   }, [dayStart, dayEnd, t]);
 
   const printPlan = useCallback(() => {
@@ -413,7 +424,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
-    requestAnimationFrame(() => window.print());
+    window.print();
   }, [plan, date, dayStart, dayEnd, printBlank, t]);
 
   return (
@@ -438,6 +449,65 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               <label htmlFor="tbp-end">{t.dayEndLabel}</label>
               <input id="tbp-end" type="time" data-tool-input="tbend" value={dayEnd} onChange={(e) => setDayEnd(e.target.value)} onBlur={onDayWindowCommit} />
             </div>
+          </div>
+
+          <fieldset className="tbp-list">
+            <legend>{t.taskLegend}</legend>
+            <div className="tbp-row tbp-row-task">
+              <div className="tbp-field tbp-field-title">
+                <label htmlFor="tbp-task-title">{t.taskTitleLabel}</label>
+                <input id="tbp-task-title" type="text" data-tool-input="tasktitle" value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-task-duration">{t.taskDurationLabel}</label>
+                <input id="tbp-task-duration" type="number" min={5} max={480} step={5} data-tool-input="tbtaskduration" value={taskDuration} onChange={(e) => setTaskDuration(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-task-priority">{t.taskPriorityLabel}</label>
+                <select id="tbp-task-priority" data-tool-input="tbtaskpriority" value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>
+                  <option value="1">{t.priorityHigh}</option>
+                  <option value="2">{t.priorityMedium}</option>
+                  <option value="3">{t.priorityLow}</option>
+                </select>
+              </div>
+              <button type="button" className="tbp-add" onClick={addTask}>
+                {t.addTask}
+              </button>
+            </div>
+            {tasks.length ? (
+              <ul className="tbp-kept">
+                {tasks.map((task) => (
+                  <li key={task.id}>
+                    <span className={`tbp-tag tbp-tag-p${task.priority}`}>{priorityLabel(task.priority, t)}</span>
+                    <strong>{task.title}</strong>
+                    <span>{task.duration} min</span>
+                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveTask} onClick={() => removeTask(task.id)}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="tbp-empty">{t.taskEmpty}</p>
+            )}
+          </fieldset>
+
+
+          <div className="capability-actions">
+            <button
+              type="button"
+              className="tbp-primary"
+              data-jtbd-action="plan-day"
+              aria-disabled={!canPlan}
+              onClick={runPlan}
+            >
+              {canPlan ? t.planAction : t.planNotReady}
+            </button>
+            <button type="button" className="tbp-secondary" data-shipsite-example onClick={loadSample}>
+              {t.sampleLabel}
+            </button>
+            <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>
+            {!canPlan ? <p className="tbp-hint">{t.planHint}</p> : null}
           </div>
 
           <fieldset className="tbp-list">
@@ -486,62 +556,6 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             )}
           </fieldset>
 
-          <fieldset className="tbp-list">
-            <legend>{t.taskLegend}</legend>
-            <div className="tbp-row tbp-row-task">
-              <div className="tbp-field tbp-field-title">
-                <label htmlFor="tbp-task-title">{t.taskTitleLabel}</label>
-                <input id="tbp-task-title" type="text" data-tool-input="tasktitle" value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} />
-              </div>
-              <div className="tbp-field">
-                <label htmlFor="tbp-task-duration">{t.taskDurationLabel}</label>
-                <input id="tbp-task-duration" type="number" min={5} max={480} step={5} data-tool-input="tbtaskduration" value={taskDuration} onChange={(e) => setTaskDuration(e.target.value)} />
-              </div>
-              <div className="tbp-field">
-                <label htmlFor="tbp-task-priority">{t.taskPriorityLabel}</label>
-                <select id="tbp-task-priority" data-tool-input="tbtaskpriority" value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>
-                  <option value="1">{t.priorityHigh}</option>
-                  <option value="2">{t.priorityMedium}</option>
-                  <option value="3">{t.priorityLow}</option>
-                </select>
-              </div>
-              <button type="button" className="tbp-add" onClick={addTask}>
-                {t.addTask}
-              </button>
-            </div>
-            {tasks.length ? (
-              <ul className="tbp-kept">
-                {tasks.map((task) => (
-                  <li key={task.id}>
-                    <span className={`tbp-tag tbp-tag-p${task.priority}`}>{priorityLabel(task.priority, t)}</span>
-                    <strong>{task.title}</strong>
-                    <span>{task.duration} min</span>
-                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveTask} onClick={() => removeTask(task.id)}>
-                      ×
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="tbp-empty">{t.taskEmpty}</p>
-            )}
-          </fieldset>
-
-          <div className="capability-actions">
-            <button
-              type="button"
-              className="tbp-primary"
-              data-jtbd-action="plan-day"
-              aria-disabled={!canPlan}
-              onClick={runPlan}
-            >
-              {canPlan ? t.planAction : t.planNotReady}
-            </button>
-            <button type="button" className="tbp-secondary" onClick={loadSample}>
-              {t.sampleLabel}
-            </button>
-            {!canPlan ? <p className="tbp-hint">{t.planHint}</p> : null}
-          </div>
         </div>
 
         <div className="tbp-result" ref={timelineRef}>
@@ -635,15 +649,13 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
         </div>
       </div>
 
-      <div className="tbp-print-actions">
-        <button type="button" onClick={printBlank}>
-          {t.printBlank}
-        </button>
-        <button type="button" onClick={printPlan}>
-          {t.printPlan}
-        </button>
+      <div className="tbp-print-action" data-capability="print-day-plan" data-operation="print-day-plan" data-state="idle">
+        <div className="tbp-print-actions">
+          <button type="button" className="tbp-secondary" onClick={printBlank}>{t.printBlank}</button>
+          <button type="button" className="tbp-secondary" onClick={printPlan}>{t.printPlan}</button>
+        </div>
+        <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" aria-hidden="true" />
       </div>
-      <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" aria-hidden="true" />
       {restored ? <span className="tbp-sr">{t.syncSaveState}</span> : null}
     </div>
   );

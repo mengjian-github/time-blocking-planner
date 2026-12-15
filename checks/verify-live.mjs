@@ -96,8 +96,12 @@ async function coreFlow(page, tag) {
   ok(`${tag}: sample-day`, sampleBlocks >= 2, `${sampleBlocks} sample blocks`);
   // Print wiring: both sheets reach window.print.
   await page.evaluate(() => { window.__prints = 0; window.print = () => { window.__prints++; }; });
-  await page.click('.tbp-print-actions button >> nth=0');
-  await page.click('.tbp-print-actions button >> nth=1');
+  for (const nth of [0, 1]) {
+    const btn = page.locator('.tbp-print-actions button').nth(nth);
+    await btn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(120);
+    await btn.click();
+  }
   const prints = await page.evaluate(() => window.__prints);
   ok(`${tag}: print`, prints === 2, `window.print called ${prints}x`);
   // State persists across a reload.
@@ -136,6 +140,8 @@ if (BROWSER === "chromium") {
   // First screen holds the whole loop after a run.
   await page.goto(URL + "/", { waitUntil: "networkidle" });
   await planDay(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(100);
   const folds = await page.evaluate(() => {
     const ids = ['[data-tool-input="tasktitle"]', '[data-jtbd-action="plan-day"]', "[data-tool-output]", '[data-tool-output] [data-block-start]', ".tbp-print-actions"];
     return ids.map((s) => { const el = document.querySelector(s); return { s, bottom: el ? Math.round(el.getBoundingClientRect().bottom) : -1 }; });
@@ -148,16 +154,29 @@ if (BROWSER === "chromium") {
   await page.click('[data-shipsite-contact] button[type="submit"]');
   await page.waitForTimeout(2500);
   const cstatus = await page.locator('[data-shipsite-status]').textContent();
-  ok("contact-form", /stored|sent|received|thank/i.test(cstatus || ""), (cstatus || "").trim().slice(0, 80));
-  // Pricing: toggle switches the visible set, prices stay on the page.
+  ok("contact-form", /was stored|is stored/i.test(cstatus || ""), (cstatus || "").trim().slice(0, 80));
+  // Pricing: the native billing radios switch the visible plans and prices.
   await page.goto(URL + "/pricing/", { waitUntil: "networkidle" });
-  const toggle = page.locator('.ss-periods button, [role="tablist"] button, .plans-toggle button');
-  const hasToggle = await toggle.count();
-  if (hasToggle) {
-    await toggle.first().click();
-    await page.waitForTimeout(150);
+  const yearly = page.getByRole("radio", { name: "Yearly", exact: true });
+  const monthly = page.getByRole("radio", { name: "Monthly", exact: true });
+  // The kit's billing toggle is a segmented control: its radio inputs are the
+  // controls, and a visitor clicks the visible label that covers the input.
+  const yearLabel = page.locator('.ss-periods label', { hasText: 'Yearly' }).first();
+  const monthLabel = page.locator('.ss-periods label', { hasText: 'Monthly' }).first();
+  const hasToggle = (await yearLabel.count()) + (await monthLabel.count()) + (await yearly.count()) + (await monthly.count());
+  ok("pricing-toggle", (await yearly.count()) + (await monthly.count()) === 2, `${hasToggle} billing toggle controls`);
+  if (hasToggle === 4) {
+    await yearLabel.click();
+    await page.waitForTimeout(450);
+    const yearlyPlans = page.locator('.ss-plan[data-billing="year"]:visible');
+    const yearlyPrices = await yearlyPlans.locator('.ss-plan-amount').allTextContents();
+    ok("pricing-yearly-result", await yearlyPlans.count() === 2 && yearlyPrices.includes("$5") && yearlyPrices.includes("$8.33"), yearlyPrices.join(" | "));
+    await monthLabel.click();
+    await page.waitForTimeout(450);
+    const monthlyPlans = page.locator('.ss-plan[data-billing="month"]:visible');
+    const monthlyPrices = await monthlyPlans.locator('.ss-plan-amount').allTextContents();
+    ok("pricing-monthly-result", await monthlyPlans.count() === 2 && monthlyPrices.includes("$6") && monthlyPrices.includes("$10"), monthlyPrices.join(" | "));
   }
-  ok("pricing-toggle", hasToggle > 0, `${hasToggle} billing toggle buttons`);
   const prices = await page.locator('[class*="price" i]').count();
   ok("pricing-prices", prices >= 3, `${prices} price elements visible`);
   const freeLink = await page.locator('a[href="/"]').filter({ hasText: /planner|free/i }).count();

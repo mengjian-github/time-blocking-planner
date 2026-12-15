@@ -77,6 +77,7 @@ const primary = {
   contactStatusFailed: "That didn't go through. Check the fields and try again.",
   syncSaveState: "Saved in this browser",
   sampleLabel: "Try a sample day",
+  sampleCredit: "Sample day: a dentist appointment plus one report task, invented for this demo.",
   sampleDone: "Sample loaded — edit any block or add your own tasks.",
 } satisfies Record<string, string>;
 

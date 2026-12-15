@@ -37,13 +37,13 @@ async function rateLimit(env, key, limit, windowSeconds) {
   if (!env.DB) return;
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
-    "INSERT INTO rate_limits(bucket_key, window_start, count) VALUES (?1, ?2, 1) ON CONFLICT(bucket_key) DO UPDATE SET count = CASE WHEN rate_limits.window_start = window_start THEN rate_limits.count + 1 ELSE 1 END, window_start = window_start"
+    "INSERT INTO rate_limits(key, window_start, count) VALUES (?1, ?2, 1) ON CONFLICT(key, window_start) DO UPDATE SET count = CASE WHEN rate_limits.window_start = window_start THEN rate_limits.count + 1 ELSE 1 END, window_start = window_start"
   ).bind(key, now).run();
   // Recycle old windows lazily.
   if (Math.random() < 0.05) {
     await env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ?1").bind(now - 86400).run();
   }
-  const row = await env.DB.prepare("SELECT window_start, count FROM rate_limits WHERE bucket_key = ?1").bind(key).first();
+  const row = await env.DB.prepare("SELECT window_start, count FROM rate_limits WHERE key = ?1").bind(key).first();
   if (row && row.window_start === now && row.count > limit) throw { rate_limited: true, retry_after: windowSeconds };
 }
 

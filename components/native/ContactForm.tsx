@@ -23,8 +23,8 @@ export default function ContactForm() {
           message: String(data.get("message") ?? ""),
         }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) {
+      const body = (await res.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
+    if (res.ok && (body.stored || body.ok)) {
         setStatus("Your message was stored. The owner reads it and replies by email.");
         form.reset();
       } else {

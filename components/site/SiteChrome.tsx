@@ -44,7 +44,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
         ),
       }}
       actions={
-        <a className="ss-header-cta" href="/#planner">
+        <a className="ss-header-cta" href="/#plan">
           {t.headerAction}
         </a>
       }

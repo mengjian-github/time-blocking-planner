@@ -77,6 +77,20 @@
 @media (max-width: 860px) {
   .tbp-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .tbp-inputs { gap: 0.8rem; }
+  .tbp-list {
+    padding: 0.7rem 0.7rem 0.8rem;
+    gap: 0.45rem;
+  }
+  .tbp-row { gap: 0.45rem 0.6rem; }
+  /* The plan button stays reachable on a phone: it pins to the bottom of
+     the screen while the visitor works through the inputs above it. */
+  .tbp-primary {
+    position: sticky;
+    bottom: 0.7rem;
+    z-index: 6;
   }
 }
 .tbp-inputs {
@@ -129,7 +143,7 @@
 .tbp-list {
   border: 2px solid var(--line, #52717A);
   border-radius: var(--control-radius, 9px);
-  padding: 0.85rem 0.85rem 0.95rem;
+  padding: 0.65rem 0.75rem 0.75rem;
   margin: 0;
   display: flex;
   flex-direction: column;
