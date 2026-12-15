@@ -21,7 +21,7 @@ export default function PrintableTemplatePage({ content, config }: { content: an
             <DayPlanner ui={t} />
           </ToolFrame>
         </HeroTool>
-        <Sections sections={content.sections} faq={content.faq} faqSectionId="faq" />
+        <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="faq" />
         <Closing
           id="print"
           title={last?.title}

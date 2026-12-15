@@ -19,26 +19,26 @@
     {
       "id": "export-tool",
       "title": "Print a day in three steps",
-      "body": "The planner on this page does the scheduling for you. Drop your tasks into the task inbox with a rough time estimate for each, and it fits them into the free gaps around your fixed appointments and breaks.",
+      "body": "The planner on this page does the scheduling for you. Type each task into the task inbox with an estimate of how long it takes, add the fixed appointments and breaks, then press **Plan my day** — it fits the tasks into the free gaps in priority order and lays the whole day out on the timeline.",
       "steps": [
         {
-          "title": "Add your tasks",
-          "body": "Type each task into the task inbox with how long you think it will take. Anything fixed for the day, like a meeting, goes in as an appointment."
+          "title": "Add your tasks and fixed blocks",
+          "body": "Type a task with its estimate in minutes (5 to 480) and a priority from 1 — Highest to 5 — Lowest. A meeting, a dentist visit or a lunch break goes in as a fixed block with a start and end time."
         },
         {
           "title": "Check the timeline",
-          "body": "The planner lays the day out on a drag and drop timeline. Move a task with your mouse or edit it from the keyboard until the order feels right. Unscheduled tasks stay visible below, so nothing quietly disappears."
+          "body": "The planner draws the day on the timeline: fixed blocks in place, tasks fitted around them, and anything that does not fit listed under Unscheduled so nothing quietly disappears. Drag a task with the mouse, or edit its start time from the keyboard, until the order feels right."
         },
         {
           "title": "Print or save as PDF",
-          "body": "Press print. Your browser's print dialog opens for paper or a PDF file. The plan never touches a server, so it works on a plane or with the Wi-Fi off."
+          "body": "Press **Print day plan / PDF**. Your browser's own print dialog opens for paper or a PDF file. The plan is drawn on your device and handed straight to that dialog — it never touches a server, so it works on a plane or with the Wi-Fi off."
         }
       ]
     },
     {
       "id": "formats",
       "title": "What you can print",
-      "body": "Two sheets come off this page, and both are print-ready at standard paper sizes. Pick the one that matches how you plan.",
+      "body": "Two sheets come off this page, and both are print-ready at standard paper sizes. **Print blank template** gives you the empty day sheet with the hour lines already drawn; **Print day plan / PDF** prints the plan you built, exactly as arranged, including the unscheduled carry-over list.",
       "items": [
         {
           "title": "The blank template",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Your filled-in plan",
-          "body": "Everything you scheduled in the tool, printed as you arranged it: appointments in place, tasks in their blocks, and anything that did not fit listed so you can carry it over."
+          "body": "Everything you scheduled in the tool, printed as you arranged it: appointments in place, tasks in their blocks, and anything that did not fit listed under Unscheduled so you can carry it over."
         },
         {
           "title": "A PDF copy",
@@ -54,7 +54,7 @@
         },
         {
           "title": "Any paper you have",
-          "body": "Use the browser print dialog to choose the paper size and orientation your printer supports, whether that is A4, US Letter or another local size."
+          "body": "The browser print dialog chooses the paper size and orientation your printer supports, whether that is A4, US Letter or another local size."
         }
       ],
       "table": {
@@ -97,7 +97,7 @@
     {
       "id": "print-now",
       "title": "Print your day",
-      "body": "[Print my day](/printable-template/) and take the sheet with you."
+      "body": "Add a task above and press **Print day plan / PDF** to take today's sheet with you — or **Print blank template** for a clean sheet to fill in by hand."
     }
   ],
   "faq": [
@@ -111,7 +111,11 @@
     },
     {
       "question": "Can I type into the template before printing?",
-      "answer": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and print the result. The blank template is there for planning by hand."
+      "answer": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and press Print day plan / PDF. The blank template is there for planning by hand."
+    },
+    {
+      "question": "How long can a task estimate be?",
+      "answer": "Between 5 and 480 minutes. Anything outside that range is refused with a message so a mistyped estimate never silently breaks the plan."
     },
     {
       "question": "Does printing work on a phone or tablet?",

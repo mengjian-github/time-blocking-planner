@@ -115,12 +115,12 @@ export default function PricingPage({ content, config }: { content: any; config:
           </Section>
         ) : null}
         {trust ? (
-          <Section id={trust.id} title={trust.title}>
+          <Section id={trust.id} title={trust.title} className="ss-wide">
             <p>{inline(trust.body)}</p>
           </Section>
         ) : null}
         {faqSection && content.faq?.length ? (
-          <Section id={faqSection.id} title={faqSection.title}>
+          <Section id={faqSection.id} title={faqSection.title} className="ss-wide">
             <Faq
               items={content.faq.map((entry: any, i: number) => ({
                 key: `faq-${i}`,

@@ -34,8 +34,8 @@
           "body": "The planner fills the free blocks with your tasks in priority order. Anything that does not fit stays in the unscheduled list where you can see it, and you drag tasks to reshape the day by hand."
         },
         {
-          "title": "Run the day, then review the week",
-          "body": "Start the focus timer when a block begins. At the end of the week, the review compares your planned versus actual minutes task by task, so next week's estimates get sharper."
+          "title": "Fine-tune and keep it",
+          "body": "Drag any block to a new time, or press its arrow keys — each press moves it 15 minutes, and Delete lifts it back to the unscheduled list. Your plan saves itself in this browser as you work, so closing the tab loses nothing."
         }
       ]
     },
@@ -57,27 +57,27 @@
           "body": "Tasks are scheduled into real free time, and the ones that do not fit remain visible instead of being squeezed in silently."
         },
         {
-          "title": "Drag and drop timeline",
+          "title": "Drag-and-drop timeline",
           "body": "Move a block by dragging it, or edit times and tasks from the keyboard when you prefer not to reach for the mouse."
         },
         {
-          "title": "Focus timer",
-          "body": "One timer per time block keeps the block honest — when it ends, the block is done."
+          "title": "Keyboard editing",
+          "body": "Arrow keys move a block 15 minutes at a press and Delete unschedules it; block start times edit inline. A plan stays precise without ever touching the mouse."
         },
         {
-          "title": "Weekly planned vs actual review",
-          "body": "See where your estimates were off, which tasks never got time, and what to change next week."
+          "title": "Plans that stay saved",
+          "body": "Your plan saves automatically in this browser as you work, and a sample day shows you the whole flow before you type a word."
         }
       ]
     },
     {
       "id": "free-versus-paid",
       "title": "Free, with one paid extra",
-      "body": "The complete planner on this page is free: every task, estimate, timer, review and printed sheet, with no account and no usage cap. Subscription planners charge monthly for the same job — Sunsama's Pro plan is $20 a month [as priced on sunsama.com](https://sunsama.com/pricing), read 15 December 2026 — while this site makes its money only from an optional sync add-on you would switch on yourself.",
+      "body": "The complete planner on this page is free: every task, estimate, drag, keyboard edit and printed sheet, with no account and no usage cap. Subscription planners charge monthly for the same job — Sunsama's Pro plan is $20 a month [as priced on sunsama.com](https://sunsama.com/pricing), read 15 December 2026 — while this site makes its money only from an optional sync add-on you would switch on yourself.",
       "items": [
         {
           "title": "What free includes",
-          "body": "Planning, auto-fit, the focus timer, the weekly review, local history and printing or PDF export. Nothing on this page asks you to sign in."
+          "body": "Planning, auto-fit, drag-and-drop timing, keyboard edits, plans saved in this browser and printing or PDF export. Nothing on this page asks you to sign in."
         },
         {
           "title": "What sync adds, if you want it",
@@ -88,7 +88,7 @@
     {
       "id": "your-data",
       "title": "Your plans stay on your device",
-      "body": "Tasks, plans and reviews are saved in your browser's own storage on your device. After the first load the planner works with no network connection at all, and nothing you type is uploaded anywhere. A clear-data control removes everything in one step if you want a clean slate — the [privacy page](/privacy/) explains exactly what is and is not stored."
+      "body": "Tasks and plans are saved in your browser's own storage on your device. After the first load the planner works with no network connection at all, and nothing you type is uploaded anywhere. The [privacy page](/privacy/) explains exactly what is and is not stored."
     },
     {
       "id": "questions",
@@ -104,7 +104,7 @@
   "faq": [
     {
       "question": "Is this time blocking planner really free?",
-      "answer": "Yes. Planning, auto-fit, the focus timer, the weekly review, local history and printing all work free, with no account. The only paid product is an optional sync add-on for people who use more than one device."
+      "answer": "Yes. Planning, auto-fit, drag-and-drop timing, keyboard edits, plans saved in this browser and printing all work free, with no account. The only paid product is an optional sync add-on for people who use more than one device."
     },
     {
       "question": "Does it work offline?",
@@ -112,11 +112,11 @@
     },
     {
       "question": "Where are my tasks and plans stored?",
-      "answer": "In your browser's local storage on your own device. They are not uploaded, synced or read by anyone. Clearing the site's data from the planner removes them, which is why the clear-data control sits where you can find it."
+      "answer": "In your browser's local storage on your own device. They are not uploaded, synced or read by anyone. Clearing the site's data in your browser removes them."
     },
     {
       "question": "What happens to tasks that do not fit?",
-      "answer": "They stay in the unscheduled list, visible under your day plan. You can drag one into a later block, shrink its estimate, move it to tomorrow, or accept that today was too full — the point is that nothing disappears silently."
+      "answer": "They stay in the unscheduled list, visible under your day plan. You can drag one into a later slot, shrink its estimate, or accept that today was too full — the point is that nothing disappears silently."
     },
     {
       "question": "Can I print my daily plan?",
@@ -124,7 +124,7 @@
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes, in a mobile browser, with no app to install. Many people plan the day on a laptop in the morning and check the plan from their phone during the day."
+      "answer": "Yes, in a mobile browser: the same inbox, timeline and unscheduled list, sized for a thumb. Plans save in the browser, so the same device picks a plan back up where you left it."
     }
   ],
   "schema": {

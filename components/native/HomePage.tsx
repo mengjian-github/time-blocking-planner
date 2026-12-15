@@ -21,7 +21,7 @@ export default function HomePage({ content, config }: { content: any; config: an
             <DayPlanner ui={t} />
           </ToolFrame>
         </HeroTool>
-        <Sections sections={content.sections} faq={content.faq} faqSectionId="questions" />
+        <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
         <Closing
           id="start"
           title={last?.title}

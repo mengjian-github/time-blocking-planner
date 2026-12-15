@@ -129,18 +129,25 @@
 .tbp-list {
   border: 2px solid var(--line, #52717A);
   border-radius: var(--control-radius, 9px);
-  padding: 0.85rem;
+  padding: 0.85rem 0.85rem 0.95rem;
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   min-width: 0;
 }
+/* Reading sections that stand on the page's wide (feature) column: keep
+   them on the same left edge as the sections beside them, prose still
+   measure-limited. */
+.ss-section.ss-wide > .ss-container { grid-column: feature; max-inline-size: 68rem; }
+.ss-section.ss-wide > .ss-container p { max-inline-size: var(--ss-measure, 60ch); }
 .tbp-list legend {
   font-family: var(--font-display, inherit);
   font-weight: 700;
   font-size: 1.05rem;
   padding: 0 0.35rem;
+  /* Keep the legend's words off the box's top border edge. */
+  margin-block: 0.6rem 0.15rem;
 }
 .tbp-kept {
   list-style: none;
@@ -310,8 +317,9 @@
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
-.tbp-block.tbp-task { cursor: grab; }
+.tbp-block.tbp-task { cursor: grab; touch-action: none; }
 .tbp-block.tbp-task:focus-visible { outline: 3px solid var(--text, #17313A); outline-offset: 2px; }
+.tbp-block[data-dragging] { cursor: grabbing; touch-action: none; opacity: 0.85; z-index: 2; }
 .tbp-block.tbp-fixed { background: var(--text, #17313A); color: var(--surface, #FFFFFF); border-left-color: var(--text, #17313A); }
 .tbp-block.tbp-break { background: #E8EEF0; color: var(--muted, #435C65); border-left-color: var(--muted, #435C65); }
 .tbp-block-name {

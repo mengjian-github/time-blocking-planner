@@ -81,7 +81,7 @@ export function Sections({
   return (
     <>
       {sections.map((section) => (
-        <Section key={section.id} id={section.id} title={section.title}>
+        <Section key={section.id} id={section.id} title={section.title} className={faq && faqSectionId === section.id ? "ss-wide" : undefined}>
           {section.body ? <p>{inline(section.body)}</p> : null}
           {section.steps?.length ? (
             <Points

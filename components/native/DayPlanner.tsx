@@ -64,6 +64,62 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [restored, setRestored] = useState(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const printSheetRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ id: string; startY: number; start: number; minutesPerPx: number; duration: number; delta: number } | null>(null);
+  const [dragging, setDragging] = useState<{ id: string; px: number } | null>(null);
+
+  // Pointer drag: press a task block, drag it along the track, release to
+  // place it. Snap to 5 minutes; a spot that conflicts stays where it was.
+  function onBlockPointerDown(event: React.PointerEvent, block: PlannedBlock) {
+    if (block.kind !== "task") return;
+    if ((event.target as HTMLElement).closest("input")) return;
+    const track = trackRef.current;
+    if (!track || !plan) return;
+    const height = track.getBoundingClientRect().height;
+    dragRef.current = {
+      id: block.id,
+      startY: event.clientY,
+      start: block.start,
+      minutesPerPx: (dayEndMin - dayStartMin) / height,
+      duration: block.end - block.start,
+      delta: 0,
+    };
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  }
+
+  function onBlockPointerMove(event: React.PointerEvent) {
+    const d = dragRef.current;
+    const track = trackRef.current;
+    if (!d || !track || d.id !== (event.currentTarget as HTMLElement).dataset.blockId) return;
+    const height = track.getBoundingClientRect().height;
+    let delta = Math.round(((event.clientY - d.startY) * d.minutesPerPx) / 5) * 5;
+    if (d.start + delta < dayStartMin) delta = dayStartMin - d.start;
+    if (d.start + delta + d.duration > dayEndMin) delta = dayEndMin - d.duration - d.start;
+    d.delta = delta;
+    setDragging({ id: d.id, px: (delta / d.minutesPerPx) * height });
+  }
+
+  function onBlockPointerUp(event: React.PointerEvent, block: PlannedBlock) {
+    const d = dragRef.current;
+    dragRef.current = null;
+    setDragging(null);
+    if (block.kind !== "task") return;
+    if (!d || d.id !== block.id || !d.delta) return;
+    const target = d.start + d.delta;
+    if (placementConflict(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, target, block.end - block.start)) {
+      setState("error");
+      setStatus(`${block.name} doesn't fit at ${formatTime(target)}.`);
+      return;
+    }
+    const starts = new Map(
+      tasks.map((x) => [x.id, x.id === block.taskId ? target : undefined] as [string, number | undefined]).filter((entry) => entry[1] !== undefined) as Array<[string, number]>,
+    );
+    const result = settle(dayStartMin, dayEndMin, fixed, tasks, starts);
+    setPlan(result);
+    setState("success");
+    setStatus(`${block.name} sits at ${formatTime(target)}.`);
+    persist({ date, dayStart, dayEnd, fixed, tasks });
+  }
 
   // Bring back what this browser kept, after the inputs' opening values are set.
   useEffect(() => {
@@ -502,15 +558,25 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                     </span>
                   ))}
                 </div>
-                <div className="tbp-track">
+                <div className="tbp-track" ref={trackRef}>
                   {plan.blocks.map((block) => {
                     const top = ((block.start - dayStartMin) / span) * 100;
                     const height = ((block.end - block.start) / span) * 100;
+                    const dragOffset = dragging && dragging.id === block.id ? dragging.px : 0;
                     return (
                       <div
                         key={block.id}
+                        data-block-id={block.id}
+                        data-dragging={dragOffset ? "" : undefined}
+                        onPointerDown={(e) => onBlockPointerDown(e, block)}
+                        onPointerMove={onBlockPointerMove}
+                        onPointerUp={(e) => onBlockPointerUp(e, block)}
+                        onPointerCancel={() => {
+                          dragRef.current = null;
+                          setDragging(null);
+                        }}
                         className={`tbp-block tbp-${block.kind}${block.kind === "fixed" ? ` tbp-fixed-${block.fixedKind.toLowerCase()}` : ""}`}
-                        style={{ top: `${top}%`, height: `${height}%` }}
+                        style={{ top: `${top}%`, height: `${height}%`, transform: dragOffset ? `translateY(${dragOffset}px)` : undefined }}
                         tabIndex={block.kind === "task" ? 0 : undefined}
                         role={block.kind === "task" ? "button" : undefined}
                         onKeyDown={(e) => onBlockKeyDown(e, block)}
