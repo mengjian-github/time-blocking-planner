@@ -1,0 +1,16 @@
+{
+  "name": "Time Blocking Planner",
+  "short_name": "Time Blocking Planner",
+  "description": "Plan today in time blocks right in your browser. Add tasks with estimates, auto-fit them around appointments and breaks, and keep everything on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#70c4d8",
+  "theme_color": "#70c4d8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

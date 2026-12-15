@@ -1,0 +1,57 @@
+{
+  "title": "Terms of Use — Time Blocking Planner",
+  "description": "The plain terms for using Time Blocking Planner: what the service is, what you may do with it, and the limits of liability.",
+  "h1": "Terms of Use",
+  "heroText": "Plain terms for using this free planner and, if you buy one, its sync plans.",
+  "ctas": [
+    {
+      "label": "Back to the planner",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What this service is",
+      "body": "Time Blocking Planner is an independent, owner-run website that offers a free browser-based day planner and optional paid sync. The free planner runs on your device and stores your data there; you are responsible for your own backups of it unless you have sync turned on."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "Use the planner for planning your own work and life. Do not attempt to break the site, its payment flow or other visitors' use of it.",
+      "items": [
+        {
+          "title": "One person per subscription",
+          "body": "Sync plans are for one person's own devices, not a subscription shared across a team."
+        }
+      ]
+    },
+    {
+      "id": "billing-and-changes",
+      "title": "Billing and changes",
+      "body": "Paid plans renew until cancelled and are charged in US dollars. Refund requests are reviewed individually through the [contact page](/contact/); the [pricing page](/pricing/) explains cancellation.",
+      "items": [
+        {
+          "title": "Changes to these terms",
+          "body": "The site may update these terms or its plans. Material changes to a paid plan will be announced before they take effect."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "No warranty",
+      "body": "The planner is provided as is, as a scheduling aid rather than professional advice. To the extent the law allows, the site is not liable for missed appointments, lost plans or other losses that follow from using it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use — Time Blocking Planner",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Time Blocking Planner"
+    },
+    "url": "https://site.example/terms/"
+  }
+}

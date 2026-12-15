@@ -1,0 +1,157 @@
+{
+  "title": "Time Blocking Planner — Free, Offline, No Sign-Up",
+  "description": "Plan today in focused blocks around fixed appointments and breaks. Free, offline, no sign-up — your daily plan stays on your device.",
+  "h1": "Time Blocking Planner",
+  "heroText": "List today's tasks with rough time estimates, mark your meetings and breaks, and the planner fits everything into free blocks of the day on a draggable timeline. Work that does not fit stays visibly unscheduled, so you can cut scope instead of hoping. This time blocking planner runs in your browser: free, no sign-up, and it works offline once it has loaded.",
+  "ctas": [
+    {
+      "label": "Plan today",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Print a blank template",
+      "href": "/printable-template/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps take you from a loose task list to a day you can actually follow.",
+      "steps": [
+        {
+          "title": "Add your tasks",
+          "body": "Write the day's tasks into the inbox, one line each, with a time estimate. A rough guess at how long each task takes is enough — you can adjust it later."
+        },
+        {
+          "title": "Mark fixed appointments and breaks",
+          "body": "Give meetings, meals and short breaks their own fixed times. The planner treats them as walls it schedules around, never over."
+        },
+        {
+          "title": "Let it fit the day",
+          "body": "The planner fills the free blocks with your tasks in priority order. Anything that does not fit stays in the unscheduled list where you can see it, and you drag tasks to reshape the day by hand."
+        },
+        {
+          "title": "Run the day, then review the week",
+          "body": "Start the focus timer when a block begins. At the end of the week, the review compares your planned versus actual minutes task by task, so next week's estimates get sharper."
+        }
+      ]
+    },
+    {
+      "id": "tool-support",
+      "title": "What the planner does all day",
+      "body": "Everything below is part of the same page — no separate app to install, nothing to configure before your first plan.",
+      "items": [
+        {
+          "title": "A task inbox that holds estimates",
+          "body": "Park tomorrow's tasks in the inbox with their time estimates, then pull today's onto the timeline when you plan."
+        },
+        {
+          "title": "Fixed appointments stay put",
+          "body": "Once a meeting has a fixed time, the planner builds the rest of the daily plan around it."
+        },
+        {
+          "title": "Auto-fit with honest limits",
+          "body": "Tasks are scheduled into real free time, and the ones that do not fit remain visible instead of being squeezed in silently."
+        },
+        {
+          "title": "Drag and drop timeline",
+          "body": "Move a block by dragging it, or edit times and tasks from the keyboard when you prefer not to reach for the mouse."
+        },
+        {
+          "title": "Focus timer",
+          "body": "One timer per time block keeps the block honest — when it ends, the block is done."
+        },
+        {
+          "title": "Weekly planned vs actual review",
+          "body": "See where your estimates were off, which tasks never got time, and what to change next week."
+        }
+      ]
+    },
+    {
+      "id": "free-versus-paid",
+      "title": "Free, with one paid extra",
+      "body": "The complete planner on this page is free: every task, estimate, timer, review and printed sheet, with no account and no usage cap. Subscription planners charge monthly for the same job — Sunsama's Pro plan is $20 a month [as priced on sunsama.com](https://sunsama.com/pricing), read 15 December 2026 — while this site makes its money only from an optional sync add-on you would switch on yourself.",
+      "items": [
+        {
+          "title": "What free includes",
+          "body": "Planning, auto-fit, the focus timer, the weekly review, local history and printing or PDF export. Nothing on this page asks you to sign in."
+        },
+        {
+          "title": "What sync adds, if you want it",
+          "body": "Optional multi-device sync with automatic backup and a longer history, for people who plan on more than one device. It is a separate, opt-in purchase — see [pricing](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "your-data",
+      "title": "Your plans stay on your device",
+      "body": "Tasks, plans and reviews are saved in your browser's own storage on your device. After the first load the planner works with no network connection at all, and nothing you type is uploaded anywhere. A clear-data control removes everything in one step if you want a clean slate — the [privacy page](/privacy/) explains exactly what is and is not stored."
+    },
+    {
+      "id": "questions",
+      "title": "Common questions",
+      "body": "Short answers to what people ask before their first day plan. If yours is missing, [write to us](/contact/) and tell us what you were trying to do."
+    },
+    {
+      "id": "start-now",
+      "title": "Ready for today?",
+      "body": "Your day is a few estimates away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this time blocking planner really free?",
+      "answer": "Yes. Planning, auto-fit, the focus timer, the weekly review, local history and printing all work free, with no account. The only paid product is an optional sync add-on for people who use more than one device."
+    },
+    {
+      "question": "Does it work offline?",
+      "answer": "After the first load, yes. The planner runs entirely on your device, so you can plan on a plane or in a dead zone. If the connection drops mid-day, your plan and any edits keep working."
+    },
+    {
+      "question": "Where are my tasks and plans stored?",
+      "answer": "In your browser's local storage on your own device. They are not uploaded, synced or read by anyone. Clearing the site's data from the planner removes them, which is why the clear-data control sits where you can find it."
+    },
+    {
+      "question": "What happens to tasks that do not fit?",
+      "answer": "They stay in the unscheduled list, visible under your day plan. You can drag one into a later block, shrink its estimate, move it to tomorrow, or accept that today was too full — the point is that nothing disappears silently."
+    },
+    {
+      "question": "Can I print my daily plan?",
+      "answer": "Yes. One action renders your current plan as a print-ready sheet, so paper or PDF comes straight from your browser's print dialog. A blank version for planning by hand is on the [printable template](/printable-template/) page."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in a mobile browser, with no app to install. Many people plan the day on a laptop in the morning and check the plan from their phone during the day."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Time Blocking Planner — Free, Offline, No Sign-Up",
+        "url": "https://site.example/",
+        "description": "Plan today in focused blocks around fixed appointments and breaks. Free, offline, no sign-up — your daily plan stays on your device.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Time Blocking Planner"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Time Blocking Planner",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A free offline daily planner that fits prioritized tasks with time estimates into free blocks around fixed appointments and breaks, with a focus timer and weekly planned vs actual review."
+      }
+    ]
+  }
+}

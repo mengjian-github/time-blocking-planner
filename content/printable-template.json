@@ -1,0 +1,196 @@
+{
+  "title": "Free Printable Time Blocking Template — Print or PDF",
+  "description": "Print a blank time blocking template or your filled-in day plan on paper or as a PDF. Nothing leaves your device. Free, no sign-up.",
+  "h1": "Free Printable Time Blocking Template",
+  "heroText": "This page gives you a time blocking template already set up for printing: open it, lay out your day, and press print. You get a clean sheet on paper or a PDF copy, and nothing leaves your device. Need the full tool first? The [offline time blocking planner](/) is one click away.",
+  "ctas": [
+    {
+      "label": "Print my day",
+      "href": "/printable-template/",
+      "primary": true
+    },
+    {
+      "label": "See what's free",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "export-tool",
+      "title": "Print a day in three steps",
+      "body": "The planner on this page does the scheduling for you. Drop your tasks into the task inbox with a rough time estimate for each, and it fits them into the free gaps around your fixed appointments and breaks.",
+      "steps": [
+        {
+          "title": "Add your tasks",
+          "body": "Type each task into the task inbox with how long you think it will take. Anything fixed for the day, like a meeting, goes in as an appointment."
+        },
+        {
+          "title": "Check the timeline",
+          "body": "The planner lays the day out on a drag and drop timeline. Move a task with your mouse or edit it from the keyboard until the order feels right. Unscheduled tasks stay visible below, so nothing quietly disappears."
+        },
+        {
+          "title": "Print or save as PDF",
+          "body": "Press print. Your browser's print dialog opens for paper or a PDF file. The plan never touches a server, so it works on a plane or with the Wi-Fi off."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "What you can print",
+      "body": "Two sheets come off this page, and both are print-ready at standard paper sizes. Pick the one that matches how you plan.",
+      "items": [
+        {
+          "title": "The blank template",
+          "body": "An empty day sheet for planning on paper. Print several for the week and write appointments, tasks and breaks in by hand."
+        },
+        {
+          "title": "Your filled-in plan",
+          "body": "Everything you scheduled in the tool, printed as you arranged it: appointments in place, tasks in their blocks, and anything that did not fit listed so you can carry it over."
+        },
+        {
+          "title": "A PDF copy",
+          "body": "The same sheet saved as a PDF through your browser's print dialog, if you plan on a tablet or want a copy in your files."
+        },
+        {
+          "title": "Any paper you have",
+          "body": "Use the browser print dialog to choose the paper size and orientation your printer supports, whether that is A4, US Letter or another local size."
+        }
+      ],
+      "table": {
+        "caption": "Choosing between the two sheets",
+        "columns": [
+          "Sheet",
+          "Best for",
+          "Comes from"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Blank template",
+              "Planning on paper, one day at a time",
+              "Print with no tasks added"
+            ],
+            "status": "working",
+            "recordKey": "sheet-blank",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "Filled-in plan",
+              "Days you already scheduled in the tool",
+              "Print after laying out your tasks"
+            ],
+            "status": "working",
+            "recordKey": "sheet-filled",
+            "observedAt": "2026-12-15"
+          }
+        ],
+        "lastCheckedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Printing questions",
+      "body": "Short answers to what people ask before they print."
+    },
+    {
+      "id": "print-now",
+      "title": "Print your day",
+      "body": "[Print my day](/printable-template/) and take the sheet with you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the printable template really free?",
+      "answer": "Yes. The planner and every sheet it prints are free, with no sign-up and no limit on prints. The only paid thing on this site is optional sync between your own devices, which you never need to print."
+    },
+    {
+      "question": "Do I need an internet connection to print?",
+      "answer": "No, not after your first visit. The planner and its print output run entirely in your browser, so once the page has loaded you can plan and print with the network off."
+    },
+    {
+      "question": "Can I type into the template before printing?",
+      "answer": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and print the result. The blank template is there for planning by hand."
+    },
+    {
+      "question": "Does printing work on a phone or tablet?",
+      "answer": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles AirPrint and other mobile printing. For a consistent page, save a PDF and print from there."
+    },
+    {
+      "question": "Where does my plan go when I print it?",
+      "answer": "Nowhere. The sheet is drawn on your device and handed straight to your browser's print dialog; there is no upload and no stored copy online. The [privacy page](/privacy/) explains the same local-first approach."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Free Printable Time Blocking Template",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Time Blocking Planner"
+        },
+        "url": "https://site.example/printable-template/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Time Blocking Planner",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/printable-template/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the printable template really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The planner and every sheet it prints are free, with no sign-up and no limit on prints. The only paid thing on this site is optional sync between your own devices, which you never need to print."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an internet connection to print?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, not after your first visit. The planner and its print output run entirely in your browser, so once the page has loaded you can plan and print with the network off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I type into the template before printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and print the result. The blank template is there for planning by hand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does printing work on a phone or tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles AirPrint and other mobile printing. For a consistent page, save a PDF and print from there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my plan go when I print it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere. The sheet is drawn on your device and handed straight to your browser's print dialog; there is no upload and no stored copy online. The privacy page explains the same local-first approach."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

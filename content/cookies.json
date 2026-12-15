@@ -1,0 +1,43 @@
+{
+  "title": "Cookies — Time Blocking Planner Uses None",
+  "description": "Time Blocking Planner sets no tracking cookies and runs no analytics. Your daily plan, time estimates and weekly review notes stay on your own device.",
+  "h1": "No Cookies, No Tracking",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "Time Blocking Planner sets no cookies at all. There is no analytics script, no ad tracker and no sign-in session, because the planner runs entirely in your browser after the first load and nothing you type leaves the device."
+    },
+    {
+      "id": "where-your-plan-lives",
+      "title": "Where your plan lives",
+      "body": "Instead of a cookie, the planner keeps your daily plan, task list, time estimates and weekly review notes in your browser's local storage on your own device. That is why it works as an offline planner once it has loaded once, and why a blank [printable template](/printable-template/) you print works on paper just as well. No copy of it exists anywhere else."
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing your data",
+      "body": "You can erase everything the planner holds at any time: use the clear-data control in the planner, or clear your browser's site data for this domain. Both remove your plans and templates permanently and nothing needs to be deleted on a server, because there is no server copy."
+    },
+    {
+      "id": "paid-sync",
+      "title": "If you subscribe to sync",
+      "body": "Sync, the optional paid plan, is the one case where data leaves your device, encrypted, so your schedule follows you across your devices. What it stores and for how long is listed on the [pricing page](/pricing/), and the handling rules are in the [privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use Google Analytics or advertising cookies?",
+      "answer": "No. The site runs no analytics and no ad network, so it sets no cookies of any kind, first-party or third-party."
+    },
+    {
+      "question": "Can I use the planner to block my day on a plane or offline?",
+      "answer": "Yes. After the first load, the planner and your saved tasks are on your device, so you can plan and adjust your day with no connection."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

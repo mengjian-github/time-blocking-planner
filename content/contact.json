@@ -1,0 +1,53 @@
+{
+  "title": "Contact Time Blocking Planner",
+  "description": "Found a wrong result, want a feature, or have a billing question? Write through the form. No phone support or sales calls.",
+  "h1": "Contact Time Blocking Planner",
+  "heroText": "Write through the form on this page and the site's owner reads it. Include the details below so your message can be acted on.",
+  "ctas": [
+    {
+      "label": "Back to the planner",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Include the details that let the owner reproduce or resolve your message.",
+      "items": [
+        {
+          "title": "A wrong result",
+          "body": "Paste what you entered, what the planner produced and what you expected instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the task you were trying to finish and where the planner fell short."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Name the plan and give the approximate charge date; the [plan names and billing periods](/pricing/) are on the pricing page. Never send full card details."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say whether you mean local data or a synced copy; the [privacy explanation](/privacy/) describes both. Local deletion uses the planner's clear-data control; synced-copy deletion needs this form."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "This is an independent site run by its owner, so replies are not instant and there is no phone support. It cannot provide productivity consulting or support for other planning apps."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Time Blocking Planner",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Time Blocking Planner"
+    },
+    "url": "https://site.example/contact/"
+  }
+}

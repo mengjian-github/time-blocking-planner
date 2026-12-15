@@ -1,0 +1,38 @@
+{
+  "title": "Refunds & Cancellation — Time Blocking Planner",
+  "description": "How to cancel your Sync subscription and request a refund for Time Blocking Planner. Cancel any time and write to us through the contact form.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling your subscription",
+      "body": "You can cancel Sync at any time. Your plan then stays active until the end of the period you have already paid for, and it does not renew after that. The free planner, with its task inbox, time estimates and printable template, is unaffected: it stays free and stays on your device."
+    },
+    {
+      "id": "request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on the [contact page](/contact/). Include the email address you paid with, the date of the charge, and one line on what went wrong. We read every message and reply to it."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the money moves",
+      "body": "Payments are handled by Stripe, so a refund is returned to the card or payment method you paid with; Stripe processes it, and your bank decides how long the return takes. Refund handling follows our [terms of use](/terms/), and what the paid plans cost is on the [pricing page](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "If I cancel mid-month, do I lose access right away?",
+      "answer": "No. Your Sync plan runs to the end of the period you paid for. After that it simply stops renewing, and your locally saved plans are untouched."
+    },
+    {
+      "question": "What happens to my synced data when I cancel?",
+      "answer": "Your device already holds every plan, so nothing you made is lost. Cloud copies are kept only while your plan is active, per the terms on the pricing page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

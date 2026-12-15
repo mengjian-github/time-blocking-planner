@@ -1,0 +1,1652 @@
+{
+  "title": "Time Blocking Planner — Free, Offline, No Sign-Up",
+  "description": "Plan today in time blocks right in your browser. Add tasks with estimates, auto-fit them around appointments and breaks, and keep everything on your device.",
+  "brandName": "Time Blocking Planner",
+  "domain": "time-blocking-planner.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Time Blocking Planner — Free, Offline, No Sign-Up",
+      "description": "Plan today in focused blocks around fixed appointments and breaks. Free, offline, no sign-up — your daily plan stays on your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Planner",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "508bb8ab11ebd0296f930647bd79af0c0d21619971593efd09e77ff27ef49fd2",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:687105820e9c5f92aa38a7cfdcce3c0c983f11116039e6f38ec92cd155cf6058",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/printable-template/",
+      "contentKey": "printable-template",
+      "title": "Free Printable Time Blocking Template — Print or PDF",
+      "description": "Print a blank time blocking template or your filled-in day plan on paper or as a PDF. Nothing leaves your device. Free, no sign-up.",
+      "index": true,
+      "canonical": "/printable-template/",
+      "navLabel": "Template",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/printable-template/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c2cb84e6d57f7cb7093d4cebf3be598c293eb26e29ee9388f23d18a789d87658",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:669ae81aea1886f365d11b340e11de57bd7d567ca4de6799ad222f23b7300050",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Time Blocking Planner Is Free",
+      "description": "Time Blocking Planner is free, offline and needs no account. Optional Sync plans add encrypted multi-device sync and backups.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "00a1e64e07a9caa0fb98abbf67ae44c9a43c4c0d09fbdac9c6779aaa4bfacea7",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:446d618ce266f79a90bb6ba371ed8f047f143950271f71a6b7e6d97f0b974871",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy — Your Plans Stay on Your Device",
+      "description": "The free Time Blocking Planner keeps tasks and plans in your browser, with no account, uploads or tracking. Optional sync is off unless you opt in.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cc7eab74440cf0e8d46b59fa3684b75342c143926d65c64c774bf143286efe2d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e01b189bcd0ee63b018e3c5391ab3fb3cdcf2ed5c93c747078fa0a1f12af9c71",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Time Blocking Planner",
+      "description": "Found a wrong result, want a feature, or have a billing question? Write through the form. No phone support or sales calls.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "733b22f425c44f9a79750a22a81277ef1600da8470467493c61a6325e4c4da63",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2757fb7e7f6322d9ca32366e56b783269531e3e14e8690d68008eb0eea998a5d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Time Blocking Planner",
+      "description": "The plain terms for using Time Blocking Planner: what the service is, what you may do with it, and the limits of liability.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "45f7add726ab4bf130b93eb7e06a04ba6a86ef39388e6b8f01ae5281df6f5e83",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b364db2202f066fe02ac13a92980c1821b64deb925cdfe184573eeb895bcd6c6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Time Blocking Planner Uses None",
+      "description": "Time Blocking Planner sets no tracking cookies and runs no analytics. Your daily plan, time estimates and weekly review notes stay on your own device.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Time Blocking Planner Uses None",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "22076453853b079ff5d1388a8bce8512b992863196c5422e3e959e7e51a24bdf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:26c282224d592ccabe064cb57c5df93dd224c71cc92917e929c0e6bdc260a0f5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds & Cancellation — Time Blocking Planner",
+      "description": "How to cancel your Sync subscription and request a refund for Time Blocking Planner. Cancel any time and write to us through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds & Cancellation — Time Blocking Planner",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bfc6a341e79e9cb46b87c5f90ba53efde3f317a0062ba09ce117ba221850680d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8abbcf3560b08341738981300ff49bcfa942aa594ee84526fe98bbcfc9e613da",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Template",
+      "href": "/printable-template/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#70c4d8",
+    "surface": "#ffffff",
+    "text": "#17313a",
+    "accent": "#084e5c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "tool-support",
+      "free-versus-paid",
+      "your-data",
+      "questions",
+      "start-now"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.333,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 76,
+    "maxWidth": 1240,
+    "colors": {
+      "background": "#70c4d8",
+      "surface": "#ffffff",
+      "text": "#17313a",
+      "accent": "#084e5c",
+      "secondary": "#ddf2f2",
+      "gradient": {
+        "angle": 150,
+        "from": "#64b6c9",
+        "to": "#51a1b3"
+      },
+      "font": "'Work Sans', Arial, sans-serif",
+      "headingFont": "'Darker Grotesque', 'Arial Narrow', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "toast": "",
+      "timeline": "",
+      "dataGrid": "",
+      "cards": "",
+      "table": "",
+      "faq": "",
+      "form": "",
+      "primary": "",
+      "secondary": "",
+      "media": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.05,
+        "section": 1.12
+      },
+      "displayFloorBoost": 1.08,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.2,0.8,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Whatever doesn’t fit stays visible.",
+      "lede": "Add tasks and fixed times; get a realistic day you can adjust, print and keep offline."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "左侧空档标记与站名，Template、Pricing、Contact 以约 30px 成组紧随，右端 Plan toda"
+        },
+        {
+          "type": "stack",
+          "variant": "日光蓝首屏色场",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "仅一行冻结工具题名，无导语、徽章或图片"
+            },
+            {
+              "type": "group",
+              "variant": "单一白色单日工作台，所有输入、结果与导出都在同一个可见边界内",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "任务输入优先的自动排程工作台，固定事项和高级设置按需展开",
+                  "capability": "day-planner",
+                  "motion": "结果块只在真实排程后以短距离平移和淡入进入空档"
+                },
+                {
+                  "type": "tool",
+                  "variant": "同一工作台内的打印与空白模板动作，不形成第二个输入面板",
+                  "capability": "print-day-plan"
+                },
+                {
+                  "type": "toast",
+                  "variant": "工作台底部一行 role=status 活文本，报告本地排程、溢出、打印或错误，不做胶囊",
+                  "label": "Add a task with an estimate to begin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "source": "how-it-works",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "timeline",
+                  "variant": "四个形成步骤共享一条真实空档刻度，不用零填充编号",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "media",
+                  "variant": "窄幅原创空档图作为刻度带的延伸，图注在下方",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "source": "tool-support",
+          "children": [
+            {
+              "type": "dataGrid",
+              "variant": "从 Inbox 到 Weekly review 的六项能力地图，每行写能力名和真实功能，不使用图标砖",
+              "source": "tool-support",
+              "span": 12,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "source": "free-versus-paid",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "free-versus-paid",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "两条本地核心与可选同步的定义行，价格只在冻结文案自己的位置出现一次",
+                  "source": "free-versus-paid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "source": "your-data",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "your-data"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "三条无计数的本地存储事实，文字完整换行",
+                  "source": "your-data",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "source": "questions",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "questions",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "问上答下的单列折叠，无框无底色",
+                  "source": "questions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "只回到本页工具的收尾",
+          "source": "start-now",
+          "children": [
+            {
+              "type": "prose",
+              "source": "start-now"
+            },
+            {
+              "type": "actions",
+              "variant": "唯一下划线工具动词 Plan today，href=#tool，可点区至少 44px",
+              "source": "start-now"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/printable-template/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "同一日光蓝工具色场",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行冻结打印模板题名"
+              },
+              {
+                "type": "group",
+                "variant": "同一白色工作台，打印预设而非第二套工具",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "可选择先填任务的同一排程器，控件与首页一致",
+                    "capability": "day-planner"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "空白模板为初始主要动作；存在真实计划时打印当日计划成为主要动作",
+                    "capability": "print-day-plan"
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "一行打印 sheet 与浏览器对话框状态",
+                    "label": "Print a blank sheet or fill your day first."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "export-tool",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "export-tool",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "timeline",
+                    "variant": "空白、填计划、打印或存 PDF 的真实顺序",
+                    "source": "export-tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "formats",
+            "children": [
+              {
+                "type": "table",
+                "variant": "真实格式对照，数字 tabular，窄屏为带标签行卡",
+                "source": "formats",
+                "span": 7,
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "纸张与 PDF 使用说明定义行",
+                    "source": "formats"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "faq",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "faq"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "问上答下单列折叠",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "print-now",
+            "children": [
+              {
+                "type": "prose",
+                "source": "print-now"
+              },
+              {
+                "type": "actions",
+                "variant": "唯一下划线 Print or save your day plan，href=#tool",
+                "source": "print-now"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Pricing，无促销横幅"
+          },
+          {
+            "type": "group",
+            "variant": "一个 Plans 周期容器包裹 Free、Sync、Sync Plus 三档，Sync 以 8px 湖青顶脊与唯一实心购",
+            "source": "plans",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三档同屏价格卡；年付显示折合月价、节省比例与 billed yearly，价格每档只说一次",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "comparison",
+            "children": [
+              {
+                "type": "table",
+                "variant": "冻结比较表，Sync 推荐列浅青底，手机为带标签行卡",
+                "source": "comparison",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "短信任说明与冻结法律链接，不做徽章墙",
+            "source": "trust",
+            "children": [
+              {
+                "type": "prose",
+                "source": "trust"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "faq",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "faq"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "问上答下单列折叠",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Contact"
+          },
+          {
+            "type": "row",
+            "source": "what-to-write",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "what-we-cannot-help",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-cannot-help"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Privacy"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "stored-locally"
+              },
+              {
+                "type": "prose",
+                "source": "no-tracking"
+              },
+              {
+                "type": "prose",
+                "source": "sync-exception"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Terms"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "billing-and-changes"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Cookies"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-set"
+              },
+              {
+                "type": "prose",
+                "source": "where-your-plan-lives"
+              },
+              {
+                "type": "prose",
+                "source": "clearing"
+              },
+              {
+                "type": "prose",
+                "source": "paid-sync"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行 Refunds & cancellation"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cancel"
+              },
+              {
+                "type": "prose",
+                "source": "request"
+              },
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "左侧空档标记与站名，Template、Pricing、Contact 以约 30px 成组紧随，右端 Plan toda"
+          },
+          {
+            "type": "stack",
+            "variant": "日光蓝首屏色场",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "仅一行冻结工具题名，无导语、徽章或图片"
+              },
+              {
+                "type": "group",
+                "variant": "单一白色单日工作台，所有输入、结果与导出都在同一个可见边界内",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "任务输入优先的自动排程工作台，固定事项和高级设置按需展开",
+                    "capability": "day-planner",
+                    "motion": "结果块只在真实排程后以短距离平移和淡入进入空档"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "同一工作台内的打印与空白模板动作，不形成第二个输入面板",
+                    "capability": "print-day-plan"
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "工作台底部一行 role=status 活文本，报告本地排程、溢出、打印或错误，不做胶囊",
+                    "label": "Add a task with an estimate to begin."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "how-it-works",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "timeline",
+                    "variant": "四个形成步骤共享一条真实空档刻度，不用零填充编号",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "窄幅原创空档图作为刻度带的延伸，图注在下方",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "tool-support",
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "从 Inbox 到 Weekly review 的六项能力地图，每行写能力名和真实功能，不使用图标砖",
+                "source": "tool-support",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "free-versus-paid",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "free-versus-paid",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "两条本地核心与可选同步的定义行，价格只在冻结文案自己的位置出现一次",
+                    "source": "free-versus-paid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "your-data",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "your-data"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "三条无计数的本地存储事实，文字完整换行",
+                    "source": "your-data",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "questions",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "questions",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "问上答下的单列折叠，无框无底色",
+                    "source": "questions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "只回到本页工具的收尾",
+            "source": "start-now",
+            "children": [
+              {
+                "type": "prose",
+                "source": "start-now"
+              },
+              {
+                "type": "actions",
+                "variant": "唯一下划线工具动词 Plan today，href=#tool，可点区至少 44px",
+                "source": "start-now"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "day-planner",
+      "title": "Auto-fit day planner",
+      "jtbd": "Auto-fits a prioritized task list with time estimates into free blocks of the day around fixed appointments and breaks, on a draggable, keyboard-editable timeline; tasks that do not fit stay visibly unscheduled.",
+      "inputs": [
+        {
+          "id": "tbdate",
+          "kind": "text",
+          "label": "Plan date",
+          "required": true
+        },
+        {
+          "id": "tbstart",
+          "kind": "text",
+          "label": "Day starts",
+          "required": true
+        },
+        {
+          "id": "tbend",
+          "kind": "text",
+          "label": "Day ends",
+          "required": true
+        },
+        {
+          "id": "tasktitle",
+          "kind": "text",
+          "label": "Task",
+          "placeholder": "e.g. Write report",
+          "required": true
+        },
+        {
+          "id": "tbtaskduration",
+          "kind": "number",
+          "label": "Estimate (minutes)",
+          "required": true
+        },
+        {
+          "id": "tbtaskpriority",
+          "kind": "select",
+          "label": "Priority",
+          "required": true,
+          "options": [
+            {
+              "value": "1",
+              "label": "1 — Highest"
+            },
+            {
+              "value": "2",
+              "label": "High"
+            },
+            {
+              "value": "3",
+              "label": "Medium"
+            },
+            {
+              "value": "4",
+              "label": "Low"
+            },
+            {
+              "value": "5",
+              "label": "Lowest"
+            }
+          ]
+        },
+        {
+          "id": "fixedtitle",
+          "kind": "text",
+          "label": "Fixed block",
+          "placeholder": "e.g. Dentist"
+        },
+        {
+          "id": "tbfixedtype",
+          "kind": "select",
+          "label": "Fixed block type",
+          "options": [
+            {
+              "value": "Appointment",
+              "label": "Appointment"
+            },
+            {
+              "value": "Break",
+              "label": "Break"
+            }
+          ]
+        },
+        {
+          "id": "tbfixedstart",
+          "kind": "text",
+          "label": "Fixed starts"
+        },
+        {
+          "id": "tbfixedend",
+          "kind": "text",
+          "label": "Fixed ends"
+        }
+      ],
+      "output": {
+        "label": "Your fitted day",
+        "description": "The #tool-output region contains a 24-hour day strip with HH:mm times, fixed appointments and breaks, prioritized task blocks, a visible Unscheduled list, and a planned-time summary. Task blocks expos"
+      },
+      "acceptance": [
+        {
+          "id": "fits-around-fixed",
+          "given": {
+            "tbdate": "2026-12-16",
+            "tbstart": "09:00",
+            "tbend": "12:00",
+            "tasktitle": "Write report",
+            "tbtaskduration": "60",
+            "tbtaskpriority": "1",
+            "fixedtitle": "Dentist",
+            "tbfixedtype": "Appointment",
+            "tbfixedstart": "10:00",
+            "tbfixedend": "11:00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "09:00"
+            },
+            {
+              "kind": "contains",
+              "value": "10:00"
+            },
+            {
+              "kind": "contains",
+              "value": "Write report"
+            },
+            {
+              "kind": "contains",
+              "value": "Dentist"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Add fixed block"
+            },
+            {
+              "do": "click",
+              "target": "Add task"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ]
+        },
+        {
+          "id": "overflow-stays-visible",
+          "given": {
+            "tbdate": "2026-12-16",
+            "tbstart": "09:00",
+            "tbend": "10:00",
+            "tasktitle": "Quarterly plan",
+            "tbtaskduration": "90",
+            "tbtaskpriority": "2"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Unscheduled"
+            },
+            {
+              "kind": "contains",
+              "value": "Quarterly plan"
+            },
+            {
+              "kind": "contains",
+              "value": "90 min"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Add task"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ]
+        },
+        {
+          "id": "keyboard-edit-task",
+          "given": {
+            "tbdate": "2026-12-16",
+            "tbstart": "09:00",
+            "tbend": "12:00",
+            "tasktitle": "Read chapter",
+            "tbtaskduration": "60",
+            "tbtaskpriority": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "10:30"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Add task"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "type",
+              "target": "[data-block-start]",
+              "text": ""
+            },
+            {
+              "do": "press",
+              "key": "Tab"
+            }
+          ]
+        },
+        {
+          "id": "rejects-short-estimate",
+          "given": {
+            "tbdate": "2026-12-16",
+            "tbstart": "09:00",
+            "tbend": "17:00",
+            "tasktitle": "Read",
+            "tbtaskduration": "4",
+            "tbtaskpriority": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter 5 to 480 minutes"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Add task"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Tasks, appointments, estimates and reviews are processed with local JavaScript and stored in IndexedDB. No input is uploaded; the free planner keeps working offline after first load."
+    },
+    {
+      "id": "print-day-plan",
+      "title": "Print day plan or blank template",
+      "jtbd": "Renders the visitor's day plan, or a blank template, as a print-ready sheet: one press opens the browser's print dialog for paper or PDF, and nothing leaves the device.",
+      "inputs": [],
+      "output": {
+        "label": "Print-ready day sheet",
+        "description": "A real [data-print-sheet] is populated before window.print() opens the browser dialog. The filled sheet contains the current date, tasks, estimates, fixed blocks and unscheduled items; the blank sheet"
+      },
+      "acceptance": [
+        {
+          "id": "blank-template",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Blank day template"
+            },
+            {
+              "kind": "contains",
+              "value": "09:00"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Print blank template"
+            }
+          ]
+        },
+        {
+          "id": "filled-day-sheet",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Write report"
+            },
+            {
+              "kind": "contains",
+              "value": "Dentist"
+            },
+            {
+              "kind": "contains",
+              "value": "09:00"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Print day plan / PDF"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "day-planner",
+              "acceptanceId": "fits-around-fixed"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The print sheet is generated in the page and handed only to the visitor's browser print dialog. Tasks and plans are not sent to a print or PDF server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Auto-fits a prioritized task list with time estimates into free blocks of the day around fixed appointments and breaks, on a draggable, keyboard-editable timeline; tasks that do not fit stay visibly unscheduled.",
+      "Renders the visitor's day plan, or a blank template, as a print-ready sheet: one press opens the browser's print dialog for paper or PDF, and nothing leaves the device."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "02c6aac60c81b1d5d6a19f4048af8a68a9fa08f7e89ce5ae562c46305c7a2c95",
+  "assetPlan": [
+    {
+      "path": "/images/entities/sheet-blank.svg",
+      "subject": "Blank template",
+      "purpose": "",
+      "alt": "Blank template",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sheet-blank",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sheet-filled.svg",
+      "subject": "Filled-in plan",
+      "purpose": "",
+      "alt": "Filled-in plan",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sheet-filled",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sync-devices.svg",
+      "subject": "Devices synced",
+      "purpose": "",
+      "alt": "Devices synced",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sync-devices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sync-backups.svg",
+      "subject": "Cloud backups per month",
+      "purpose": "",
+      "alt": "Cloud backups per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sync-backups",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sync-history.svg",
+      "subject": "Sync history kept",
+      "purpose": "",
+      "alt": "Sync history kept",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sync-history",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sync-storage.svg",
+      "subject": "Encrypted storage",
+      "purpose": "",
+      "alt": "Encrypted storage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sync-storage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#70C4D8;--surface:#FFFFFF;--surface-alt:#F2F8F8;--text:#17313A;--accent:#084E5C;--on-accent:#FFFFFF;--secondary:#DDF2F2;--line:#52717A;--muted:#435C65;--error:#8F1D35;--error-bg:#FCE8ED;--radius:14px;--control-radius:9px;--font-display:'Darker Grotesque','Arial Narrow',sans-serif;--font-body:'Work Sans',Arial,sans-serif;--motion-fast:180ms cubic-bezier(.2,.8,.2,1)}html{background:var(--background);color:var(--text);font-family:var(--font-body);scroll-behavior:smooth}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65}h1,h2,h3,.ss-brand{font-family:var(--font-display);letter-spacing:-.015em}h1,h2,h3{color:var(--text);text-wrap:balance}p,li{text-wrap:pretty}a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}a:hover{color:#063D48}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}::selection{background:var(--secondary);color:var(--text)}.ss-header,.ss-hero{background:var(--background)}.ss-section{background:var(--surface-alt)}.ss-tool,.ss-card,.ss-plan{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--control-radius);transition:background-color var(--motion-fast),border-color var(--motion-fast),transform var(--motion-fast)}.ss-primary:hover{background:#063D48;border-color:#063D48;color:var(--on-accent)}.ss-primary:active{background:#052F38;border-color:#052F38;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{background:var(--accent);border-color:var(--accent);color:var(--on-accent);opacity:.48;cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--control-radius);transition:background-color var(--motion-fast),color var(--motion-fast)}.ss-secondary:hover{background:var(--secondary);color:#063D48}.ss-secondary:active{background:#C5E6E9;color:#052F38}.ss-field-control input,.ss-field-control select,.ss-field-control textarea,input,select,textarea{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--control-radius);font-family:var(--font-body)}input:hover,select:hover,textarea:hover{border-color:var(--accent)}input:focus,select:focus,textarea:focus{border-color:var(--accent)}input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);background:var(--error-bg)}select{accent-color:var(--accent)}input[type=checkbox],input[type=radio]{accent-color:var(--accent)}summary{color:var(--accent);cursor:pointer}.day-strip{background:var(--secondary);border-radius:10px}.time-block{background:var(--secondary);color:var(--text);border-left:6px solid var(--accent);border-radius:7px;font-variant-numeric:tabular-nums}.time-block.is-fixed{background:var(--text);color:var(--surface);border-left-color:var(--text)}.time-block.is-unscheduled{background:var(--error-bg);color:var(--error);border-left-color:var(--error)}.time-block:hover{border-left-color:#063D48}.time-block.is-fixed:hover{border-left-color:var(--surface)}.plan-price,.time-value{font-variant-numeric:tabular-nums}.ss-footer{background:var(--text);color:var(--surface)}.ss-footer a{color:var(--surface)}@keyframes block-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}[data-state=success] .time-block,[data-state=partial] .time-block{animation:block-arrive var(--motion-fast) both}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.time-block{transform:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "day-planner",
+      "print-day-plan"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Planner",
+          "href": "/"
+        },
+        {
+          "label": "Printable template",
+          "href": "/printable-template/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds & cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync."
+}

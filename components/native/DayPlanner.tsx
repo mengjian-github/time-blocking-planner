@@ -1,0 +1,579 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  buildPlan,
+  formatTime,
+  isValidDuration,
+  largestGapCentre,
+  durationMinutes,
+  durationMessage,
+  parseTime,
+  placementConflict,
+  settle,
+  type DayPlan,
+  type FixedBlock,
+  type FixedKind,
+  type PlannedBlock,
+  type Task,
+} from "@/lib/planner";
+import type { UiStrings } from "@/lib/ui-strings";
+
+// The planner: one workbench for the whole job. Left, what the visitor
+// gives (the day window, fixed blocks, the task inbox); right, the timeline
+// the engine draws. Everything stays in the browser; the plan is kept in
+// this browser's local storage so a reload brings it back.
+
+const STORAGE_KEY = "tbp-plan-v1";
+
+type Persisted = {
+  date: string;
+  dayStart: string;
+  dayEnd: string;
+  fixed: FixedBlock[];
+  tasks: Task[];
+};
+
+let idCounter = 0;
+const nextId = () => `b${Date.now().toString(36)}${(idCounter++).toString(36)}`;
+
+const PRIORITY_FALLBACK: Record<1 | 2 | 3, string> = { 1: "High", 2: "Medium", 3: "Low" };
+
+function priorityLabel(priority: 1 | 2 | 3, t: UiStrings): string {
+  return priority === 1 ? t.priorityHigh : priority === 2 ? t.priorityMedium : t.priorityLow;
+}
+
+const SAMPLE_DATE = () => new Date().toISOString().slice(0, 10);
+
+export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
+  const [date, setDate] = useState("");
+  const [dayStart, setDayStart] = useState("09:00");
+  const [dayEnd, setDayEnd] = useState("17:00");
+  const [fixed, setFixed] = useState<FixedBlock[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [plan, setPlan] = useState<DayPlan | null>(null);
+  const [state, setState] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<string>(t.taskEmpty);
+  const [fixedTitle, setFixedTitle] = useState("");
+  const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
+  const [fixedStart, setFixedStart] = useState("");
+  const [fixedEnd, setFixedEnd] = useState("");
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDuration, setTaskDuration] = useState("");
+  const [taskPriority, setTaskPriority] = useState("1");
+  const [restored, setRestored] = useState(false);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const printSheetRef = useRef<HTMLDivElement>(null);
+
+  // Bring back what this browser kept, after the inputs' opening values are set.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as Persisted;
+        setFixed(saved.fixed ?? []);
+        setTasks(saved.tasks ?? []);
+        if (saved.dayStart) setDayStart(saved.dayStart);
+        if (saved.dayEnd) setDayEnd(saved.dayEnd);
+        if (saved.date) setDate(saved.date);
+        setPlan(buildPlan(parseTime(saved.dayStart) ?? 540, parseTime(saved.dayEnd) ?? 720, saved.fixed ?? [], saved.tasks ?? []));
+        setStatus(saved.tasks?.length ? t.planAction : t.taskEmpty);
+        if (saved.tasks?.length) setState("success");
+        setRestored(true);
+      }
+    } catch {
+      /* a kept plan this browser can't read is simply dropped */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const persist = useCallback((next: Persisted) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* private mode keeps the plan for this visit only */
+    }
+  }, []);
+
+  const dayStartMin = parseTime(dayStart) ?? 540;
+  const dayEndMin = parseTime(dayEnd) ?? 720;
+  const validDay = dayEndMin > dayStartMin;
+  const canPlan = tasks.length > 0 && validDay;
+  const span = Math.max(dayEndMin - dayStartMin, 1);
+
+  const addFixed = useCallback(() => {
+    const name = fixedTitle.trim();
+    const s = parseTime(fixedStart);
+    const e = parseTime(fixedEnd);
+    if (!name || s === null || e === null) {
+      setState("error");
+      setStatus(t.errorMissingFixed);
+      return;
+    }
+    if (e <= s || s < dayStartMin || e > dayEndMin) {
+      setState("error");
+      setStatus(t.errorFixedTimes);
+      return;
+    }
+    const next: FixedBlock = { id: nextId(), name, kind: fixedKind, start: s, end: e };
+    const nextFixed = [...fixed, next];
+    setFixed(nextFixed);
+    setPlan(buildPlan(dayStartMin, dayEndMin, nextFixed, tasks));
+    setState("success");
+    setStatus(`${name} holds ${formatTime(s)}–${formatTime(e)}.`);
+    persist({ date, dayStart, dayEnd, fixed: nextFixed, tasks });
+  }, [fixedTitle, fixedStart, fixedEnd, fixedKind, fixed, tasks, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist]);
+
+  const addTask = useCallback(() => {
+    const title = taskTitle.trim();
+    const duration = durationMinutes(taskDuration);
+    if (!title) {
+      setState("error");
+      setStatus(t.errorMissingTitle);
+      return;
+    }
+    if (duration === null || !isValidDuration(duration)) {
+      setState("error");
+      setStatus(durationMessage);
+      return;
+    }
+    const priority = (Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3);
+    const next: Task = { id: nextId(), title, duration, priority };
+    const nextTasks = [...tasks, next];
+    setTasks(nextTasks);
+    setPlan(buildPlan(dayStartMin, dayEndMin, fixed, nextTasks));
+    setState("success");
+    setStatus(`${title} — ${duration} min, ${priorityLabel(priority, t).toLowerCase()} priority.`);
+    persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+  }, [taskTitle, taskDuration, taskPriority, tasks, fixed, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist]);
+
+  const loadSample = useCallback(() => {
+    const s = 9 * 60;
+    const e = 17 * 60;
+    const sampleFixed: FixedBlock[] = [
+      { id: nextId(), name: "Dentist", kind: "Appointment", start: 10 * 60, end: 11 * 60 },
+    ];
+    const sampleTasks: Task[] = [
+      { id: nextId(), title: "Write report", duration: 60, priority: 1 },
+    ];
+    setDate(SAMPLE_DATE());
+    setDayStart("09:00");
+    setDayEnd("17:00");
+    setFixed(sampleFixed);
+    setTasks(sampleTasks);
+    setPlan(buildPlan(s, e, sampleFixed, sampleTasks));
+    setState("success");
+    setStatus(t.sampleDone);
+    persist({ date: SAMPLE_DATE(), dayStart: "09:00", dayEnd: "17:00", fixed: sampleFixed, tasks: sampleTasks });
+  }, [t, persist]);
+
+  const runPlan = useCallback(() => {
+    if (!canPlan) {
+      const firstEmpty = document.querySelector<HTMLElement>('[data-tool-input="tasktitle"]');
+      firstEmpty?.focus();
+      setState("error");
+      setStatus(t.errorPlanNeedsTask);
+      return;
+    }
+    const result = buildPlan(dayStartMin, dayEndMin, fixed, tasks);
+    setPlan(result);
+    setState("success");
+    const fitted = tasks.length - result.unscheduled.length;
+    setStatus(
+      result.unscheduled.length
+        ? `${fitted} of ${tasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
+        : `All ${tasks.length} ${tasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
+    );
+    timelineRef.current?.scrollIntoView({ block: "nearest" });
+  }, [canPlan, dayStartMin, dayEndMin, fixed, tasks, t]);
+
+  // Keyboard: a selected block moves by 15 minutes; Delete unschedules it.
+  const onBlockKeyDown = useCallback(
+    (event: React.KeyboardEvent, block: PlannedBlock) => {
+      if (block.kind !== "task") return;
+      const task = tasks.find((x) => x.id === block.taskId);
+      if (!task) return;
+      if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        const starts = new Map<string, number>();
+        const result = settle(dayStartMin, dayEndMin, fixed, tasks.filter((x) => x.id !== task.id), starts);
+        const nextTasks = tasks.filter((x) => x.id !== task.id);
+        setTasks(nextTasks);
+        setPlan(result);
+        setState("success");
+        setStatus(`${task.title} is back in the inbox.`);
+        persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+        return;
+      }
+      let delta = 0;
+      if (event.key === "ArrowUp") delta = -15;
+      else if (event.key === "ArrowDown") delta = 15;
+      else if (event.key === "ArrowLeft") delta = -30;
+      else if (event.key === "ArrowRight") delta = 30;
+      else return;
+      event.preventDefault();
+      const target = block.start + delta;
+      if (placementConflict(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, target, task.duration)) return;
+      const starts = new Map(tasks.map((x) => [x.id, x.id === task.id ? target : undefined] as [string, number | undefined]).filter(([, v]) => v !== undefined) as Array<[string, number]>);
+      const result = settle(dayStartMin, dayEndMin, fixed, tasks, starts);
+      setPlan(result);
+      setState("success");
+      setStatus(`${task.title} moved to ${formatTime(target)}.`);
+      persist({ date, dayStart, dayEnd, fixed, tasks });
+    },
+    [tasks, fixed, plan, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist],
+  );
+
+  // Editing a block's start time: a readable time inside the day moves the
+  // block; an empty or unreadable one floats the block to the middle of the
+  // largest free gap.
+  const onBlockStartCommit = useCallback(
+    (event: React.FocusEvent<HTMLInputElement>, block: PlannedBlock) => {
+      if (block.kind !== "task") return;
+      const task = tasks.find((x) => x.id === block.taskId);
+      if (!task) return;
+      const raw = event.target.value;
+      const parsed = raw.trim() ? parseTime(raw) : null;
+      let target: number | null = null;
+      if (parsed !== null && !placementConflict(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, parsed, task.duration)) {
+        target = parsed;
+      } else {
+        target = largestGapCentre(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, task.duration);
+      }
+      if (target === null) {
+        setState("error");
+        setStatus(t.errorFixedTimes);
+        return;
+      }
+      const starts = new Map(tasks.map((x) => [x.id, x.id === task.id ? target as number : undefined] as [string, number | undefined]).filter(([, v]) => v !== undefined) as Array<[string, number]>);
+      const result = settle(dayStartMin, dayEndMin, fixed, tasks, starts);
+      setPlan(result);
+      setState("success");
+      setStatus(`${task.title} sits at ${formatTime(target)}.`);
+      persist({ date, dayStart, dayEnd, fixed, tasks });
+    },
+    [tasks, fixed, plan, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist],
+  );
+
+  const removeTask = useCallback(
+    (id: string) => {
+      const nextTasks = tasks.filter((x) => x.id !== id);
+      setTasks(nextTasks);
+      setPlan(buildPlan(dayStartMin, dayEndMin, fixed, nextTasks));
+      setState(nextTasks.length ? "success" : "idle");
+      setStatus(nextTasks.length ? "Task removed." : t.taskEmpty);
+      persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+    },
+    [tasks, fixed, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist],
+  );
+
+  const removeFixed = useCallback(
+    (id: string) => {
+      const nextFixed = fixed.filter((x) => x.id !== id);
+      setFixed(nextFixed);
+      setPlan(buildPlan(dayStartMin, dayEndMin, nextFixed, tasks));
+      setStatus("Fixed block removed.");
+      persist({ date, dayStart, dayEnd, fixed: nextFixed, tasks });
+    },
+    [fixed, tasks, dayStartMin, dayEndMin, dayStart, dayEnd, date, persist],
+  );
+
+  const onDayWindowCommit = useCallback(() => {
+    if (!validDay) return;
+    if (plan) setPlan(buildPlan(dayStartMin, dayEndMin, fixed, tasks));
+    persist({ date, dayStart, dayEnd, fixed, tasks });
+  }, [validDay, plan, dayStartMin, dayEndMin, fixed, tasks, dayStart, dayEnd, date, persist]);
+
+  const hours = useMemo(() => {
+    const rows: number[] = [];
+    for (let m = Math.ceil(dayStartMin / 60) * 60; m <= dayEndMin; m += 60) rows.push(m);
+    return rows;
+  }, [dayStartMin, dayEndMin]);
+
+  const printBlank = useCallback(() => {
+    const sheet = printSheetRef.current;
+    if (!sheet) return;
+    sheet.setAttribute("data-sheet-mode", "blank");
+    sheet.innerHTML = "";
+    const h = document.createElement("h1");
+    h.textContent = t.printBlankTitle;
+    sheet.appendChild(h);
+    const start = parseTime(dayStart) ?? 540;
+    const end = parseTime(dayEnd) ?? 1020;
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const label of [t.printFixedColumn, t.printPlanColumn]) {
+      const th = document.createElement("th");
+      th.textContent = label;
+      head.appendChild(th);
+    }
+    const body = table.createTBody();
+    for (let m = start; m < end; m += 30) {
+      const row = body.insertRow();
+      row.insertCell().textContent = formatTime(m);
+      row.insertCell().textContent = "";
+    }
+    sheet.appendChild(table);
+    const notes = document.createElement("p");
+    notes.textContent = `${t.printNotes}: ________________________________________________`;
+    sheet.appendChild(notes);
+    const foot = document.createElement("footer");
+    foot.textContent = t.printFooter;
+    sheet.appendChild(foot);
+    requestAnimationFrame(() => window.print());
+  }, [dayStart, dayEnd, t]);
+
+  const printPlan = useCallback(() => {
+    const sheet = printSheetRef.current;
+    if (!sheet) return;
+    if (!plan || !plan.blocks.length) {
+      printBlank();
+      return;
+    }
+    sheet.setAttribute("data-sheet-mode", "plan");
+    sheet.innerHTML = "";
+    const h = document.createElement("h1");
+    h.textContent = `${t.printSheetTitle} — ${date}`;
+    sheet.appendChild(h);
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const label of [t.printFixedColumn, t.printPlanColumn]) {
+      const th = document.createElement("th");
+      th.textContent = label;
+      head.appendChild(th);
+    }
+    const body = table.createTBody();
+    for (const block of plan.blocks) {
+      const row = body.insertRow();
+      row.insertCell().textContent = `${formatTime(block.start)}–${formatTime(block.end)}`;
+      row.insertCell().textContent = block.kind === "fixed" ? `${block.name} (${block.fixedKind})` : block.name;
+    }
+    if (plan.unscheduled.length) {
+      const carry = body.insertRow();
+      carry.insertCell().textContent = t.printUnscheduledHeading;
+      carry.insertCell().textContent = plan.unscheduled.map((x) => `${x.title} (${x.duration} min)`).join("; ");
+    }
+    sheet.appendChild(table);
+    const foot = document.createElement("footer");
+    foot.textContent = t.printFooter;
+    sheet.appendChild(foot);
+    requestAnimationFrame(() => window.print());
+  }, [plan, date, dayStart, dayEnd, printBlank, t]);
+
+  return (
+    <div
+      className="tbp"
+      data-capability="day-planner"
+      data-operation="tool-spec"
+      data-state={state === "idle" && !plan ? "idle" : state}
+    >
+      <div className="tbp-grid">
+        <div className="tbp-inputs">
+          <div className="tbp-row tbp-row-day">
+            <div className="tbp-field">
+              <label htmlFor="tbp-date">{t.dateLabel}</label>
+              <input id="tbp-date" type="date" data-tool-input="tbdate" value={date} onChange={(e) => setDate(e.target.value)} onBlur={onDayWindowCommit} />
+            </div>
+            <div className="tbp-field">
+              <label htmlFor="tbp-start">{t.dayStartLabel}</label>
+              <input id="tbp-start" type="time" data-tool-input="tbstart" value={dayStart} onChange={(e) => setDayStart(e.target.value)} onBlur={onDayWindowCommit} />
+            </div>
+            <div className="tbp-field">
+              <label htmlFor="tbp-end">{t.dayEndLabel}</label>
+              <input id="tbp-end" type="time" data-tool-input="tbend" value={dayEnd} onChange={(e) => setDayEnd(e.target.value)} onBlur={onDayWindowCommit} />
+            </div>
+          </div>
+
+          <fieldset className="tbp-list">
+            <legend>{t.fixedLegend}</legend>
+            <div className="tbp-row tbp-row-fixed">
+              <div className="tbp-field">
+                <label htmlFor="tbp-fixed-title">{t.fixedTitleLabel}</label>
+                <input id="tbp-fixed-title" type="text" data-tool-input="fixedtitle" value={fixedTitle} onChange={(e) => setFixedTitle(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-fixed-kind">{t.fixedTypeLabel}</label>
+                <select id="tbp-fixed-kind" data-tool-input="tbfixedtype" value={fixedKind} onChange={(e) => setFixedKind(e.target.value as FixedKind)}>
+                  <option value="Appointment">{t.fixedTypeAppointment}</option>
+                  <option value="Break">{t.fixedTypeBreak}</option>
+                </select>
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-fixed-start">{t.fixedStartLabel}</label>
+                <input id="tbp-fixed-start" type="time" data-tool-input="tbfixedstart" value={fixedStart} onChange={(e) => setFixedStart(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-fixed-end">{t.fixedEndLabel}</label>
+                <input id="tbp-fixed-end" type="time" data-tool-input="tbfixedend" value={fixedEnd} onChange={(e) => setFixedEnd(e.target.value)} />
+              </div>
+              <button type="button" className="tbp-add tbp-add-fixed" onClick={addFixed}>
+                {t.addFixed}
+              </button>
+            </div>
+            {fixed.length ? (
+              <ul className="tbp-kept">
+                {fixed.map((f) => (
+                  <li key={f.id}>
+                    <span className={`tbp-tag tbp-tag-${f.kind.toLowerCase()}`}>{f.kind}</span>
+                    <strong>{f.name}</strong>
+                    <span>
+                      {formatTime(f.start)}–{formatTime(f.end)}
+                    </span>
+                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveFixed} onClick={() => removeFixed(f.id)}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="tbp-empty">{t.fixedEmpty}</p>
+            )}
+          </fieldset>
+
+          <fieldset className="tbp-list">
+            <legend>{t.taskLegend}</legend>
+            <div className="tbp-row tbp-row-task">
+              <div className="tbp-field tbp-field-title">
+                <label htmlFor="tbp-task-title">{t.taskTitleLabel}</label>
+                <input id="tbp-task-title" type="text" data-tool-input="tasktitle" value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-task-duration">{t.taskDurationLabel}</label>
+                <input id="tbp-task-duration" type="number" min={5} max={480} step={5} data-tool-input="tbtaskduration" value={taskDuration} onChange={(e) => setTaskDuration(e.target.value)} />
+              </div>
+              <div className="tbp-field">
+                <label htmlFor="tbp-task-priority">{t.taskPriorityLabel}</label>
+                <select id="tbp-task-priority" data-tool-input="tbtaskpriority" value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>
+                  <option value="1">{t.priorityHigh}</option>
+                  <option value="2">{t.priorityMedium}</option>
+                  <option value="3">{t.priorityLow}</option>
+                </select>
+              </div>
+              <button type="button" className="tbp-add" onClick={addTask}>
+                {t.addTask}
+              </button>
+            </div>
+            {tasks.length ? (
+              <ul className="tbp-kept">
+                {tasks.map((task) => (
+                  <li key={task.id}>
+                    <span className={`tbp-tag tbp-tag-p${task.priority}`}>{priorityLabel(task.priority, t)}</span>
+                    <strong>{task.title}</strong>
+                    <span>{task.duration} min</span>
+                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveTask} onClick={() => removeTask(task.id)}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="tbp-empty">{t.taskEmpty}</p>
+            )}
+          </fieldset>
+
+          <div className="capability-actions">
+            <button
+              type="button"
+              className="tbp-primary"
+              data-jtbd-action="plan-day"
+              aria-disabled={!canPlan}
+              onClick={runPlan}
+            >
+              {canPlan ? t.planAction : t.planNotReady}
+            </button>
+            <button type="button" className="tbp-secondary" onClick={loadSample}>
+              {t.sampleLabel}
+            </button>
+            {!canPlan ? <p className="tbp-hint">{t.planHint}</p> : null}
+          </div>
+        </div>
+
+        <div className="tbp-result" ref={timelineRef}>
+          <p className="tbp-status" role="status">
+            {status}
+          </p>
+          {plan ? (
+            <div data-tool-output="">
+              <div className="tbp-timeline" aria-label={t.timelineLabel}>
+                <div className="tbp-hours" aria-hidden="true">
+                  {hours.map((h) => (
+                    <span key={h} style={{ top: `${((h - dayStartMin) / span) * 100}%` }}>
+                      {formatTime(h)}
+                    </span>
+                  ))}
+                </div>
+                <div className="tbp-track">
+                  {plan.blocks.map((block) => {
+                    const top = ((block.start - dayStartMin) / span) * 100;
+                    const height = ((block.end - block.start) / span) * 100;
+                    return (
+                      <div
+                        key={block.id}
+                        className={`tbp-block tbp-${block.kind}${block.kind === "fixed" ? ` tbp-fixed-${block.fixedKind.toLowerCase()}` : ""}`}
+                        style={{ top: `${top}%`, height: `${height}%` }}
+                        tabIndex={block.kind === "task" ? 0 : undefined}
+                        role={block.kind === "task" ? "button" : undefined}
+                        onKeyDown={(e) => onBlockKeyDown(e, block)}
+                        aria-label={
+                          block.kind === "task"
+                            ? `${block.name}, ${formatTime(block.start)} to ${formatTime(block.end)}. ${t.ariaMoveBlock}`
+                            : undefined
+                        }
+                      >
+                        <span className="tbp-block-name">{block.name}</span>
+                        <span className="tbp-block-time">
+                          {formatTime(block.start)}–{formatTime(block.end)}
+                        </span>
+                        {block.kind === "task" ? (
+                          <input
+                            className="tbp-block-start"
+                            type="time"
+                            data-block-start=""
+                            aria-label={`${block.name} start time`}
+                            defaultValue={formatTime(block.start)}
+                            key={`${block.id}-${block.start}`}
+                            onBlur={(e) => onBlockStartCommit(e, block)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                              e.stopPropagation();
+                            }}
+                          />
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="tbp-unscheduled">
+                <h3>{t.unscheduledTitle}</h3>
+                {plan.unscheduled.length ? (
+                  <ul>
+                    {plan.unscheduled.map((task) => (
+                      <li key={task.id}>
+                        {task.title} · {task.duration} min
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{t.unscheduledEmpty}</p>
+                )}
+              </div>
+              <p className="tbp-note">{t.keyboardHint}</p>
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="tbp-print-actions">
+        <button type="button" onClick={printBlank}>
+          {t.printBlank}
+        </button>
+        <button type="button" onClick={printPlan}>
+          {t.printPlan}
+        </button>
+      </div>
+      <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" aria-hidden="true" />
+      {restored ? <span className="tbp-sr">{t.syncSaveState}</span> : null}
+    </div>
+  );
+}

@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/sheet-blank.svg",
+    "/images/entities/sheet-filled.svg",
+    "/images/entities/sync-devices.svg",
+    "/images/entities/sync-backups.svg",
+    "/images/entities/sync-history.svg",
+    "/images/entities/sync-storage.svg"
+  ],
+  "missing": []
+}

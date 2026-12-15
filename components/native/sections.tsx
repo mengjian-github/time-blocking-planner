@@ -1,0 +1,102 @@
+// The approved long copy renders in the order its JSON gives it: one section
+// at a time, its body, steps or items, its table, and (where the draft puts
+// the questions) the page's FAQ inside its own section.
+import { Fragment } from "react";
+import { Section, Points, Faq, inline } from "@/components/Layout";
+
+export type CopyStep = { title?: string; body?: string; text?: string };
+export type CopySection = {
+  id: string;
+  title?: string;
+  body?: string;
+  steps?: CopyStep[];
+  items?: CopyStep[];
+  table?: unknown;
+};
+export type CopyFaq = { question?: string; answer?: string };
+
+function TableView({ table }: { table: unknown }) {
+  if (Array.isArray(table)) {
+    const rows = table as Array<Record<string, unknown>>;
+    const heads = Object.keys(rows[0] ?? {});
+    return (
+      <table>
+        <thead>
+          <tr>{heads.map((h) => <th key={h}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>{heads.map((h) => <td key={h}>{inline(String(row[h] ?? ""))}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+  const t = table as { head?: string[]; rows?: string[][] } | null;
+  if (!t || !t.rows) return null;
+  return (
+    <table>
+      {t.head ? (
+        <thead>
+          <tr>{t.head.map((h) => <th key={h}>{h}</th>)}</tr>
+        </thead>
+      ) : null}
+      <tbody>
+        {t.rows.map((row, i) => (
+          <tr key={i}>{row.map((cell, j) => <td key={j}>{inline(cell)}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export function Sections({
+  sections,
+  faq,
+  faqSectionId,
+}: {
+  sections: readonly CopySection[];
+  faq?: readonly CopyFaq[];
+  faqSectionId?: string;
+}) {
+  return (
+    <>
+      {sections.map((section) => (
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body ? <p>{inline(section.body)}</p> : null}
+          {section.steps?.length ? (
+            <Points
+              ordered
+              items={section.steps.map((step, i) => ({
+                key: `${section.id}-step-${i}`,
+                title: step.title,
+                text: step.body ?? step.text,
+              }))}
+            />
+          ) : null}
+          {section.items?.length ? (
+            <Points
+              items={section.items.map((item, i) => ({
+                key: `${section.id}-item-${i}`,
+                title: item.title,
+                text: item.body ?? item.text,
+              }))}
+            />
+          ) : null}
+          {section.table ? <TableView table={section.table} /> : null}
+          {faq && faqSectionId === section.id ? (
+            <Faq
+              items={faq.map((entry, i) => ({
+                key: `faq-${i}`,
+                question: entry.question,
+                answer: entry.answer,
+              }))}
+            />
+          ) : null}
+        </Section>
+      ))}
+    </>
+  );
+}
+
+export const fragments = Fragment;
