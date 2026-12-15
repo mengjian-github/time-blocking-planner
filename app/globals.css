@@ -139,15 +139,13 @@
 /* Reading sections that stand on the page's wide (feature) column: keep
    them on the same left edge as the sections beside them, prose still
    measure-limited. */
-.ss-section.ss-wide > .ss-container { grid-column: feature; max-inline-size: 68rem; }
+.ss-section.ss-wide > .ss-container { grid-column: feature !important; inline-size: auto !important; margin-inline: 0 !important; max-inline-size: 68rem; }
 .ss-section.ss-wide > .ss-container p { max-inline-size: var(--ss-measure, 60ch); }
 .tbp-list legend {
-  font-family: var(--font-display, inherit);
   font-weight: 700;
   font-size: 1.05rem;
-  padding: 0 0.35rem;
-  /* Keep the legend's words off the box's top border edge. */
-  margin-block: 0.6rem 0.15rem;
+  padding: 0.5rem 0.35rem 0;
+  margin: 0 0 0.2rem;
 }
 .tbp-kept {
   list-style: none;
