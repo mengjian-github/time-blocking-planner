@@ -44,6 +44,24 @@
   --radius-control: var(--radius-control);
 }
 
+/* ---- Footer (dark band) ---- */
+.ss-footer {
+  background: #063D48;
+  color: #E3EFF1;
+}
+.ss-footer a {
+  color: #DCE9EC;
+}
+.ss-footer h3 {
+  color: #A9C4CB;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ss-footer a:hover {
+  color: #FFFFFF;
+}
+
 /* ---- Day planner tool (.tbp) ---- */
 .tbp {
   display: flex;

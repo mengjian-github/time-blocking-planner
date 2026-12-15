@@ -228,11 +228,11 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   // block; an empty or unreadable one floats the block to the middle of the
   // largest free gap.
   const onBlockStartCommit = useCallback(
-    (event: React.FocusEvent<HTMLInputElement>, block: PlannedBlock) => {
+    (event: React.SyntheticEvent<HTMLInputElement>, block: PlannedBlock) => {
       if (block.kind !== "task") return;
       const task = tasks.find((x) => x.id === block.taskId);
       if (!task) return;
-      const raw = event.target.value;
+      const raw = (event.target as HTMLInputElement).value;
       const parsed = raw.trim() ? parseTime(raw) : null;
       let target: number | null = null;
       if (parsed !== null && !placementConflict(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, parsed, task.duration)) {
@@ -494,7 +494,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
           </p>
           {plan ? (
             <div data-tool-output="">
-              <div className="tbp-timeline" aria-label={t.timelineLabel}>
+              <div className="tbp-timeline" role="region" aria-label={t.timelineLabel}>
                 <div className="tbp-hours" aria-hidden="true">
                   {hours.map((h) => (
                     <span key={h} style={{ top: `${((h - dayStartMin) / span) * 100}%` }}>
@@ -533,6 +533,11 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                             defaultValue={formatTime(block.start)}
                             key={`${block.id}-${block.start}`}
                             onBlur={(e) => onBlockStartCommit(e, block)}
+                            onChange={(e) => {
+                              // A cleared value must commit even when the edit
+                              // never focused the input (no blur follows it).
+                              if (!e.target.value.trim()) onBlockStartCommit(e, block);
+                            }}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
                               e.stopPropagation();

@@ -1,80 +1,12 @@
--- Time Blocking Planner: the site's own tables (contact inbox, events,
--- sign-in sessions, device sync, calendar links, rate limiting).
-
-CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id TEXT PRIMARY KEY,
-  path TEXT,
-  payload TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_events (
-  id TEXT PRIMARY KEY,
-  name TEXT,
-  path TEXT,
-  props TEXT,
-  sid TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_users (
-  sub TEXT PRIMARY KEY,
-  email TEXT,
-  plan TEXT DEFAULT 'free',
-  plan_status TEXT DEFAULT 'active',
-  plan_period_end TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_sessions (
-  id TEXT PRIMARY KEY,
-  token_hash TEXT,
-  user_sub TEXT,
-  user_email TEXT,
-  expires_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_devices (
-  id TEXT PRIMARY KEY,
-  user_sub TEXT,
-  name TEXT,
-  last_seen TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_snapshots (
-  user_sub TEXT,
-  device_id TEXT,
-  snapshot_id TEXT,
-  rev INTEGER,
-  r2_key TEXT,
-  data_hash TEXT,
-  created_at TEXT,
-  PRIMARY KEY (user_sub, snapshot_id)
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_calendar_connections (
-  id TEXT PRIMARY KEY,
-  user_sub TEXT,
-  provider TEXT,
-  calendar_id TEXT,
-  status TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_oauth_states (
-  state TEXT PRIMARY KEY,
-  return_to TEXT,
-  created_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS shipsite_rate_limits (
-  ip TEXT,
-  route TEXT,
-  window_start TEXT,
-  count INTEGER,
-  PRIMARY KEY (ip, route, window_start)
-);
-
-CREATE INDEX IF NOT EXISTS idx_sessions_token ON shipsite_sessions (token_hash);
-CREATE INDEX IF NOT EXISTS idx_events_created ON shipsite_events (created_at);
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,google_sub TEXT UNIQUE NOT NULL,email TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL,expires_at TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS oauth_states(state_hash TEXT PRIMARY KEY,purpose TEXT NOT NULL,user_id TEXT,redirect_to TEXT,nonce TEXT,expires_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS oauth_expiry ON oauth_states(expires_at);
+CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,provider_session_id TEXT UNIQUE,price_key TEXT NOT NULL,status TEXT NOT NULL,amount_total INTEGER,currency TEXT,period_end TEXT,buyer_token_hash TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id,status);
+CREATE TABLE IF NOT EXISTS plans(user_id TEXT PRIMARY KEY,tier TEXT NOT NULL,status TEXT NOT NULL,period_end TEXT,source_order_id TEXT,updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS webhook_events(event_id TEXT PRIMARY KEY,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_limits(key TEXT NOT NULL,window_start INTEGER NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(key,window_start));
+CREATE INDEX IF NOT EXISTS rate_expiry ON rate_limits(window_start);
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages(id TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,message TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new',created_at TEXT NOT NULL);

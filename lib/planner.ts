@@ -148,7 +148,7 @@ export function largestGapCentre(dayStart: number, dayEnd: number, fixed: FixedB
   const gaps = freeGaps(dayStart, dayEnd, all).filter((g) => g.end - g.start >= duration);
   if (!gaps.length) return null;
   const largest = gaps.reduce((a, b) => (b.end - b.start > a.end - a.start ? b : a));
-  const centre = Math.floor((largest.start + largest.end - duration) / 2 / 30) * 30;
+  const centre = Math.floor((largest.start + largest.end) / 2 / 30) * 30;
   return Math.max(largest.start, Math.min(centre, largest.end - duration));
 }
 

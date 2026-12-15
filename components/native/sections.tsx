@@ -32,6 +32,25 @@ function TableView({ table }: { table: unknown }) {
       </table>
     );
   }
+  const rows = (table as { rows?: unknown } | null)?.rows;
+  if (Array.isArray(rows) && rows.some((row) => typeof row === "object" && row !== null && "cells" in row)) {
+    const cols = (table as { columns?: string[] }).columns ?? [];
+    return (
+      <table>
+        {cols.length ? (
+          <thead>
+            <tr>{cols.map((h) => <th key={h}>{h}</th>)}</tr>
+          </thead>
+        ) : null}
+        <tbody>
+          {rows.map((row, i) => {
+            const cells = (row as { cells?: string[] }).cells ?? [];
+            return <tr key={i}>{cells.map((cell, j) => <td key={j}>{inline(cell)}</td>)}</tr>;
+          })}
+        </tbody>
+      </table>
+    );
+  }
   const t = table as { head?: string[]; rows?: string[][] } | null;
   if (!t || !t.rows) return null;
   return (

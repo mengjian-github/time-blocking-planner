@@ -102,7 +102,7 @@ export default function NotFound() {
         <Footer>
           {groups.map((group) => (
             <div key={group.title}>
-              <h2>{group.title}</h2>
+              <h3>{group.title}</h3>
               <ul>{group.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
             </div>
           ))}

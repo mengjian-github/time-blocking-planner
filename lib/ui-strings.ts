@@ -46,7 +46,7 @@ const primary = {
   planNotReady: "Add a task first",
   planHint: "Type a task and its estimate, then press Add task.",
   timelineLabel: "Timeline",
-  unscheduledTitle: "Doesn't fit today",
+  unscheduledTitle: "Unscheduled — doesn't fit today",
   unscheduledEmpty: "Everything fits in the day as planned.",
   totalPlanned: "Planned",
   totalUnscheduled: "Left over",

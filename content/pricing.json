@@ -8,38 +8,6 @@
       "label": "Use the free planner",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Sync",
-      "href": "/",
-      "primary": true,
-      "action": "checkout",
-      "product": "sync",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Sync yearly",
-      "href": "/",
-      "primary": false,
-      "action": "checkout",
-      "product": "sync-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Sync Plus",
-      "href": "/",
-      "primary": false,
-      "action": "checkout",
-      "product": "sync-plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Sync Plus yearly",
-      "href": "/",
-      "primary": false,
-      "action": "checkout",
-      "product": "sync-plus-yearly",
-      "provider": "stripe"
     }
   ],
   "sections": [

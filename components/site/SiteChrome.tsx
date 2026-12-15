@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig, Route } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -8,18 +11,19 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // links from lib/site-config.json; the kit mounts SiteEvents on each, so no
 // page needs to mount it again.
 
-function isCurrent(href: string, route?: Route): boolean {
-  if (!route) return false;
+function isCurrent(href: string, path: string): boolean {
   const a = href.replace(/\/+$/, "") || "/";
-  const b = route.path.replace(/\/+$/, "") || "/";
+  const b = path.replace(/\/+$/, "") || "/";
   return a === b;
 }
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route?: Route }) {
+export function SiteHeader({ config, route, currentPath }: { config: SiteConfig; route?: Route; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? route?.path ?? "/";
   const brandName = config.brandName ?? "Time Blocking Planner";
   const t = uiStringsFor(config.language ?? "en");
   const links = (config.nav ?? []).map((item) => (
-    <a key={item.href} href={item.href} aria-current={isCurrent(item.href, route) ? "page" : undefined}>
+    <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>
       {item.label}
     </a>
   ));
