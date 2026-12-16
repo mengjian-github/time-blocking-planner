@@ -1,6 +1,6 @@
 import { Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Sections } from "./sections";
+import { Sections, rich } from "./sections";
 
 // The printable-template page: a guide about what comes off the planner — the
 // blank sheet and the filled-in plan, both printed or saved as PDF from the
@@ -19,7 +19,7 @@ export default function PrintableTemplatePage({ content, config }: { content: an
             <h1 id="template-title">{content.h1}</h1>
           </div>
           <div className="ss-hero-intro">
-            {inline(content.heroText)}
+            <p>{inline(content.heroText)}</p>
             <p>
               <a className="ss-primary" href="/#plan">{cta?.label ?? "Open the planner"}</a>
             </p>
@@ -29,7 +29,7 @@ export default function PrintableTemplatePage({ content, config }: { content: an
         <Closing
           id="print"
           title={last?.title}
-          line={last?.body}
+          line={rich(last?.body)}
           action={
             <a className="ss-primary" href="/#plan">
               {cta?.label ?? "Print your day"}

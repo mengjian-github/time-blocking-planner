@@ -1,7 +1,7 @@
 // The approved long copy renders in the order its JSON gives it: one section
 // at a time, its body, steps or items, its table, and (where the draft puts
 // the questions) the page's FAQ inside its own section.
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Section, Points, Faq, inline } from "@/components/Layout";
 
 export type CopyStep = { title?: string; body?: string; text?: string };
@@ -14,6 +14,20 @@ export type CopySection = {
   table?: unknown;
 };
 export type CopyFaq = { question?: string; answer?: string };
+
+/** Control names in the approved copy are written **like this**; they render as semantic <strong>, links stay inline in the same sentence. */
+export function rich(node: string | undefined): ReactNode {
+  if (!node) return node;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of node.matchAll(/\*\*([^*]+)\*\*/g)) {
+    if (match.index > last) parts.push(inline(node.slice(last, match.index)));
+    parts.push(<strong key={match.index}>{inline(match[1])}</strong>);
+    last = match.index + match[0].length;
+  }
+  if (last < node.length) parts.push(inline(node.slice(last)));
+  return parts;
+}
 
 function TableView({ table }: { table: unknown }) {
   if (Array.isArray(table)) {
@@ -82,14 +96,14 @@ export function Sections({
     <>
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title} className={faq && faqSectionId === section.id ? "ss-wide" : undefined}>
-          {section.body ? <p>{inline(section.body)}</p> : null}
+          {section.body ? <p>{rich(section.body)}</p> : null}
           {section.steps?.length ? (
             <Points
               ordered
               items={section.steps.map((step, i) => ({
                 key: `${section.id}-step-${i}`,
                 title: step.title,
-                text: step.body ?? step.text,
+                text: rich(step.body ?? step.text),
               }))}
             />
           ) : null}
@@ -98,7 +112,7 @@ export function Sections({
               items={section.items.map((item, i) => ({
                 key: `${section.id}-item-${i}`,
                 title: item.title,
-                text: item.body ?? item.text,
+                text: rich(item.body ?? item.text),
               }))}
             />
           ) : null}
