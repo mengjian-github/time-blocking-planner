@@ -466,7 +466,14 @@ body .ss-section.ss-wide > .ss-container { grid-column: feature; width:100%; mar
   white-space: nowrap;
   border: 0;
 }
-.tbp-print-sheet { display:none }
+.tbp-print-sheet:empty { display:none }
+@media screen {
+  .tbp-tools:has(.tbp-print-sheet:not(:empty)) .tbp-print-action { grid-column:1/-1; min-width:0 }
+  .tbp-print-sheet:not(:empty) { overflow:auto; max-height:16rem; padding:1rem; background:white; overflow-wrap:anywhere }
+  .tbp-print-sheet h1 { font-size:1.2rem }
+  .tbp-print-sheet table { width:100%; text-align:left }
+  .tbp-print-sheet td { border-bottom:1px solid #d1e1e5 }
+}
 @media print {
   body .ss-header, body .ss-footer, #plan .tbp-print-actions { display:none; }
   #plan .tbp-print-sheet:not(:empty) { display:block; max-height:none; overflow:visible; }

@@ -237,17 +237,14 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     if (fixedTitle.trim() || fixedStart || fixedEnd) setMoreOpen(true);
   }, [fixedTitle, fixedStart, fixedEnd]);
 
-  // Printing never leaves a duplicate timeline or a stale sheet in the editor.
-  useEffect(() => {
+  const [sheetReady, setSheetReady] = useState(false);
+  const clearSheet = useCallback(() => {
+    setSheetReady(false);
     const sheet = printSheetRef.current;
-    const clear = () => {
-      sheet?.replaceChildren();
-      sheet?.removeAttribute("data-sheet-mode");
-    };
-    clear();
-    window.addEventListener("afterprint", clear);
-    return () => window.removeEventListener("afterprint", clear);
-  }, [date, dayStart, dayEnd, plan]);
+    sheet?.replaceChildren();
+    sheet?.removeAttribute("data-sheet-mode");
+  }, []);
+  useEffect(clearSheet, [clearSheet, date, dayStart, dayEnd, plan, tasks, fixed]);
 
   const loadSample = () => {
     const saved = sampleBackup.current;
@@ -293,6 +290,31 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     setStatus("Sample day. Your own day stays separate.");
   };
 
+  const commitDraft = useCallback(() => {
+    if (!rowValid) return tasks;
+    const priority = Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3;
+    const nextTasks = [...tasks, { id: nextId(), title: taskTitle.trim(), duration: rowDuration, priority }];
+    setTasks(nextTasks);
+    setTaskTitle("");
+    return nextTasks;
+  }, [rowValid, rowDuration, taskPriority, taskTitle, tasks]);
+
+  const addTask = () => {
+    if (!rowValid) {
+      document.getElementById(hasDraft ? "tbp-task-duration" : "tbp-task-title")?.focus();
+      setState("error");
+      setStatus(hasDraft ? durationMessage : t.errorPlanNeedsTask);
+      return;
+    }
+    const nextTasks = commitDraft();
+    persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+    setPlan(null);
+    setShowResult(false);
+    setState("idle");
+    setStatus(t.taskEmpty);
+    document.getElementById("tbp-task-title")?.focus();
+  };
+
   const runPlan = useCallback(() => {
     if (!validDay) {
       setMoreOpen(true);
@@ -310,14 +332,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     // visible start and finish (and the funnel counts the tool being used).
     setState("working");
     window.setTimeout(() => {
-      let nextTasks = tasks;
-      if (hasDraft) {
-        // Save the pending row and place all tasks in the same action.
-        const priority = (Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3);
-        nextTasks = [...tasks, { id: nextId(), title: taskTitle.trim(), duration: rowDuration as number, priority }];
-        setTasks(nextTasks);
-        setTaskTitle("");
-      }
+      const nextTasks = commitDraft();
       const result = buildPlan(dayStartMin, dayEndMin, fixed, nextTasks);
       setPlan(result);
       setState("success");
@@ -330,7 +345,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
       setShowResult(true);
       persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
     }, 60);
-  }, [canPlan, validDay, hasDraft, dayStartMin, dayEndMin, fixed, tasks, t, taskTitle, taskDuration, taskPriority, rowDuration, date, dayStart, dayEnd, persist]);
+  }, [canPlan, validDay, hasDraft, dayStartMin, dayEndMin, fixed, commitDraft, t, date, dayStart, dayEnd, persist]);
 
   // Keyboard: a selected block moves by 15 minutes; Delete unschedules it.
   const onBlockKeyDown = useCallback(
@@ -467,6 +482,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
+    setSheetReady(true);
     window.print();
   }, [dayStart, dayEnd, t]);
 
@@ -501,6 +517,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
+    setSheetReady(true);
     window.print();
   }, [plan, date, t]);
 
@@ -537,9 +554,8 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                   <option value="3">{t.priorityLow}</option>
                 </select>
               </div>
-              <button type="button" className="tbp-add tbp-primary" data-jtbd-action="plan-day"
-                aria-disabled={!canPlan} disabled={state === "working"} onClick={runPlan}>
-                {tasks.length ? (hasDraft ? t.addTask : "Replan day") : t.planAction}
+              <button type="button" className="tbp-add" disabled={state === "working"} onClick={addTask}>
+                {t.addTask}
               </button>
             </div>
             {tasks.length ? (
@@ -581,8 +597,11 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                 })}
               </ul>
             ) : null}
+            <button type="button" className="tbp-primary" data-jtbd-action="plan-day"
+              aria-disabled={!canPlan} disabled={state === "working"} onClick={runPlan}>
+              {plan && tasks.length ? "Replan day" : t.planAction}
+            </button>
           </fieldset>
-
 
           {status !== t.taskEmpty ? <p className="tbp-status" role="status">{status}</p> : null}
 
@@ -660,10 +679,11 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               {demo ? "Exit sample day" : t.sampleLabel}
             </button>
           </div>
-          <div className="tbp-print-action" data-capability="print-day-plan" data-operation="print-day-plan" data-state="idle">
+          <div className="tbp-print-action" data-capability="print-day-plan" data-operation="print-day-plan" data-state={sheetReady ? "success" : "idle"}>
             <div className="tbp-print-actions">
               <button type="button" className="tbp-quiet" data-shipsite-export onClick={printBlank}>{t.printBlank}</button>
               {hasPlan && <button type="button" className="tbp-quiet" data-shipsite-export onClick={printPlan}>{t.printPlan}</button>}
+              {sheetReady && <button type="button" className="tbp-quiet" onClick={clearSheet}>Close print preview</button>}
             </div>
             <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output="" />
           </div>
