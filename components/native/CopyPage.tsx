@@ -9,7 +9,7 @@ export default function CopyPage({ content, config }: { content: any; config: an
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main">
+      <main id="main" className="tbp-copy">
         <section className="ss-hero ss-lines" aria-labelledby="page-title">
           <div className="ss-hero-head">
             <h1 id="page-title">{content.h1}</h1>
