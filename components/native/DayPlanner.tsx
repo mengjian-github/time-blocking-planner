@@ -46,7 +46,7 @@ function priorityLabel(priority: 1 | 2 | 3, t: UiStrings): string {
 const SAMPLE_DATE = () => new Date().toISOString().slice(0, 10);
 
 export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(SAMPLE_DATE());
   const [dayStart, setDayStart] = useState("09:00");
   const [dayEnd, setDayEnd] = useState("17:00");
   const [fixed, setFixed] = useState<FixedBlock[]>([]);
@@ -58,8 +58,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
   const [fixedStart, setFixedStart] = useState("");
   const [fixedEnd, setFixedEnd] = useState("");
-  const [taskTitle, setTaskTitle] = useState("");
-  const [taskDuration, setTaskDuration] = useState("");
+  // The opening example: the required fields start filled so the first press
+  // of "Plan my day" already schedules a real task instead of erroring.
+  const [taskTitle, setTaskTitle] = useState("Write report");
+  const [taskDuration, setTaskDuration] = useState("60");
   const [taskPriority, setTaskPriority] = useState("1");
   const [restored, setRestored] = useState(false);
   const timelineRef = useRef<HTMLDivElement>(null);

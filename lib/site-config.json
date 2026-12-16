@@ -133,7 +133,7 @@
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Time Blocking Planner",
-      "description": "Found a wrong result, want a feature, or have a billing question? Write through the form. No phone support or sales calls.",
+      "description": "Found a wrong result, want a feature, or have a billing question? Write through the form; the planner itself works on phones and desktop with no account.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -1460,13 +1460,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1648,5 +1641,12 @@
       ]
     }
   ],
-  "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync."
+  "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

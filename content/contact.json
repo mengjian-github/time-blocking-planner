@@ -1,6 +1,6 @@
 {
   "title": "Contact Time Blocking Planner",
-  "description": "Found a wrong result, want a feature, or have a billing question? Write through the form. No phone support or sales calls.",
+  "description": "Found a wrong result, want a feature, or have a billing question? Write through the form; the planner itself works on phones and desktop with no account.",
   "h1": "Contact Time Blocking Planner",
   "heroText": "Write through the form on this page and the site's owner reads it. Include the details below so your message can be acted on.",
   "ctas": [
@@ -37,7 +37,7 @@
     {
       "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "This is an independent site run by its owner, so replies are not instant and there is no phone support. It cannot provide productivity consulting or support for other planning apps."
+      "body": "This is an independent site run by its owner, so replies are not instant — usually within a few days. The planner itself needs no support call to work: it runs entirely in your browser, on phones as well as desktop, and planning a day takes only a few seconds. It cannot provide productivity consulting or support for other planning apps."
     }
   ],
   "schema": {
