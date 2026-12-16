@@ -99,7 +99,7 @@
   /* The add-task and add-fixed buttons join the one secondary look and get
      room to breathe on a phone: the fixed row stacks and the buttons span it. */
   .tbp-row-fixed { grid-template-columns: 1fr; }
-  .tbp-add { width: 100%; min-width: 0; align-self: stretch; }
+  .tbp-add { width: 100%; min-width: 0; align-self: stretch; min-height: 44px; font-size: 1rem; }
   /* The plan button stays reachable on a phone: it pins to the bottom of
      the screen while the visitor works through the inputs above it. */
   .tbp-primary {
@@ -410,6 +410,9 @@
 .tbp-row-day,
 .tbp-row-fixed { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 .tbp-add-fixed { align-self: end; height: auto; min-height: 40px; min-width: 8.5rem; }
+@media (max-width: 640px) {
+  .tbp-add-fixed { min-height: 44px; }
+}
 .tbp-block.tbp-fixed-break { background: #E8EEF0; color: var(--muted, #435C65); border-left-color: var(--muted, #435C65); }
 .tbp-block-start {
   appearance: none;
