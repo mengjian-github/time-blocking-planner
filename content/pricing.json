@@ -1,5 +1,5 @@
 {
-  "title": "Pricing — Time Blocking Planner Is Free",
+  "title": "Pricing — Time Blocking Planner Premium",
   "description": "Time Blocking Planner is free, offline and needs no account. Optional Sync plans add encrypted multi-device sync and backups.",
   "h1": "Pricing",
   "heroText": "The planner itself costs nothing. Pay only if you want your plans and backups synced across your own devices.",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Sync Plus (yearly) — $8.33 a month",
-          "body": "Billed $100 yearly; save 17% against twelve monthly payments. The same Sync Plus features and limits as the monthly plan, paid once a year."
+          "body": "Billed $100 yearly; more devices, a longer sync history and more encrypted storage, paid once a year."
         }
       ]
     },
@@ -95,8 +95,7 @@
             "recordKey": "sync-storage",
             "observedAt": "2026-12-15"
           }
-        ],
-        "lastCheckedAt": "2026-12-15"
+        ]
       }
     },
     {

@@ -40,37 +40,6 @@
       ]
     },
     {
-      "id": "tool-support",
-      "title": "What the planner does all day",
-      "body": "Everything below is part of the same page — no separate app to install, nothing to configure before your first plan.",
-      "items": [
-        {
-          "title": "A task inbox that holds estimates",
-          "body": "Park tomorrow's tasks in the inbox with their time estimates, then pull today's onto the timeline when you plan."
-        },
-        {
-          "title": "Fixed appointments stay put",
-          "body": "Once a meeting has a fixed time, the planner builds the rest of the daily plan around it."
-        },
-        {
-          "title": "Auto-fit with honest limits",
-          "body": "Tasks are scheduled into real free time, and the ones that do not fit remain visible instead of being squeezed in silently."
-        },
-        {
-          "title": "Drag-and-drop timeline",
-          "body": "Move a block by dragging it, or edit times and tasks from the keyboard when you prefer not to reach for the mouse."
-        },
-        {
-          "title": "Keyboard editing",
-          "body": "Arrow keys move a block 15 minutes at a press and Delete unschedules it; block start times edit inline. A plan stays precise without ever touching the mouse."
-        },
-        {
-          "title": "Plans that stay saved",
-          "body": "Your plan saves automatically in this browser as you work, and a sample day shows you the whole flow before you type a word."
-        }
-      ]
-    },
-    {
       "id": "free-versus-paid",
       "title": "Free, with one paid extra",
       "body": "The complete planner on this page is free: every task, estimate, drag, keyboard edit and printed sheet, with no account and no usage cap. Subscription planners charge monthly for the same job — Sunsama's Pro plan is $20 a month [as priced on sunsama.com](https://sunsama.com/pricing), read 15 December 2026 — while this site makes its money only from an optional sync add-on you would switch on yourself.",
