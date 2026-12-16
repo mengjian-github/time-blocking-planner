@@ -15,15 +15,6 @@ export type CopySection = {
 };
 export type CopyFaq = { question?: string; answer?: string };
 
-// Let the site's inline renderer keep handling link safety. Render bold
-// control names inside their paragraph so they follow the surrounding text.
-export function textWithControls(value?: string) {
-  if (!value?.includes("**")) return inline(value);
-  return value.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
-    i % 2 ? <strong key={i}>{inline(part.slice(2, -2))}</strong> : <Fragment key={i}>{inline(part)}</Fragment>
-  );
-}
-
 function TableView({ table }: { table: unknown }) {
   if (Array.isArray(table)) {
     const rows = table as Array<Record<string, unknown>>;
@@ -91,14 +82,14 @@ export function Sections({
     <>
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title} className={faq && faqSectionId === section.id ? "ss-wide" : undefined}>
-          {section.body ? <p>{textWithControls(section.body)}</p> : null}
+          {section.body ? <p>{inline(section.body)}</p> : null}
           {section.steps?.length ? (
             <Points
               ordered
               items={section.steps.map((step, i) => ({
                 key: `${section.id}-step-${i}`,
                 title: step.title,
-                text: textWithControls(step.body ?? step.text),
+                text: step.body ?? step.text,
               }))}
             />
           ) : null}
@@ -107,7 +98,7 @@ export function Sections({
               items={section.items.map((item, i) => ({
                 key: `${section.id}-item-${i}`,
                 title: item.title,
-                text: textWithControls(item.body ?? item.text),
+                text: item.body ?? item.text,
               }))}
             />
           ) : null}
