@@ -14,19 +14,41 @@
     {
       "id": "blank-sheet",
       "title": "What the blank sheet contains",
-      "body": "A **blank time blocking template** is one printed page for one day, with everything a time-blocked day needs already ruled on it. Down the left edge run the hour lines from the first to the last hour you set in the planner, so each block of time has a row to sit in. Beside them is room to write what happens in that block: an appointment, a task, or a break. The top of the sheet carries the day and the date, and there is a short column at the side for a priority mark — the same 1 — Highest to 5 — Lowest scale the tool uses when it fits tasks into the gaps."
+      "body": "The **blank time blocking template** has two columns. Time lists half-hour slots starting at your chosen day start. What leaves room for appointments, tasks and breaks. Use the Notes line below the grid for reminders. For a 9:00 to 17:00 day, the first row starts at 9:00 and the last at 16:30."
     },
     {
       "id": "formats",
       "title": "Paper sizes and margins it prints on",
-      "body": "The template is drawn to fit a single portrait page, and your browser's print dialog decides the rest. On A4 and US Letter alike the hour lines span the full printable width inside the printer's default margins, so nothing is cut off at the edge. If your printer uses another local size, the dialog scales the sheet to it the same way. For a **time blocking template PDF** instead of paper, choose \"Save as PDF\" in the same dialog: the file keeps the A4-style proportions and prints identically later.",
+      "body": "Match the paper size in print preview to the paper in your printer. Start with portrait orientation and default margins. The number of pages depends on your hours, the printer margins and the scale. For a **time blocking template PDF**, choose **Save as PDF** if your browser offers it.",
       "table": {
         "caption": "How the sheet maps onto common paper",
-        "columns": ["Paper", "Orientation", "What fits"],
+        "columns": [
+          "Paper",
+          "Orientation",
+          "Preview check"
+        ],
         "rows": [
-          { "cells": ["A4", "Portrait", "A full day, hour lines top to bottom"] },
-          { "cells": ["US Letter", "Portrait", "The same day at Letter height"] },
-          { "cells": ["Save as PDF", "Portrait", "A copy for later, same proportions"] }
+          {
+            "cells": [
+              "A4",
+              "Portrait",
+              "Check both edges of the grid"
+            ]
+          },
+          {
+            "cells": [
+              "US Letter",
+              "Portrait",
+              "Check the last row on the shorter page"
+            ]
+          },
+          {
+            "cells": [
+              "PDF",
+              "Portrait",
+              "Check the page count before saving"
+            ]
+          }
         ]
       }
     },
@@ -38,7 +60,7 @@
     {
       "id": "export-tool",
       "title": "Blank sheet or filled plan: which to print when",
-      "body": "Two print buttons cover both uses. **Print blank template** gives you the empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen. **Print day plan / PDF** prints the plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled.",
+      "body": "Use **Print blank template** for a half-hour grid with space to write by hand. It leaves out your tasks, even if you’ve already planned the day.\n\nFor a filled sheet, add your tasks and select **Plan my day**, then **Print day plan / PDF**. The table shows each scheduled block’s start and end times. Tasks that didn’t fit appear in the Carry over row with their estimated minutes.",
       "table": {
         "caption": "Choosing between the two sheets",
         "columns": [
@@ -77,40 +99,41 @@
       "body": "The sheet is drawn by the page that is already open in your browser, not fetched from a server when you press print. After your first visit the planner and its print output run entirely on your device, so you can open it before a flight and print a **printable time blocking template** or a filled plan with the Wi-Fi off. Nothing is uploaded either way: the sheet goes straight from your device to the print dialog or the PDF file."
     },
     {
+      "id": "choosing-tools",
+      "title": "Choosing time blocking tools: paper or planner?",
+      "body": "For a steady morning, use **Print blank template**. Pencil in a 10:00–10:30 meeting and reserve the 9:00 and 9:30 rows for a one-hour report.\n\nIf that meeting moves to 9:30, use the [time blocking planner](/) to find a new hour for the report. Under **Hours & fixed blocks**, set the meeting for 9:30–10:00 and select **Add fixed block**. Enter the report as a 60-minute task, select **Add task**, then **Plan my day**."
+    },
+    {
       "id": "faq",
       "title": "Printing questions",
-      "body": "Short answers to what people ask before they print."
+      "body": ""
     },
     {
       "id": "print-now",
       "title": "Print your day",
-      "body": "Open the [planner](/#plan), add a task and press **Print day plan / PDF** to take today's sheet with you — or **Print blank template** for a clean sheet to fill in by hand."
+      "body": "Open the [planner](/#plan) and choose **Print blank template**. For a filled sheet, add tasks, select **Plan my day**, then **Print day plan / PDF**."
     }
   ],
   "faq": [
     {
-      "question": "Is the printable template really free?",
-      "answer": "Yes. The planner and every sheet it prints are free to use, with no sign-up, no account and no limit on how many sheets you print."
+      "question": "What should I check in print preview?",
+      "answer": "Check both edges of the grid. On a blank sheet, look for the first and last time slots and the Notes line. On a filled plan, check the date, the last scheduled block and any Carry over tasks."
     },
     {
-      "question": "Do I need an internet connection to print?",
-      "answer": "No, not after your first visit. The planner and its print output run entirely in your browser, so once the page has loaded you can plan and print with the network off."
+      "question": "What if the last rows spill onto a second page?",
+      "answer": "Match the paper size to your printer, then try narrower margins or reduce the scale slightly. Check the preview again. If the rows get too small to write in, keep both pages and print them all so you don’t lose the end of your day."
     },
     {
-      "question": "Can I type into the template before printing?",
-      "answer": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and press Print day plan / PDF. The blank template is there for planning by hand."
+      "question": "Why does my printout have time slots but no tasks?",
+      "answer": "The blank template always leaves the second column empty. Cancel the preview, schedule your tasks in the planner and print the day plan instead."
     },
     {
-      "question": "How long can a task estimate be?",
-      "answer": "Between 5 and 480 minutes. Anything outside that range is refused with a message so a mistyped estimate never silently breaks the plan."
+      "question": "Why does a day ending at 17:00 stop at 16:30?",
+      "answer": "Each row marks the start of a half-hour slot. On a blank sheet running from 9:00 to 17:00, the 16:30 row covers the final half hour."
     },
     {
-      "question": "Does printing work on a phone or tablet?",
-      "answer": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles AirPrint and other mobile printing. For a consistent page, save a PDF and print from there."
-    },
-    {
-      "question": "Where does my plan go when I print it?",
-      "answer": "Nowhere. The sheet is drawn on your device and handed straight to your browser's print dialog; there is no upload and no stored copy online. The [privacy page](/privacy/) explains the same local-first approach."
+      "question": "How do I save a blank PDF to reuse?",
+      "answer": "Open the blank sheet’s print preview and choose a PDF destination if available. Check every page before saving. The blank grid has no printed date, so you can print another copy for any day with the same hours."
     }
   ],
   "schema": {
@@ -137,42 +160,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the printable template really free?",
+            "name": "What should I check in print preview?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The planner and every sheet it prints are free to use, with no sign-up, no account and no limit on how many sheets you print."
+              "text": "Check both edges of the grid. On a blank sheet, look for the first and last time slots and the Notes line. On a filled plan, check the date, the last scheduled block and any Carry over tasks."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an internet connection to print?",
+            "name": "What if the last rows spill onto a second page?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, not after your first visit. The planner and its print output run entirely in your browser, so once the page has loaded you can plan and print with the network off."
+              "text": "Match the paper size to your printer, then try narrower margins or reduce the scale slightly. Check the preview again. If the rows get too small to write in, keep both pages and print them all so you don’t lose the end of your day."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I type into the template before printing?",
+            "name": "Why does my printout have time slots but no tasks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and print the result. The blank template is there for planning by hand."
+              "text": "The blank template always leaves the second column empty. Cancel the preview, schedule your tasks in the planner and print the day plan instead."
             }
           },
           {
             "@type": "Question",
-            "name": "Does printing work on a phone or tablet?",
+            "name": "Why does a day ending at 17:00 stop at 16:30?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles AirPrint and other mobile printing. For a consistent page, save a PDF and print from there."
+              "text": "Each row marks the start of a half-hour slot. On a blank sheet running from 9:00 to 17:00, the 16:30 row covers the final half hour."
             }
           },
           {
             "@type": "Question",
-            "name": "Where does my plan go when I print it?",
+            "name": "How do I save a blank PDF to reuse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nowhere. The sheet is drawn on your device and handed straight to your browser's print dialog; there is no upload and no stored copy online. The privacy page explains the same local-first approach."
+              "text": "Open the blank sheet’s print preview and choose a PDF destination if available. Check every page before saving. The blank grid has no printed date, so you can print another copy for any day with the same hours."
             }
           }
         ]
