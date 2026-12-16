@@ -30,6 +30,7 @@ function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
       featured={featured}
       billing={billing}
       features={sentences.slice(0, 3)}
+      action={<span className="plan-status">Coming soon</span>}
     />
   );
 }
@@ -79,7 +80,7 @@ export default function PricingPage({ content, config }: { content: any; config:
               />
             ) : null}
             {sync ? planFrom(sync, true, "month") : null}
-            {syncYear ? planFrom(syncYear, false, "year") : null}
+            {syncYear ? planFrom(syncYear, true, "year") : null}
             {plus ? planFrom(plus, false, "month") : null}
             {plusYear ? planFrom(plusYear, false, "year") : null}
           </Plans>
@@ -98,7 +99,7 @@ export default function PricingPage({ content, config }: { content: any; config:
                       {table.rows.map((row, i) => (
                         <tr key={i}>
                           {row.cells.map((cell, j) =>
-                            j === 0 ? <th key={j} scope="row">{inline(cell)}</th> : <td key={j}>{inline(cell)}</td>
+                            j === 0 ? <th key={j} scope="row">{inline(cell)}</th> : <td key={j} data-column={table.columns[j]}>{inline(cell)}</td>
                           )}
                         </tr>
                       ))}

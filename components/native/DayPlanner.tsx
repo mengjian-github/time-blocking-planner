@@ -68,7 +68,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const printSheetRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ id: string; startY: number; start: number; minutesPerPx: number; duration: number; delta: number } | null>(null);
+  const dragRef = useRef<{ id: string; startY: number; start: number; duration: number; delta: number } | null>(null);
   const [dragging, setDragging] = useState<{ id: string; px: number } | null>(null);
 
   // Pointer drag: press a task block, drag it along the track, release to
@@ -78,12 +78,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     if ((event.target as HTMLElement).closest("input")) return;
     const track = trackRef.current;
     if (!track || !plan) return;
-    const height = track.getBoundingClientRect().height;
     dragRef.current = {
       id: block.id,
       startY: event.clientY,
       start: block.start,
-      minutesPerPx: (dayEndMin - dayStartMin) / height,
       duration: block.end - block.start,
       delta: 0,
     };
@@ -94,12 +92,12 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const d = dragRef.current;
     const track = trackRef.current;
     if (!d || !track || d.id !== (event.currentTarget as HTMLElement).dataset.blockId) return;
-    const height = track.getBoundingClientRect().height;
-    let delta = Math.round(((event.clientY - d.startY) * d.minutesPerPx) / 5) * 5;
+    const pointer = axis.at(d.start) + event.clientY - d.startY;
+    let delta = Math.round((axis.minute(pointer) - d.start) / 5) * 5;
     if (d.start + delta < dayStartMin) delta = dayStartMin - d.start;
     if (d.start + delta + d.duration > dayEndMin) delta = dayEndMin - d.duration - d.start;
     d.delta = delta;
-    setDragging({ id: d.id, px: (delta / d.minutesPerPx) * height });
+    setDragging({ id: d.id, px: axis.at(d.start + delta) - axis.at(d.start) });
   }
 
   function onBlockPointerUp(event: React.PointerEvent, block: PlannedBlock) {
@@ -161,7 +159,53 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const rowDuration = durationMinutes(taskDuration);
   const rowValid = taskTitle.trim().length > 0 && rowDuration !== null && isValidDuration(rowDuration);
   const canPlan = validDay && (tasks.length > 0 || rowValid);
-  const span = Math.max(dayEndMin - dayStartMin, 1);
+  // Scale short events locally. The same axis maps hour marks, pointer motion
+  // and card positions, including simultaneous fixed commitments.
+  const hasPlan = Boolean(plan && (tasks.length || fixed.length));
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const target = timelineRef.current;
+    if (!target || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setCompact(entry.contentRect.width < 392));
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasPlan]);
+  const axis = useMemo(() => {
+    const blocks = plan?.blocks ?? [];
+    const start = Math.min(dayStartMin, ...blocks.map(b => b.start));
+    const end = Math.max(start + 1, dayEndMin, ...blocks.map(b => b.end));
+    const offsets = new Array<number>(end - start + 1).fill(0);
+    const lanes = new Map<string, { top: number; height: number }>();
+    let cursor = start;
+    let y = 0;
+    const extend = (minute: number, pixels: number) => {
+      const step = pixels / Math.max(1, minute - cursor);
+      while (cursor < minute) offsets[++cursor - start] = y += step;
+    };
+    const scale = Math.max(.9, 380 / (end - start));
+    for (let i = 0; i < blocks.length;) {
+      const first = blocks[i].start;
+      extend(first, (first - cursor) * scale);
+      let until = first;
+      let size = 0;
+      do {
+        const block = blocks[i++];
+        const min = block.kind === "task" && compact ? 124 : 84;
+        const slot = Math.max(min, (block.end - block.start) * scale);
+        lanes.set(block.id, { top: y + size + 3, height: slot - 6 });
+        size += slot;
+        until = Math.max(until, block.end);
+      } while (i < blocks.length && blocks[i].start < until);
+      extend(until, size);
+    }
+    extend(end, (end - cursor) * scale);
+    const at = (m: number) => offsets[Math.min(end, Math.max(start, m)) - start];
+    const minute = (px: number) => {
+      const i = offsets.findIndex(v => v >= px);
+      return i < 0 ? end : i === 0 ? start : start + i - 1 + (px - offsets[i - 1]) / (offsets[i] - offsets[i - 1]);
+    };
+    return { at, minute, lanes, height: Math.ceil(y) + 34 };
+  }, [dayStartMin, dayEndMin, plan, compact]);
 
   const addFixed = useCallback(() => {
     const name = fixedTitle.trim();
@@ -186,11 +230,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     persist({ date, dayStart, dayEnd, fixed: nextFixed, tasks });
   }, [fixedTitle, fixedStart, fixedEnd, fixedKind, fixed, tasks, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist]);
 
-  // A folded "More options" section that already holds content opens itself,
-  // so the fixed block it describes is never hidden behind the fold.
+  // Reveal newly loaded appointments. A manual fold leaves the current timeline intact.
   useEffect(() => {
-    if (!moreOpen && (fixedTitle.trim() || fixedStart || fixedEnd || fixed.length)) setMoreOpen(true);
-  }, [fixedTitle, fixedStart, fixedEnd, fixed.length, moreOpen]);
+    if (fixedTitle.trim() || fixedStart || fixedEnd || fixed.length) setMoreOpen(true);
+  }, [fixedTitle, fixedStart, fixedEnd, fixed]);
 
   const addTask = useCallback(() => {
     const title = taskTitle.trim();
@@ -227,6 +270,12 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     setDate(SAMPLE_DATE());
     setDayStart("09:00");
     setDayEnd("17:00");
+    setTaskTitle("Write report");
+    setTaskDuration("60");
+    setTaskPriority("1");
+    setFixedTitle("");
+    setFixedStart("");
+    setFixedEnd("");
     setFixed(sampleFixed);
     setTasks(sampleTasks);
     setPlan(buildPlan(s, e, sampleFixed, sampleTasks));
@@ -261,9 +310,9 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
       setStatus(
         result.unscheduled.length
           ? `${fitted} of ${nextTasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
-          : `All ${nextTasks.length} ${nextTasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
+          : `${nextTasks.length === 1 ? "Your task fits" : "All " + nextTasks.length + " tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
       );
-      timelineRef.current?.scrollIntoView({ block: "nearest" });
+      window.requestAnimationFrame(() => timelineRef.current?.scrollIntoView({ block: "nearest" }));
       persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
     }, 60);
   }, [canPlan, dayStartMin, dayEndMin, fixed, tasks, t, taskTitle, taskDuration, taskPriority, rowDuration, date, dayStart, dayEnd, persist]);
@@ -495,7 +544,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                     <span className={`tbp-tag tbp-tag-p${task.priority}`}>{priorityLabel(task.priority, t)}</span>
                     <strong>{task.title}</strong>
                     <span>{task.duration} min</span>
-                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveTask} onClick={() => removeTask(task.id)}>
+                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveTask + " " + task.title} onClick={() => removeTask(task.id)}>
                       ×
                     </button>
                   </li>
@@ -507,9 +556,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
           </fieldset>
 
 
-          <p className="tbp-status" role="status">
-            {status}
-          </p>
+          {status !== t.taskEmpty ? <p className="tbp-status" role="status">{status}</p> : null}
 
           <div className="capability-actions">
             <button
@@ -527,10 +574,12 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>
           </div>
 
-          <details className="tbp-more" open={moreOpen} onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
-            <summary>{t.moreOptionsLabel}</summary>
+          <details className="tbp-more tbp-fixed-options" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
+            <summary>
+              <strong>{t.moreOptionsLabel}{fixed.length ? " (" + fixed.length + ")" : ""}</strong>
+            </summary>
             <fieldset className="tbp-list">
-            <legend>{t.fixedLegend}</legend>
+              <legend className="tbp-sr">{t.fixedLegend}</legend>
             <div className="tbp-row tbp-row-fixed">
               <div className="tbp-field">
                 <label htmlFor="tbp-fixed-title">{t.fixedTitleLabel}</label>
@@ -564,7 +613,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                     <span>
                       {formatTime(f.start)}–{formatTime(f.end)}
                     </span>
-                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveFixed} onClick={() => removeFixed(f.id)}>
+                    <button type="button" className="tbp-x" aria-label={t.ariaRemoveFixed + " " + f.name} onClick={() => removeFixed(f.id)}>
                       ×
                     </button>
                   </li>
@@ -573,27 +622,25 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             ) : (
               <p className="tbp-empty">{t.fixedEmpty}</p>
             )}
-          </fieldset>
+            </fieldset>
           </details>
 
         </div>
 
-        {plan ? (
-        <div className="tbp-result" ref={timelineRef}>
-          {
+        {plan && hasPlan ? (
+          <div className="tbp-result" ref={timelineRef}>
             <div data-tool-output="">
-              <div className="tbp-timeline" role="region" aria-label={t.timelineLabel}>
+              <div className="tbp-timeline" data-compact={compact || undefined} style={{ height: axis.height }} role="region" aria-label={t.timelineLabel}>
                 <div className="tbp-hours" aria-hidden="true">
                   {hours.map((h) => (
-                    <span key={h} style={{ top: `${((h - dayStartMin) / span) * 100}%` }}>
+                    <span key={h} style={{ top: axis.at(h) }}>
                       {formatTime(h)}
                     </span>
                   ))}
                 </div>
                 <div className="tbp-track" ref={trackRef}>
                   {plan.blocks.map((block) => {
-                    const top = ((block.start - dayStartMin) / span) * 100;
-                    const height = ((block.end - block.start) / span) * 100;
+                    const { top, height } = axis.lanes.get(block.id)!;
                     const dragOffset = dragging && dragging.id === block.id ? dragging.px : 0;
                     return (
                       <div
@@ -608,7 +655,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                           setDragging(null);
                         }}
                         className={`tbp-block tbp-${block.kind}${block.kind === "fixed" ? ` tbp-fixed-${block.fixedKind.toLowerCase()}` : ""}`}
-                        style={{ top: `${top}%`, height: `${height}%`, transform: dragOffset ? `translateY(${dragOffset}px)` : undefined }}
+                        style={{ top, height, transform: dragOffset ? `translateY(${dragOffset}px)` : undefined }}
                         tabIndex={block.kind === "task" ? 0 : undefined}
                         role={block.kind === "task" ? "button" : undefined}
                         onKeyDown={(e) => onBlockKeyDown(e, block)}
@@ -618,7 +665,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                             : undefined
                         }
                       >
-                        <span className="tbp-block-name">{block.name}</span>
+                        <span className="tbp-block-name" title={block.name}>{block.name}</span>
                         <span className="tbp-block-time">
                           {formatTime(block.start)}–{formatTime(block.end)}
                         </span>
@@ -663,10 +710,9 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               </div>
               <p className="tbp-note">{t.keyboardHint}</p>
             </div>
-            }
-            </div>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
+      </div>
 
       <div className="tbp-print-action" data-capability="print-day-plan" data-operation="print-day-plan" data-state="idle">
         <div className="tbp-print-actions">
