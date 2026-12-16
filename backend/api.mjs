@@ -33,7 +33,22 @@ const cookieValue = (request, name) => {
 const clientIp = (request) => request.headers.get("CF-Connecting-IP") || "unknown";
 
 // --- rate limiting -------------------------------------------------------
-async function rateLimit(env, key, limit, windowSeconds) {
+// --- helpers --------------------------------------------------------------
+  // The Worker's own site origin (preview and production differ by env var).
+  // The origin the visitor actually used wins, so workers.dev and the domain both work.
+  function siteOrigin(env, request) {
+    try {
+      const u = new URL(request.url);
+      if (u.hostname !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(u.hostname)) return u.origin;
+    } catch { /* fall through */ }
+    const configured = String(env.NEXT_PUBLIC_SITE_URL || "").trim();
+    if (configured) {
+      try { return new URL(configured).origin; } catch { /* fall through */ }
+    }
+    return new URL(request.url).origin;
+  }
+
+  async function rateLimit(env, key, limit, windowSeconds) {
   if (!env.DB) return;
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
@@ -173,18 +188,18 @@ async function route(request, env, ctx, { url, path, method }) {
     const redirect = url.searchParams.get("redirect_to") || url.searchParams.get("redirect") || "/";
     const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
     if (!signInReady(env)) {
-      const back = new URL(redirect, siteOrigin(env));
+      const back = new URL(redirect, siteOrigin(env, request));
       back.searchParams.set("sign-in", "unavailable");
       return wantsHtml ? Response.redirect(back.toString(), 302) : err(409, "google_not_connected");
     }
     const state = uuid();
     if (env.DB) {
-      await env.DB.prepare("INSERT INTO oauth_states (state_hash, redirect_to, created_at) VALUES (?1,?2,?3)")
-        .bind(await sha256Hex(state), redirect.slice(0, 300), nowIso()).run();
+      await env.DB.prepare("INSERT INTO oauth_states (state_hash, purpose, redirect_to, expires_at) VALUES (?1,'google',?2,?3)")
+        .bind(await sha256Hex(state), redirect.slice(0, 300), new Date(Date.now() + 10 * 60 * 1000).toISOString()).run();
     }
     const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-    auth.searchParams.set("redirect_uri", `${siteOrigin(env)}/api/auth/google/callback`);
+    auth.searchParams.set("redirect_uri", `${siteOrigin(env, request)}/api/auth/google/callback`);
     auth.searchParams.set("response_type", "code");
     auth.searchParams.set("scope", "openid email profile");
     auth.searchParams.set("state", state);
@@ -194,11 +209,11 @@ async function route(request, env, ctx, { url, path, method }) {
   if (path === "/api/auth/google/callback" && method === "GET") {
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
-    const fail = (code_) => Response.redirect(`${siteOrigin(env)}/?sign-in=${code_}`, 302);
+    const fail = (code_) => Response.redirect(`${siteOrigin(env, request)}/?sign-in=${code_}`, 302);
     if (!code || !state || !signInReady(env)) return fail("unavailable");
     if (env.DB) {
       const stateHash = await sha256Hex(state);
-      const row = await env.DB.prepare("SELECT redirect_to FROM oauth_states WHERE state_hash = ?1 AND created_at > ?2")
+      const row = await env.DB.prepare("SELECT redirect_to FROM oauth_states WHERE state_hash = ?1 AND expires_at > ?2")
         .bind(stateHash, new Date(Date.now() - 10 * 60 * 1000).toISOString()).first();
       await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ?1").bind(stateHash).run();
       if (!row) return fail("invalid_state");
@@ -207,7 +222,7 @@ async function route(request, env, ctx, { url, path, method }) {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
-          redirect_uri: `${siteOrigin(env)}/api/auth/google/callback`, grant_type: "authorization_code",
+          redirect_uri: `${siteOrigin(env, request)}/api/auth/google/callback`, grant_type: "authorization_code",
         }).toString(),
       });
       const tokens = await tokenRes.json().catch(() => ({}));
@@ -222,10 +237,14 @@ async function route(request, env, ctx, { url, path, method }) {
       const token = uuid() + uuid();
       await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?1,?2,?3,?4)")
         .bind(await sha256Hex(token), userId, new Date(Date.now() + 30 * 86400 * 1000).toISOString(), nowIso()).run();
-      const back = new URL(row.redirect_to || "/", siteOrigin(env));
-      return json({ ok: true }, 200, {
-        "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
-      }) && Response.redirect(back.toString(), 302);
+      const back = new URL(row.redirect_to || "/", siteOrigin(env, request));
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: back.toString(),
+          "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
+        },
+      });
     }
     return fail("unavailable");
   }
@@ -267,7 +286,7 @@ async function route(request, env, ctx, { url, path, method }) {
     if (!key) return err(503, "stripe_not_connected");
     const price = await priceForKey(env, key, priceKey);
     const user = await currentUser(request, env);
-    const origin = siteOrigin(env);
+    const origin = siteOrigin(env, request);
     const session = await stripeRequest(key, "/checkout/sessions", "POST", {
       mode: "subscription",
       "line_items[0][price]": price.id,
@@ -291,7 +310,7 @@ async function route(request, env, ctx, { url, path, method }) {
     if (!key) return err(503, "stripe_not_connected");
     const portal = await stripeRequest(key, "/billing_portal/sessions", "POST", {
       customer: plan.stripe_customer_id,
-      return_url: `${siteOrigin(env)}/pricing/`,
+      return_url: `${siteOrigin(env, request)}/pricing/`,
     });
     if (portal.status !== 200 || !portal.data.url) return err(502, "portal_failed");
     return json({ url: portal.data.url });

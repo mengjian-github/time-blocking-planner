@@ -69,7 +69,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-71f03dbc-26e-time-blocking-p.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://timeblockingplanner.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_71f03dbc-26e"
 

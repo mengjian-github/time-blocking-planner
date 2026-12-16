@@ -52,7 +52,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [fixed, setFixed] = useState<FixedBlock[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [plan, setPlan] = useState<DayPlan | null>(null);
-  const [state, setState] = useState<"idle" | "success" | "error">("idle");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState<string>(t.taskEmpty);
   const [fixedTitle, setFixedTitle] = useState("");
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
@@ -236,24 +236,29 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
       setStatus(t.errorPlanNeedsTask);
       return;
     }
-    let nextTasks = tasks;
-    if (!tasks.length) {
-      // The visitor typed a task without pressing Add: take the row as it stands.
-      const priority = (Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3);
-      nextTasks = [{ id: nextId(), title: taskTitle.trim(), duration: rowDuration as number, priority }];
-      setTasks(nextTasks);
-    }
-    const result = buildPlan(dayStartMin, dayEndMin, fixed, nextTasks);
-    setPlan(result);
-    setState("success");
-    const fitted = nextTasks.length - result.unscheduled.length;
-    setStatus(
-      result.unscheduled.length
-        ? `${fitted} of ${nextTasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
-        : `All ${nextTasks.length} ${nextTasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
-    );
-    timelineRef.current?.scrollIntoView({ block: "nearest" });
-    persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+    // A brief "working" tick between idle and the result so the run has a
+    // visible start and finish (and the funnel counts the tool being used).
+    setState("working");
+    window.setTimeout(() => {
+      let nextTasks = tasks;
+      if (!tasks.length) {
+        // The visitor typed a task without pressing Add: take the row as it stands.
+        const priority = (Math.min(Math.max(Number(taskPriority) || 1, 1), 3) as 1 | 2 | 3);
+        nextTasks = [{ id: nextId(), title: taskTitle.trim(), duration: rowDuration as number, priority }];
+        setTasks(nextTasks);
+      }
+      const result = buildPlan(dayStartMin, dayEndMin, fixed, nextTasks);
+      setPlan(result);
+      setState("success");
+      const fitted = nextTasks.length - result.unscheduled.length;
+      setStatus(
+        result.unscheduled.length
+          ? `${fitted} of ${nextTasks.length} tasks placed; ${result.unscheduled.length} ${result.unscheduled.length === 1 ? "needs" : "need"} another day.`
+          : `All ${nextTasks.length} ${nextTasks.length === 1 ? "task fits" : "tasks fit"} between ${formatTime(dayStartMin)} and ${formatTime(dayEndMin)}.`,
+      );
+      timelineRef.current?.scrollIntoView({ block: "nearest" });
+      persist({ date, dayStart, dayEnd, fixed, tasks: nextTasks });
+    }, 60);
   }, [canPlan, dayStartMin, dayEndMin, fixed, tasks, t, taskTitle, taskDuration, taskPriority, rowDuration, date, dayStart, dayEnd, persist]);
 
   // Keyboard: a selected block moves by 15 minutes; Delete unschedules it.
