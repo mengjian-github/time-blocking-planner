@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig, Route } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { Analytics } from "@/components/site/Analytics";
 
 // The site's own chrome: one header row (brand left, links grouped close
 // together, the main action at the right end) and the footer's columns.
@@ -28,7 +29,9 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
     </a>
   ));
   return (
-    <Header
+    <>
+      <Analytics />
+      <Header
       brand={<Brand name={brandName} logo={<img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />} />}
       links={<>{links}</>}
       group={{
@@ -49,13 +52,16 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
         </a>
       }
     />
+    </>
   );
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = config.footerGroups ?? [];
   return (
-    <Footer
+    <>
+      <Analytics />
+      <Footer
       smallprint={
         <>
           <p>{config.footerNote ?? ""}</p>
@@ -78,5 +84,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
       ))}
     </Footer>
+    </>
   );
 }

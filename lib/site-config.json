@@ -1648,5 +1648,13 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-EHD4VRZR7X",
+    "clarity": "ztproavymi",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "timeblockingplanner.com"
+    }
   }
 }
