@@ -177,6 +177,18 @@
   padding: 0.2rem 0.35rem 0;
   margin: 0 0 0.1rem;
 }
+/* Advanced tool settings fold behind one disclosure: the first screen keeps
+   only the core decisions visible. */
+.tbp-more { margin: 0; }
+.tbp-more > summary {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--accent, #084E5C);
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+.tbp-more > summary:hover { text-decoration: underline; }
+.tbp-more[open] > summary { margin-bottom: 0.45rem; }
 .tbp-kept {
   list-style: none;
   margin: 0;

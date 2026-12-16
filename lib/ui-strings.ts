@@ -36,6 +36,7 @@ const primary = {
   addFixed: "Add fixed block",
   fixedEmpty: "No fixed blocks yet. Add the appointments and breaks that hold their time.",
   fixedLegend: "Fixed for the day",
+  moreOptionsLabel: "More options — fixed blocks for the day",
   taskTitleLabel: "Task",
   taskDurationLabel: "Estimate (minutes)",
   taskPriorityLabel: "Priority",

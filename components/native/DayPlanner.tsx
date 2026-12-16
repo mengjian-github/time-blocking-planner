@@ -520,7 +520,9 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>
           </div>
 
-          <fieldset className="tbp-list">
+          <details className="tbp-more">
+            <summary>{t.moreOptionsLabel}</summary>
+            <fieldset className="tbp-list">
             <legend>{t.fixedLegend}</legend>
             <div className="tbp-row tbp-row-fixed">
               <div className="tbp-field">
@@ -565,6 +567,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               <p className="tbp-empty">{t.fixedEmpty}</p>
             )}
           </fieldset>
+          </details>
 
         </div>
 
