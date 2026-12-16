@@ -1,6 +1,7 @@
 {
   "title": "Time Blocking Planner — Free, Offline, No Sign-Up",
   "description": "Plan today in focused blocks around fixed appointments and breaks. Free, offline, no sign-up — your daily plan stays on your device.",
+  "dateModified": "2026-12-15",
   "h1": "Time Blocking Planner",
   "heroText": "List today's tasks with rough time estimates, mark your meetings and breaks, and the planner fits everything into free blocks of the day on a draggable timeline. Work that does not fit stays visibly unscheduled, so you can cut scope instead of hoping. This time blocking planner runs in your browser: free, no sign-up, and it works offline once it has loaded.",
   "ctas": [
@@ -77,7 +78,7 @@
       "items": [
         {
           "title": "What free includes",
-          "body": "Planning, auto-fit, the focus timer, the weekly review, local history and printing or PDF export. Nothing on this page asks you to sign in."
+          "body": "Everything runs on one device: your plans live in this browser's storage, so free use asks for no account and works with no network after the first load. Carrying plans to a second device is what the optional sync add-on is for."
         },
         {
           "title": "What sync adds, if you want it",

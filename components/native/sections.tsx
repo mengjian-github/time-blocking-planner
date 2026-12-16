@@ -92,6 +92,12 @@ export function Sections({
   faq?: readonly CopyFaq[];
   faqSectionId?: string;
 }) {
+  const faqInsideSection = Boolean(faq && sections.some((section) => section.id === faqSectionId));
+  const faqItems = faq?.map((entry, i) => ({
+    key: `faq-${i}`,
+    question: entry.question ?? "",
+    answer: entry.answer ?? "",
+  }));
   return (
     <>
       {sections.map((section) => (
@@ -117,17 +123,14 @@ export function Sections({
             />
           ) : null}
           {section.table ? <TableView table={section.table} /> : null}
-          {faq && faqSectionId === section.id ? (
-            <Faq
-              items={faq.map((entry, i) => ({
-                key: `faq-${i}`,
-                question: entry.question,
-                answer: entry.answer,
-              }))}
-            />
-          ) : null}
+          {faq && faqSectionId === section.id ? <Faq items={faqItems ?? []} /> : null}
         </Section>
       ))}
+      {faq && !faqInsideSection ? (
+        <Section id={faqSectionId ?? "faq"} className="ss-wide">
+          <Faq items={faqItems ?? []} />
+        </Section>
+      ) : null}
     </>
   );
 }

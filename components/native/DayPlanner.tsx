@@ -716,8 +716,8 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
 
       <div className="tbp-print-action" data-capability="print-day-plan" data-operation="print-day-plan" data-state="idle">
         <div className="tbp-print-actions">
-          <button type="button" className="tbp-quiet" onClick={printBlank}>{t.printBlank}</button>
-          <button type="button" className="tbp-quiet" onClick={printPlan}>{t.printPlan}</button>
+          <button type="button" className="tbp-quiet" data-shipsite-export onClick={printBlank}>{t.printBlank}</button>
+          <button type="button" className="tbp-quiet" data-shipsite-export onClick={printPlan}>{t.printPlan}</button>
         </div>
         <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output="" />
       </div>

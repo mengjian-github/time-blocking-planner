@@ -31,6 +31,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   return (
     <>
       <Analytics />
+      <a className="ss-skip-link" href="#main">Skip to main content</a>
       <Header
       brand={<Brand name={brandName} logo={<img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />} />}
       links={<>{links}</>}

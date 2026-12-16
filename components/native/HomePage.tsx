@@ -11,6 +11,10 @@ export default function HomePage({ content, config }: { content: any; config: an
   const t = uiStringsFor((config as { language?: string }).language ?? "en");
   const sections = content.sections as Array<{ id: string; title?: string; body?: string }>;
   const last = sections[sections.length - 1];
+  const updated = (content as { dateModified?: string }).dateModified;
+  const updatedLabel = updated
+    ? new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : null;
   const cta = content.ctas?.[0];
   return (
     <>
@@ -21,6 +25,9 @@ export default function HomePage({ content, config }: { content: any; config: an
             <DayPlanner ui={t} />
           </ToolFrame>
         </HeroTool>
+        {updatedLabel ? (
+          <p className="ss-updated">Last updated {updatedLabel}</p>
+        ) : null}
         <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
         <Closing
           id="start"

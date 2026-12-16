@@ -17,7 +17,7 @@
       "body": "A **blank time blocking template** is one printed page for one day, with everything a time-blocked day needs already ruled on it. Down the left edge run the hour lines from the first to the last hour you set in the planner, so each block of time has a row to sit in. Beside them is room to write what happens in that block: an appointment, a task, or a break. The top of the sheet carries the day and the date, and there is a short column at the side for a priority mark — the same 1 — Highest to 5 — Lowest scale the tool uses when it fits tasks into the gaps."
     },
     {
-      "id": "paper-sizes",
+      "id": "formats",
       "title": "Paper sizes and margins it prints on",
       "body": "The template is drawn to fit a single portrait page, and your browser's print dialog decides the rest. On A4 and US Letter alike the hour lines span the full printable width inside the printer's default margins, so nothing is cut off at the edge. If your printer uses another local size, the dialog scales the sheet to it the same way. For a **time blocking template PDF** instead of paper, choose \"Save as PDF\" in the same dialog: the file keeps the A4-style proportions and prints identically later.",
       "table": {
@@ -36,7 +36,7 @@
       "body": "One sheet holds one day, so a week is several sheets — and that is deliberate: a day-at-a-time sheet stays readable, where a cramped week grid does not. Print five blank templates on Sunday evening and fill one in each morning by hand, or plan each day in the planner first and print the filled plan. Either way the sheet is the same size, so the week stacks neatly in a folder."
     },
     {
-      "id": "which-to-print",
+      "id": "export-tool",
       "title": "Blank sheet or filled plan: which to print when",
       "body": "Two print buttons cover both uses. **Print blank template** gives you the empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen. **Print day plan / PDF** prints the plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled.",
       "table": {
