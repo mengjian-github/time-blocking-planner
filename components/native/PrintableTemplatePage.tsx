@@ -1,14 +1,12 @@
-import { HeroTool, ToolFrame, Closing } from "@/components/Layout";
+import { Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { Sections } from "./sections";
-import DayPlanner from "./DayPlanner";
 
-// The printable-template page: the same planner, here for what comes off it —
-// the blank sheet and the filled-in plan, both printed or saved as PDF from
-// the tool's own print actions. Sections follow the draft's order.
+// The printable-template page: a guide about what comes off the planner — the
+// blank sheet and the filled-in plan, both printed or saved as PDF from the
+// tool's own print actions. The tool itself lives on the home page; this page
+// teaches the task and hands the reader over with a link.
 export default function PrintableTemplatePage({ content, config }: { content: any; config: any }) {
-  const t = uiStringsFor((config as { language?: string }).language ?? "en");
   const sections = content.sections as Array<{ id: string; title?: string; body?: string }>;
   const last = sections[sections.length - 1];
   const cta = content.ctas?.[0];
@@ -16,18 +14,24 @@ export default function PrintableTemplatePage({ content, config }: { content: an
     <>
       <SiteHeader config={config} route={content.route} />
       <main id="main">
-        <HeroTool title={content.h1} intro={content.heroText}>
-          <ToolFrame id="plan" label={t.timelineLabel} state="idle">
-            <DayPlanner ui={t} />
-          </ToolFrame>
-        </HeroTool>
+        <section id="template" aria-labelledby="template-title" className="ss-hero ss-lines">
+          <div className="ss-hero-head">
+            <h1 id="template-title">{content.h1}</h1>
+          </div>
+          <div className="ss-hero-intro">
+            {inline(content.heroText)}
+            <p>
+              <a className="ss-primary" href="/#plan">{cta?.label ?? "Open the planner"}</a>
+            </p>
+          </div>
+        </section>
         <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="faq" />
         <Closing
           id="print"
           title={last?.title}
           line={last?.body}
           action={
-            <a className="ss-primary" href="#plan">
+            <a className="ss-primary" href="/#plan">
               {cta?.label ?? "Print your day"}
             </a>
           }

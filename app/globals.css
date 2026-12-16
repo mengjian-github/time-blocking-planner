@@ -66,11 +66,18 @@
    hero would otherwise stack the hero's bottom padding on its own top padding. */
 .ss-hero + .ss-section { padding-block-start: 0; }
 
+/* ---- First screen (P4): the whole tool loop fits a 1440x900 desktop screen.
+   A tighter header band and a tighter top of the hero above the tool keep the
+   loop's last controls (the print actions) inside the first screen. ---- */
+.ss-header-row { min-block-size: 44px; }
+.ss-hero { padding-block-start: var(--space-3xs); row-gap: var(--space-2xs); }
+.ss-hero-head > :is(h1, :has(h1)) { margin-block-end: var(--space-3xs); }
+
 /* ---- Day planner tool (.tbp) ---- */
 .tbp {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.5rem;
 }
 .tbp-grid {
   display: grid;

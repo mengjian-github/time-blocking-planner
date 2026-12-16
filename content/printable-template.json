@@ -19,7 +19,7 @@
     {
       "id": "export-tool",
       "title": "Print a day in three steps",
-      "body": "The planner on this page does the scheduling for you. Type each task into the task inbox with an estimate of how long it takes, add the fixed appointments and breaks, then press **Plan my day** — it fits the tasks into the free gaps in priority order and lays the whole day out on the timeline.",
+      "body": "The [offline time blocking planner](/) does the scheduling for you. Type each task into the task inbox with an estimate of how long it takes, add the fixed appointments and breaks, then press **Plan my day** — it fits the tasks into the free gaps in priority order and lays the whole day out on the timeline.",
       "steps": [
         {
           "title": "Add your tasks and fixed blocks",
@@ -38,7 +38,7 @@
     {
       "id": "formats",
       "title": "What you can print",
-      "body": "Two sheets come off this page, and both are print-ready at standard paper sizes. **Print blank template** gives you the empty day sheet with the hour lines already drawn; **Print day plan / PDF** prints the plan you built, exactly as arranged, including the unscheduled carry-over list.",
+      "body": "Two sheets come off the planner, and both are print-ready at standard paper sizes. **Print blank template** gives you the empty day sheet with the hour lines already drawn; **Print day plan / PDF** prints the plan you built, exactly as arranged, including the unscheduled carry-over list.",
       "items": [
         {
           "title": "The blank template",
@@ -97,7 +97,7 @@
     {
       "id": "print-now",
       "title": "Print your day",
-      "body": "Add a task above and press **Print day plan / PDF** to take today's sheet with you — or **Print blank template** for a clean sheet to fill in by hand."
+      "body": "Open the [planner](/#plan), add a task and press **Print day plan / PDF** to take today's sheet with you — or **Print blank template** for a clean sheet to fill in by hand."
     }
   ],
   "faq": [
