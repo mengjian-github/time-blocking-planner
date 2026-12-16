@@ -543,7 +543,7 @@ body :where(button,a,input,select,summary):focus-visible { outline:3px solid var
   body .ss-section td[data-column]:not(:first-child)::before { content:attr(data-column); display:block; font-size:.78rem; line-height:1.4; font-weight:650; color:var(--text-muted); margin-bottom:4px }
 }
 
-html:root { --font-display:"Segoe UI",system-ui,sans-serif; --border-faint:#c1d5db; --text-muted:#3b5963; --text:#133643; --accent:#086276; --background:#f3f9fa }
+html:root { --font-display:"Segoe UI",system-ui,sans-serif; --border-faint:#c1d5db; --text-muted:color-mix(in srgb, var(--text) 87%, var(--background)); --text:#133643; --accent:#086276; --background:#f3f9fa }
 body { color:var(--text); background:#fff; font-family:"Segoe UI",system-ui,sans-serif }
 body .ss-header { background:#fff; border-bottom:1px solid #d4e4e8 }
 body .ss-hero-head h1 { font-size:clamp(1.85rem,4.2vw,3.6rem) }
