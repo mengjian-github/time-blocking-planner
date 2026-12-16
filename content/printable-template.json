@@ -8,55 +8,37 @@
       "label": "Print my day",
       "href": "/printable-template/",
       "primary": true
-    },
-    {
-      "label": "See what's free",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "export-tool",
-      "title": "Print a day in three steps",
-      "body": "The [offline time blocking planner](/) does the scheduling for you. Type each task into the task inbox with an estimate of how long it takes, add the fixed appointments and breaks, then press **Plan my day** — it fits the tasks into the free gaps in priority order and lays the whole day out on the timeline.",
-      "steps": [
-        {
-          "title": "Add your tasks and fixed blocks",
-          "body": "Type a task with its estimate in minutes (5 to 480) and a priority from 1 — Highest to 5 — Lowest. A meeting, a dentist visit or a lunch break goes in as a fixed block with a start and end time."
-        },
-        {
-          "title": "Check the timeline",
-          "body": "The planner draws the day on the timeline: fixed blocks in place, tasks fitted around them, and anything that does not fit listed under Unscheduled so nothing quietly disappears. Drag a task with the mouse, or edit its start time from the keyboard, until the order feels right."
-        },
-        {
-          "title": "Print or save as PDF",
-          "body": "Press **Print day plan / PDF**. Your browser's own print dialog opens for paper or a PDF file. The plan is drawn on your device and handed straight to that dialog — it never touches a server, so it works on a plane or with the Wi-Fi off."
-        }
-      ]
+      "id": "blank-sheet",
+      "title": "What the blank sheet contains",
+      "body": "A **blank time blocking template** is one printed page for one day, with everything a time-blocked day needs already ruled on it. Down the left edge run the hour lines from the first to the last hour you set in the planner, so each block of time has a row to sit in. Beside them is room to write what happens in that block: an appointment, a task, or a break. The top of the sheet carries the day and the date, and there is a short column at the side for a priority mark — the same 1 — Highest to 5 — Lowest scale the tool uses when it fits tasks into the gaps."
     },
     {
-      "id": "formats",
-      "title": "What you can print",
-      "body": "Two sheets come off the planner, and both are print-ready at standard paper sizes. **Print blank template** gives you the empty day sheet with the hour lines already drawn; **Print day plan / PDF** prints the plan you built, exactly as arranged, including the unscheduled carry-over list.",
-      "items": [
-        {
-          "title": "The blank template",
-          "body": "An empty day sheet for planning on paper. Print several for the week and write appointments, tasks and breaks in by hand."
-        },
-        {
-          "title": "Your filled-in plan",
-          "body": "Everything you scheduled in the tool, printed as you arranged it: appointments in place, tasks in their blocks, and anything that did not fit listed under Unscheduled so you can carry it over."
-        },
-        {
-          "title": "A PDF copy",
-          "body": "The same sheet saved as a PDF through your browser's print dialog, if you plan on a tablet or want a copy in your files."
-        },
-        {
-          "title": "Any paper you have",
-          "body": "The browser print dialog chooses the paper size and orientation your printer supports, whether that is A4, US Letter or another local size."
-        }
-      ],
+      "id": "paper-sizes",
+      "title": "Paper sizes and margins it prints on",
+      "body": "The template is drawn to fit a single portrait page, and your browser's print dialog decides the rest. On A4 and US Letter alike the hour lines span the full printable width inside the printer's default margins, so nothing is cut off at the edge. If your printer uses another local size, the dialog scales the sheet to it the same way. For a **time blocking template PDF** instead of paper, choose \"Save as PDF\" in the same dialog: the file keeps the A4-style proportions and prints identically later.",
+      "table": {
+        "caption": "How the sheet maps onto common paper",
+        "columns": ["Paper", "Orientation", "What fits"],
+        "rows": [
+          { "cells": ["A4", "Portrait", "A full day, hour lines top to bottom"] },
+          { "cells": ["US Letter", "Portrait", "The same day at Letter height"] },
+          { "cells": ["Save as PDF", "Portrait", "A copy for later, same proportions"] }
+        ]
+      }
+    },
+    {
+      "id": "whole-week",
+      "title": "Printing a whole week on several sheets",
+      "body": "One sheet holds one day, so a week is several sheets — and that is deliberate: a day-at-a-time sheet stays readable, where a cramped week grid does not. Print five blank templates on Sunday evening and fill one in each morning by hand, or plan each day in the planner first and print the filled plan. Either way the sheet is the same size, so the week stacks neatly in a folder."
+    },
+    {
+      "id": "which-to-print",
+      "title": "Blank sheet or filled plan: which to print when",
+      "body": "Two print buttons cover both uses. **Print blank template** gives you the empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen. **Print day plan / PDF** prints the plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled.",
       "table": {
         "caption": "Choosing between the two sheets",
         "columns": [
@@ -90,6 +72,11 @@
       }
     },
     {
+      "id": "no-internet",
+      "title": "Why the blank sheet works with no internet",
+      "body": "The sheet is drawn by the page that is already open in your browser, not fetched from a server when you press print. After your first visit the planner and its print output run entirely on your device, so you can open it before a flight and print a **printable time blocking template** or a filled plan with the Wi-Fi off. Nothing is uploaded either way: the sheet goes straight from your device to the print dialog or the PDF file."
+    },
+    {
       "id": "faq",
       "title": "Printing questions",
       "body": "Short answers to what people ask before they print."
@@ -103,7 +90,7 @@
   "faq": [
     {
       "question": "Is the printable template really free?",
-      "answer": "Yes. The planner and every sheet it prints are free, with no sign-up and no limit on prints. The only paid thing on this site is optional sync between your own devices, which you never need to print."
+      "answer": "Yes. The planner and every sheet it prints are free to use, with no sign-up, no account and no limit on how many sheets you print."
     },
     {
       "question": "Do I need an internet connection to print?",
@@ -143,11 +130,6 @@
         "name": "Time Blocking Planner",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "Any modern web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
         "url": "https://site.example/printable-template/"
       },
       {
@@ -158,7 +140,7 @@
             "name": "Is the printable template really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The planner and every sheet it prints are free, with no sign-up and no limit on prints. The only paid thing on this site is optional sync between your own devices, which you never need to print."
+              "text": "Yes. The planner and every sheet it prints are free to use, with no sign-up, no account and no limit on how many sheets you print."
             }
           },
           {
