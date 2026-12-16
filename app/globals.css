@@ -396,7 +396,17 @@
   white-space: nowrap;
   border: 0;
 }
-.tbp-print-sheet { display: none; }
+.tbp-print-sheet {
+    display: block;
+    max-height: 24rem;
+    overflow: auto;
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--border, #C9D6D9);
+    border-radius: 8px;
+  }
+  .tbp-print-sheet:empty { display: none; }
 @media print {
   .ss-header, .ss-footer, .tbp, .tbp-print-actions { display: none !important; }
   .tbp-print-sheet { display: block !important; }

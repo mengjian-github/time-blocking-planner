@@ -656,7 +656,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
           <button type="button" className="tbp-secondary" onClick={printBlank}>{t.printBlank}</button>
           <button type="button" className="tbp-secondary" onClick={printPlan}>{t.printPlan}</button>
         </div>
-        <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" aria-hidden="true" />
+        <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output="" />
       </div>
       {restored ? <span className="tbp-sr">{t.syncSaveState}</span> : null}
     </div>
