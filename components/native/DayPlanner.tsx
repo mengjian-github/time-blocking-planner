@@ -58,6 +58,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
   const [fixedStart, setFixedStart] = useState("");
   const [fixedEnd, setFixedEnd] = useState("");
+  const [moreOpen, setMoreOpen] = useState(false);
   // The opening example: the required fields start filled so the first press
   // of "Plan my day" already schedules a real task instead of erroring.
   const [taskTitle, setTaskTitle] = useState("Write report");
@@ -184,6 +185,12 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     setStatus(`${name} holds ${formatTime(s)}–${formatTime(e)}.`);
     persist({ date, dayStart, dayEnd, fixed: nextFixed, tasks });
   }, [fixedTitle, fixedStart, fixedEnd, fixedKind, fixed, tasks, dayStartMin, dayEndMin, dayStart, dayEnd, date, t, persist]);
+
+  // A folded "More options" section that already holds content opens itself,
+  // so the fixed block it describes is never hidden behind the fold.
+  useEffect(() => {
+    if (!moreOpen && (fixedTitle.trim() || fixedStart || fixedEnd || fixed.length)) setMoreOpen(true);
+  }, [fixedTitle, fixedStart, fixedEnd, fixed.length, moreOpen]);
 
   const addTask = useCallback(() => {
     const title = taskTitle.trim();
@@ -520,7 +527,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>
           </div>
 
-          <details className="tbp-more">
+          <details className="tbp-more" open={moreOpen} onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
             <summary>{t.moreOptionsLabel}</summary>
             <fieldset className="tbp-list">
             <legend>{t.fixedLegend}</legend>
