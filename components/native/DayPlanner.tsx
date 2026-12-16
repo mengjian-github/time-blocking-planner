@@ -509,7 +509,6 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               {t.sampleLabel}
             </button>
             <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>
-            {!canPlan ? <p className="tbp-hint">{t.planHint}</p> : null}
           </div>
 
           <fieldset className="tbp-list">

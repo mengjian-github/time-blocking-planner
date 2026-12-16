@@ -19,6 +19,7 @@ export default function ContactForm() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
         }),
@@ -43,6 +44,10 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={submit} data-shipsite-contact>
+      <label className="field">
+        <span className="field-label">Your name</span>
+        <input type="text" name="name" autoComplete="name" placeholder="Your name (optional)" />
+      </label>
       <label className="field">
         <span className="field-label">Your email (for the reply)</span>
         <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />

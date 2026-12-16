@@ -1652,6 +1652,7 @@
   "analyticsTags": {
     "ga4": "G-EHD4VRZR7X",
     "clarity": "ztproavymi",
+    "gtm": "GTM-MJN995WV",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "timeblockingplanner.com"
