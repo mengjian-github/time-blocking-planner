@@ -10,7 +10,7 @@ export type CopySection = {
   title?: string;
   body?: string;
   steps?: CopyStep[];
-  items?: CopyStep[];
+  items?: Array<CopyStep | string>;
   table?: unknown;
 };
 export type CopyFaq = { question?: string; answer?: string };
@@ -88,9 +88,11 @@ export function Sections({
   sections,
   faq,
   faqSectionId,
+  sectionVisuals,
 }: {
   showOpenGaps?: boolean;
   sections: readonly CopySection[];
+  sectionVisuals?: Record<string, ReactNode>;
   faq?: readonly CopyFaq[];
   faqSectionId?: string;
 }) {
@@ -122,11 +124,12 @@ export function Sections({
             <Points
               items={section.items.map((item, i) => ({
                 key: `${section.id}-item-${i}`,
-                title: item.title,
-                text: rich(item.body ?? item.text),
+                title: typeof item === "string" ? undefined : item.title,
+                text: rich(typeof item === "string" ? item : item.body ?? item.text),
               }))}
             />
           ) : null}
+          {sectionVisuals?.[section.id] ?? null}
           {section.table ? (
             <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>
               <TableView table={section.table} />

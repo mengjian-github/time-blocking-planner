@@ -690,7 +690,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
           {demo && <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>}
         </div>
 
-        {plan && hasPlan ? (
+        {displayPlan ? (
           <div className="tbp-result" ref={timelineRef}>
             <div data-tool-output="">
               <div className="tbp-clock-head"><h3>{t.timelineLabel}</h3><span>{date}</span></div>
@@ -709,7 +709,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                   ))}
                 </div>
                 <div className="tbp-track" ref={trackRef}>
-                  {plan.blocks.map((block) => {
+                  {displayPlan.blocks.map((block) => {
                     const { top, height, lane, count } = axis.lanes.get(block.id)!;
                     const compact = height < 53 || count > 1;
                     const dragOffset = dragging && dragging.id === block.id ? dragging.px : 0;
@@ -749,10 +749,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                   })}
                 </div>
               </div>
-              {plan.unscheduled.length > 0 && <div className="tbp-unscheduled">
+              {displayPlan.unscheduled.length > 0 && <div className="tbp-unscheduled">
                 <h3>{t.unscheduledTitle}</h3>
                   <ul>
-                    {plan.unscheduled.map((task) => (
+                    {displayPlan.unscheduled.map((task) => (
                       <li key={task.id}>
                         {task.title} · {task.duration} min
                       </li>

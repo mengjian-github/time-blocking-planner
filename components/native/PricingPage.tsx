@@ -69,7 +69,7 @@ export default function PricingPage({ content, config }: { content: any; config:
             )}
           </div>
         </section>
-        <Section id="plans" title={undefined as unknown as string}>
+        <Section id="plans" title={undefined as unknown as string} className="ss-wide">
           <Plans
             periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}
             defaultPeriod="month"

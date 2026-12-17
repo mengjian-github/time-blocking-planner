@@ -9,7 +9,7 @@ export default function CopyPage({ route, content, config }: { route: { path: st
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main" className={route.path === "/privacy/" ? "tbp-copy tbp-reading" : "tbp-copy"}>
+      <main id="main" className={["/privacy/", "/cookies/"].includes(route.path) ? "tbp-copy tbp-reading" : "tbp-copy"}>
         <section className="ss-hero ss-lines" aria-labelledby="page-title">
           <div className="ss-hero-head">
             <h1 id="page-title">{content.h1}</h1>
