@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/lib/site-config";
 import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig, Route } from "@/lib/site-config";
@@ -65,6 +66,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <Footer
       smallprint={
         <>
+          <p><a href={`mailto:${contactEmail}`} style={{ overflowWrap: "anywhere" }}>{contactEmail}</a></p>
           <p>{config.footerNote ?? ""}</p>
           <p>
             © {new Date().getFullYear()} {config.brandName ?? "Time Blocking Planner"}

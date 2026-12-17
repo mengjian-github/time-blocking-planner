@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/site-config";
 import { Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Sections } from "./sections";
@@ -21,6 +22,7 @@ export default function ContactPage({ content, config }: { content: any; config:
         </section>
         <Section id="write" title="Write to the owner">
           <ContactForm />
+          <p>Or email <a href={`mailto:${contactEmail}`} style={{ overflowWrap: "anywhere" }}>{contactEmail}</a></p>
         </Section>
         <Sections
           sections={(content.sections as Array<{ id: string }>).filter((s) => s.id !== "write")}

@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/site-config";
 import { Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Sections } from "./sections";
@@ -19,6 +20,7 @@ export default function CopyPage({ content, config }: { content: any; config: an
           </div>
         </section>
         <Sections sections={content.sections} faq={content.faq} faqSectionId="faq" />
+        <p>Questions? Email <a href={`mailto:${contactEmail}`} style={{ overflowWrap: "anywhere" }}>{contactEmail}</a></p>
         {cta ? (
           <Closing
             id="next"

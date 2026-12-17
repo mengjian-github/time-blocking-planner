@@ -1,5 +1,7 @@
 import rawSiteConfig from "./site-config.json";
 
+export const contactEmail = "hello@timeblockingplanner.com";
+
 export type Route = {
   path: string;
   contentKey: string;
