@@ -19,7 +19,7 @@ export default function HomePage({ content, config }: { content: any; config: an
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main">
+      <main id="main" className="tbp-reading">
         <HeroTool title={content.h1} intro={content.heroText}>
           <ToolFrame id="plan" label={t.timelineLabel} state="idle">
             <DayPlanner ui={t} />
@@ -28,7 +28,7 @@ export default function HomePage({ content, config }: { content: any; config: an
         {updatedLabel ? (
           <p className="ss-updated">Last updated {updatedLabel}</p>
         ) : null}
-        <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
+        <Sections showOpenGaps sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
         <Closing
           id="start"
           title={last?.title}

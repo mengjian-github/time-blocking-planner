@@ -1,1 +1,28 @@
-{}
+{
+  "/images/open-gaps.png": {
+    "width": 1120,
+    "height": 200,
+    "variants": [
+      {
+        "src": "/images/derived/open-gaps.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/open-gaps.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/open-gaps.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/open-gaps.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

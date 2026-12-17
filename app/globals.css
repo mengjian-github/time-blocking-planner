@@ -522,7 +522,7 @@ body .ss-section .ss-head { gap:12px }
 @media (min-width:64rem) {
   body .ss-section[data-reading]>.ss-container,
   body .ss-section[data-reading]~.ss-section>.ss-container,
-  body .ss-index>.ss-container { --ss-measure:48rem }
+  body .ss-index>.ss-container { --ss-measure:var(--article-measure,48rem) }
   body .ss-section[data-reading]~.ss-section.ss-wide>.ss-container { max-inline-size:none }
 }
 body .ss-section h2,body .ss-closing h2 { font-weight:730; font-size:clamp(1.5rem,2.8vw,2.25rem); line-height:1.17; letter-spacing:-.035em; text-wrap:balance }
@@ -557,7 +557,7 @@ body { color:var(--text); background:#fff; font-family:"Segoe UI",system-ui,sans
 body .ss-header { background:#fff; border-bottom:1px solid #d4e4e8 }
 body .ss-hero-head h1 { font-size:clamp(1.85rem,4.2vw,3.6rem) }
 body .ss-hero { background:linear-gradient(180deg,#e6f6f6 0%,#f8fbfc 100%) }
-body .ss-hero:has(#plan) { background:linear-gradient(150deg,#d5f3ed 0%,#ebf7fc 55%,#e4f0fc 100%) }
+body .ss-hero:has(#plan) { background:#ebf7fc }
 body .ss-hero .ss-hero-tool { max-width:1100px }
 #plan.ss-tool { display:block; border:1px solid #b6d2d9; border-radius:22px; padding:clamp(16px,2.4vw,32px); background:#fff; color:var(--text); box-shadow:0 14px 34px #13404d0e }
 #plan .tbp { min-width:0; padding:0; color:var(--text) }
@@ -763,7 +763,7 @@ body #main:has(#write .contact-form)>.ss-section.ss-lines { padding-block:clamp(
     }
   }
   body main.tbp-copy > .ss-section.ss-lines > .ss-container {
-    --ss-measure:48rem; inline-size:revert-layer; margin-inline:revert-layer;
+    --ss-measure:var(--article-measure,48rem); inline-size:revert-layer; margin-inline:revert-layer;
     row-gap:clamp(12px,1vw,16px);
   }
   main.tbp-copy > .ss-section.ss-lines { padding-block:clamp(16px,1.6vw,24px) }
@@ -772,4 +772,11 @@ body #main:has(#write .contact-form)>.ss-section.ss-lines { padding-block:clamp(
   main.tbp-copy > .ss-section h2 { font-size:clamp(1.375rem,2.2vw,1.875rem); line-height:1.22 }
   main.tbp-copy .ss-point { gap:6px }
   main.tbp-copy > .ss-hero.ss-lines { row-gap:14px; padding-block:clamp(24px,2.8vw,40px) }
+}
+
+@media screen {
+  .tbp-reading { --article-measure: 36rem; }
+  .tbp-reading :is(.ss-section, .ss-hero-intro, .ss-closing) {
+    --ss-measure: var(--article-measure);
+  }
 }

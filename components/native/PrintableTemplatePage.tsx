@@ -13,7 +13,7 @@ export default function PrintableTemplatePage({ content, config }: { content: an
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main">
+      <main id="main" className="tbp-reading">
         <section id="template" aria-labelledby="template-title" className="ss-hero ss-lines">
           <div className="ss-hero-head">
             <h1 id="template-title">{content.h1}</h1>

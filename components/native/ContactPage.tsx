@@ -17,6 +17,7 @@ export default function ContactPage({ content, config }: { content: any; config:
           </div>
           <div className="ss-hero-intro">
             <p>{inline(content.heroText)}</p>
+            <small>Last updated <time dateTime="2026-12-15">December 15, 2026</time></small>
           </div>
         </section>
         <Section id="write" title="Write to the owner">

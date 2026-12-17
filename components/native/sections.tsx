@@ -84,10 +84,12 @@ function TableView({ table }: { table: unknown }) {
 }
 
 export function Sections({
+  showOpenGaps,
   sections,
   faq,
   faqSectionId,
 }: {
+  showOpenGaps?: boolean;
   sections: readonly CopySection[];
   faq?: readonly CopyFaq[];
   faqSectionId?: string;
@@ -103,6 +105,9 @@ export function Sections({
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title} className={faq && faqSectionId === section.id ? "ss-wide" : undefined}>
           {section.body ? <p>{rich(section.body)}</p> : null}
+          {showOpenGaps && section.id === "how-it-works" ? (
+            <img src="/images/open-gaps.png" width={560} height={100} loading="lazy" alt="Abstract time blocks separated by fixed gaps, with one block waiting below the strip." />
+          ) : null}
           {section.steps?.length ? (
             <Points
               ordered

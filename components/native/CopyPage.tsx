@@ -4,12 +4,12 @@ import { Sections } from "./sections";
 
 // The legal and reference pages: one honest article on the content column,
 // the page's own link forward at the end, nothing between it and the tool.
-export default function CopyPage({ content, config }: { content: any; config: any }) {
+export default function CopyPage({ route, content, config }: { route: { path: string }; content: any; config: any }) {
   const cta = content.ctas?.[0];
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main" className="tbp-copy">
+      <main id="main" className={route.path === "/privacy/" ? "tbp-copy tbp-reading" : "tbp-copy"}>
         <section className="ss-hero ss-lines" aria-labelledby="page-title">
           <div className="ss-hero-head">
             <h1 id="page-title">{content.h1}</h1>

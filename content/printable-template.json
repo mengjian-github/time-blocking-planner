@@ -106,7 +106,7 @@
     },
     {
       "question": "Does printing work on a phone or tablet?",
-      "answer": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles AirPrint and other mobile printing. For a consistent page, save a PDF and print from there."
+      "answer": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles [AirPrint](https://support.apple.com/en-us/109349) and other mobile printing. For a consistent page, save a PDF and print from there."
     },
     {
       "question": "Where does my plan go when I print it?",
