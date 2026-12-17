@@ -6,7 +6,7 @@
   "heroText": "List today's tasks with rough time estimates, mark your meetings and breaks, and the planner fits everything into free blocks of the day on a draggable timeline. Work that does not fit stays visibly unscheduled, so you can cut scope instead of hoping. This time blocking planner runs in your browser: free, no sign-up, and it works offline once it has loaded.",
   "ctas": [
     {
-      "label": "Plan today",
+      "label": "Add task",
       "href": "/",
       "primary": true
     },
