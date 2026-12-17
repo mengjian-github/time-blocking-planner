@@ -68,6 +68,8 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [taskDuration, setTaskDuration] = useState("60");
   const [taskPriority, setTaskPriority] = useState("1");
   const [restored, setRestored] = useState(false);
+  const [notSaved, setNotSaved] = useState(false);
+  const readFailed = useRef(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const printSheetRef = useRef<HTMLDivElement>(null);
   const printSummaryRef = useRef<HTMLParagraphElement>(null);
@@ -144,17 +146,20 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
         setRestored(true);
       }
     } catch {
-      /* a kept plan this browser can't read is simply dropped */
+      // Do not overwrite an existing plan when this tab cannot restore it.
+      readFailed.current = true;
+      setNotSaved(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const persist = useCallback((next: Persisted) => {
-    if (sampleBackup.current) return;
+    if (sampleBackup.current || readFailed.current) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setNotSaved(false);
     } catch {
-      /* private mode keeps the plan for this visit only */
+      setNotSaved(true);
     }
   }, []);
 
@@ -597,6 +602,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
 
 
           {status !== t.taskEmpty ? <p className="tbp-status" role="status">{status}</p> : null}
+          {notSaved && !demo && <p className="tbp-status" role="alert">Not saved. Browser storage is unavailable. Print or copy your plan before leaving this page.</p>}
 
           <div className="tbp-tools">
           <div className="tbp-settings">
@@ -760,7 +766,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
       </div>
 
 
-      {restored ? <span className="tbp-sr">{t.syncSaveState}</span> : null}
+      {restored && !notSaved ? <span className="tbp-sr">{t.syncSaveState}</span> : null}
     </div>
   );
 }

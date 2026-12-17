@@ -35,7 +35,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           line={last?.body}
           action={
             <a className="ss-primary" href="#plan">
-              {cta?.label ?? "Plan today"}
+              {cta?.label ?? t.addTask}
             </a>
           }
         />
