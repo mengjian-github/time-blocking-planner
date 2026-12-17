@@ -1643,6 +1643,7 @@
   ],
   "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync.",
   "contactEmail": "hello@timeblockingplanner.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1650,7 +1651,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EHD4VRZR7X",
     "clarity": "ztproavymi",

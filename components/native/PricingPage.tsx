@@ -44,6 +44,8 @@ export default function PricingPage({ content, config }: { content: any; config:
   const plus = planItems.find((i) => i.title.startsWith("Sync Plus —"));
   const plusYear = planItems.find((i) => i.title.startsWith("Sync Plus (yearly)"));
   const comparison = content.sections.find((s: any) => s.id === "comparison");
+  const updated = content.dateModified ?? comparison?.table?.rows
+    ?.map((row: { observedAt?: string }) => row.observedAt).filter(Boolean).sort().pop();
   const trust = content.sections.find((s: any) => s.id === "trust");
   const faqSection = content.sections.find((s: any) => s.id === "faq");
   const cta = content.ctas?.[0];
@@ -60,6 +62,11 @@ export default function PricingPage({ content, config }: { content: any; config:
           </div>
           <div className="ss-hero-intro">
             <p>{inline(content.heroText)}</p>
+            {updated && (
+              <p className="ss-smallprint">Last updated <time dateTime={updated}>
+                {new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time></p>
+            )}
           </div>
         </section>
         <Section id="plans" title={undefined as unknown as string}>
