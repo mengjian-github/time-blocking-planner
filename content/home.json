@@ -41,6 +41,25 @@
       ]
     },
     {
+      "id": "lunch-example",
+      "title": "See how three tasks fit around lunch",
+      "body": "Give the time block planner a 10:00–15:00 workday with lunch fixed from 12:00 to 13:00. After the proposal, only 30 minutes remain before lunch. The budget review needs a full hour, so the planner saves it for 13:00 and fits the receipts into the morning gap.",
+      "table": {
+        "columns": ["Before: task", "Estimate", "Priority", "After: scheduled time"],
+        "rows": [
+          { "cells": ["Draft proposal", "90 min", "High", "10:00–11:30"] },
+          { "cells": ["File receipts", "30 min", "Low", "11:30–12:00"] },
+          { "cells": ["Lunch", "60 min", "Fixed", "12:00–13:00"] },
+          { "cells": ["Review budget", "60 min", "Medium", "13:00–14:00"] }
+        ]
+      }
+    },
+    {
+      "id": "try-your-tasks",
+      "title": "Try it with your own tasks",
+      "body": "[Return to the daily time blocking planner](#plan) and add your tasks with estimates and priorities. Set your workday and lunch under **Hours & fixed blocks**, then choose **Plan my day**. When you use this time blocking planner online, you can still adjust the schedule by hand. For example, to take a longer break, change the budget review’s **Start** to 14:00 and press Enter. The review ends at 15:00 and lunch stays put."
+    },
+    {
       "id": "tool-support",
       "title": "What the planner does all day",
       "body": "Everything below is part of the same page — no separate app to install, nothing to configure before your first plan.",

@@ -122,7 +122,11 @@ export function Sections({
               }))}
             />
           ) : null}
-          {section.table ? <TableView table={section.table} /> : null}
+          {section.table ? (
+            <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>
+              <TableView table={section.table} />
+            </div>
+          ) : null}
           {faq && faqSectionId === section.id ? <Faq items={faqItems ?? []} /> : null}
         </Section>
       ))}
