@@ -1642,6 +1642,7 @@
     }
   ],
   "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync.",
+  "contactEmail": "hello@timeblockingplanner.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1649,9 +1650,11 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EHD4VRZR7X",
     "clarity": "ztproavymi",
+    "cloudflare": "f738c52fc5bc4548a9031af50387621c",
     "gtm": "GTM-MJN995WV",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
