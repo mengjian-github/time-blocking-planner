@@ -174,6 +174,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   // The clock, blocks and dragging share one linear scale. Editors live in
   // the inbox and concurrent appointments share the horizontal space.
   const hasPlan = Boolean(plan && (tasks.length || fixed.length));
+  const displayPlan = hasPlan ? plan : null;
   const axis = useMemo(() => {
     const blocks = plan?.blocks ?? [];
     const start = Math.min(dayStartMin, ...blocks.map(b => b.start));
