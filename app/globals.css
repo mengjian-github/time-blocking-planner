@@ -517,14 +517,6 @@ body .ss-hero-intro p { margin:0 auto; text-wrap:pretty; font-size:1.06rem; line
 body .ss-section.ss-lines { padding-block:clamp(36px,5vw,72px) }
 body .ss-section.ss-lines>.ss-container { margin-inline:auto; width:100%; min-width:0 }
 body .ss-section .ss-head { gap:12px }
-/* Keep the reading track stable as Work Sans replaces the fallback.
-   The page index copies its column sizes in pixels before fonts finish loading. */
-@media (min-width:64rem) {
-  body .ss-section[data-reading]>.ss-container,
-  body .ss-section[data-reading]~.ss-section>.ss-container,
-  body .ss-index>.ss-container { --ss-measure:var(--article-measure,48rem) }
-  body .ss-section[data-reading]~.ss-section.ss-wide>.ss-container { max-inline-size:none }
-}
 body .ss-section h2,body .ss-closing h2 { font-weight:730; font-size:clamp(1.5rem,2.8vw,2.25rem); line-height:1.17; letter-spacing:-.035em; text-wrap:balance }
 body .ss-section h3 { font-weight:680; font-size:1.15rem; line-height:1.28; letter-spacing:-.014em }
 body .ss-section p,body .ss-section li,body .ss-footer { line-height:1.62; text-wrap:pretty }
@@ -778,5 +770,25 @@ body #main:has(#write .contact-form)>.ss-section.ss-lines { padding-block:clamp(
   .tbp-reading { --article-measure: 65ch; }
   .tbp-reading :is(.ss-section, .ss-hero-intro, .ss-closing) {
     --ss-measure: var(--article-measure);
+  }
+}
+
+/* PageIndex portals to body. Use the frame's feature line and reading tracks
+   on both sides of the portal, including the sections after the prose. */
+@media screen and (min-width:64rem) {
+  body:has(.tbp-reading) .ss-index { --article-measure:65ch }
+  main:has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool)) > :is(.ss-section[data-reading], .ss-section[data-reading] ~ .ss-section) > .ss-container,
+  body .ss-index > .ss-container {
+    --ss-measure:var(--article-measure,48rem);
+    grid-column:full;
+    inline-size:min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+    max-inline-size:none;
+    margin-inline:auto;
+    padding-inline:0;
+    display:grid;
+    grid-template-columns:minmax(0,var(--ss-measure)) minmax(16rem,1fr);
+    column-gap:var(--space-l-xl);
+    & > * { grid-column:1; min-inline-size:0; overflow-wrap:anywhere }
+    & > .ss-index-nav { grid-column:2; white-space:normal }
   }
 }
