@@ -14,7 +14,7 @@
     {
       "id": "blank-sheet",
       "title": "What the blank sheet contains",
-      "body": "A **blank time blocking template** is one printed page for one day, with everything a time-blocked day needs already ruled on it. Down the left edge run the hour lines from the first to the last hour you set in the planner, so each block of time has a row to sit in. Beside them is room to write what happens in that block: an appointment, a task, or a break. The top of the sheet carries the day and the date, and there is a short column at the side for a priority mark — the same 1 — Highest to 5 — Lowest scale the tool uses when it fits tasks into the gaps."
+      "body": "Use the hour lines on your **blank time blocking template** to mark fixed appointments first. Beside each task, write the same priority you would choose in the planner: **High**, **Medium** or **Low**.\n\nFor example, block 10:00–10:30 for a meeting. Write “Prepare slides — High” at 9:00–9:45 and “Check notes — Medium” at 9:45–10:00. If filing receipts takes 20 minutes, mark it “Low” and move it to the next open 20-minute slot after the meeting."
     },
     {
       "id": "formats",
@@ -22,11 +22,33 @@
       "body": "The template is drawn to fit a single portrait page, and your browser's print dialog decides the rest. On A4 and US Letter alike the hour lines span the full printable width inside the printer's default margins, so nothing is cut off at the edge. If your printer uses another local size, the dialog scales the sheet to it the same way. For a **time blocking template PDF** instead of paper, choose \"Save as PDF\" in the same dialog: the file keeps the A4-style proportions and prints identically later.",
       "table": {
         "caption": "How the sheet maps onto common paper",
-        "columns": ["Paper", "Orientation", "What fits"],
+        "columns": [
+          "Paper",
+          "Orientation",
+          "What fits"
+        ],
         "rows": [
-          { "cells": ["A4", "Portrait", "A full day, hour lines top to bottom"] },
-          { "cells": ["US Letter", "Portrait", "The same day at Letter height"] },
-          { "cells": ["Save as PDF", "Portrait", "A copy for later, same proportions"] }
+          {
+            "cells": [
+              "A4",
+              "Portrait",
+              "A full day, hour lines top to bottom"
+            ]
+          },
+          {
+            "cells": [
+              "US Letter",
+              "Portrait",
+              "The same day at Letter height"
+            ]
+          },
+          {
+            "cells": [
+              "Save as PDF",
+              "Portrait",
+              "A copy for later, same proportions"
+            ]
+          }
         ]
       }
     },
