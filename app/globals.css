@@ -195,7 +195,7 @@ body .ss-footer :is(h2,h3) {
 /* Reading sections that stand on the page's wide (feature) column: keep
    them on the same left edge as the sections beside them, prose still
    measure-limited. */
-body .ss-section.ss-wide > .ss-container { grid-column: feature; width:100%; margin-inline:auto; max-inline-size:68rem; }
+body .ss-section.ss-wide > .ss-container { grid-column: feature; }
 .ss-section.ss-wide > .ss-container p { max-inline-size: var(--ss-measure, 60ch); }
 .tbp-list legend {
   font-weight: 700;
