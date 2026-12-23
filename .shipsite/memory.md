@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-23 · 已同意替换卡片所指的线上版本，该选择仅适用于本次部署，上线结果以「进度」为准。 — owner's words: "已同意替换卡片所指的线上版本。这个选择只适用于该次部署，上线结果请看「进度」。" — examples, not rules: 卡片所指的线上版本; 本次部署; 进度 — why: 这是针对本站在当前这轮部署中的具体决定，不是对所有站点的通用规则。 (from owner)
 - 2026-12-16 · 为“Time Blocking Planner”生成一份待人工验收的改版预览；按添加任务、排计划、查看时间线的顺序整理工具，让等长时间呈现为等长视觉长度，编辑控件不改变时间比例，并保留指定功能、内容、数据、设置和现有改动。 — owner's words: "请将这份已准备的提案生成待验收的改版预览。按首次添加任务、排计划、查看时间线的顺序整理工具。等长的时间具有相同视觉长度，编辑控件不改变时间比例。保留现有日计划、固定事项、键盘和打印功能。桌面首屏突出当前唯一主操作，统一对齐、间距、层级与控件样式。兼顾宽屏、笔记本和手机，确保结果清晰可见。保留其他功能、原有数据、统计、登录、隐私说明、价格和套餐真实状态、SEO、已有改动与自动化设置。只预览，等人工验收后再上线。" — examples, not rules: 日计划; 固定事项; 键盘和打印功能; 宽屏、笔记本和手机 — why: 这是一项针对该站的改版与保留要求，并明确只预览，待人工验收后再上线。 (from owner)
 - 2026-12-16 · 在本站生成预览但只到人工验收为止：不发布、不改动自动化，同时保持固定事项、键盘编辑、短任务、打印和计费切换可用，并保留SEO、用户数据、登录、分析、销售状态、价格和额度。 — owner's words: "只生成预览，等待人工验收，不发布，不调整自动化。" — examples, not rules: 固定事项; 键盘编辑; 短任务; 打印 — why: 运营者要求本轮只做预览并等待人工验收，其他功能和数据一概不动。 (from owner)
 - 2026-12-16 · 打印模板页的链接保持在同一段落内，并用语义化的加粗（如strong）标出控件名称。 — owner's words: "打印模板页保持链接在同一段落内，用语义加粗展示控件名称。" — examples, not rules: 打印模板页 — why: 运营者指定打印模板页的排版方式。 (from owner)
