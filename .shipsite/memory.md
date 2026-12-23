@@ -19,6 +19,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-22 · 发布保护仍未解除：23:00 复查时最新一次构建仍因「无法确认会保留最新修改」停止，线上版本保持不变，未重试。已每 2 小时复查，解除且通道空闲后推进暂缓的 /what-is-time-blocking 指南页、首页 time blocking online 补节和 /time-blocking-method 指南页。 — why: 自动复查确认阻塞仍在，按计划不重试，避免覆盖线上已发布内容。 (from dijiang:turn_1486f3933c2a46b7af4c)
+- 2026-12-20 · 2026-12-20：施工通道构建停止（无法核实会保留最新线上版本）持续未恢复，今日增长项「time blocking timer」新页暂缓，未覆盖线上版本；/printable-template 已核验保持上线。已安排 16:41 UTC 复查。 — why: 按跟进指示：通道未恢复时不重写线上版本，仅记录原因并等待复查。 (from dijiang:turn_9f25ddcd7a1c4637a898)
 - 2026-12-16 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec,print-day-plan:day-planner:tool-default-input-error:day-planner:the tool opens with tbstart, tbend filled but required tbdate, tasktitle, tbtaskduration empty, so the f — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_b4976f95-419-infra-qa)
 - 2026-12-15 · 本站的 Home 首屏草稿已通过源码检查，但尚未经过浏览器渲染实测。 — why: 本轮 render_draft 返回 owner_browser_unavailable:cloud_browser_held；后续构建应优先补做桌面与手机的视觉和交互验收。 (from run_12690521-c75-design)
 
