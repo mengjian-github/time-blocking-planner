@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig, Route } from "@/lib/site-config";
@@ -23,6 +24,34 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const path = currentPath ?? pathname ?? route?.path ?? "/";
   const brandName = config.brandName ?? "Time Blocking Planner";
   const t = uiStringsFor(config.language ?? "en");
+  // The "More" group is the layout kit's own <details class="ss-header-group">: the
+  // whole summary row (label and arrow) opens it natively, and this keeps the open
+  // state settled afterwards. A click on a link inside the drop navigates and
+  // collapses the drop; a click anywhere else on the page collapses it too. The
+  // listener runs in the bubble phase after the click's own target, so the click
+  // that opens the group (on its summary, which is inside the group) is never
+  // treated as an outside click and cannot close it in the same tick. Only the
+  // desktop group is touched; the mobile drawer (ss-header-menu) is left alone.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>(".ss-header-drop a[href]");
+      document.querySelectorAll<HTMLDetailsElement>("details.ss-header-group").forEach((group) => {
+        if (!group.open) return;
+        // A link inside this group's drop: let the navigation go through, then collapse.
+        if (link && group.contains(link)) {
+          group.open = false;
+          return;
+        }
+        // The summary (which opens and closes it natively) and the drop itself are inside the group.
+        if (group.contains(target)) return;
+        group.open = false;
+      });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   const links = (config.nav ?? []).map((item) => (
     <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>
       {item.label}

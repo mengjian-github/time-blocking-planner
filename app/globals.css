@@ -505,6 +505,8 @@ body .ss-header .ss-brand img,body .ss-header .ss-brand-mark { display:block; fl
 body .ss-header a,body .ss-header summary { min-height:44px; align-items:center }
 body .ss-header .ss-header-nav a,body .ss-header .ss-header-actions a { display:inline-flex }
 body .ss-header .ss-header-menu summary { min-width:44px; justify-content:center }
+/* The whole "More" row (label and arrow) is the click target, with room beside the words. */
+body .ss-header .ss-header-group > summary { min-width:44px; padding-inline:var(--space-2xs); justify-content:center }
 body .ss-header .ss-header-nav,body .ss-header .ss-header-actions { align-items:center }
 body .ss-header .ss-header-actions>a { padding:8px 16px; border-radius:10px; text-decoration:none; color:white; background:var(--accent); font-weight:630 }
 @media (max-width:520px) { body .ss-header .ss-header-actions>a {display:none} }
