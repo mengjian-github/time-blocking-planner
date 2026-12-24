@@ -20,10 +20,14 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-71f03dbc-26e-time-blocking-p.shipsite-preview.dev"
+SHIPSITE_EVENT_VERSION = "ver_d8b6087d-ea6"
+
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
 name = "time-blocking-planner-preview"
+SHIPSITE_EVENT_VERSION = "ver_d8b6087d-ea6"
+
 workers_dev = true
 
 [env.preview.assets]
@@ -39,6 +43,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_EVENT_VERSION = "ver_d8b6087d-ea6"
+
 NEXT_PUBLIC_SITE_URL = "https://prj-71f03dbc-26e-time-blocking-p.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_71f03dbc-26e"
@@ -54,6 +60,8 @@ bucket_name = "time-blocking-planner-sync"
 
 [env.production]
 name = "time-blocking-planner"
+SHIPSITE_EVENT_VERSION = "ver_d8b6087d-ea6"
+
 workers_dev = true
 
 [env.production.assets]
@@ -69,6 +77,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_EVENT_VERSION = "ver_d8b6087d-ea6"
+
 NEXT_PUBLIC_SITE_URL = "https://timeblockingplanner.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_71f03dbc-26e"

@@ -10,6 +10,9 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+// The build's version id, written by scripts/emit-site-version.mjs (the
+// kit's own value for this build; never a timestamp, never a guess).
+import buildSiteVersionJson from "../lib/shipsite-version.json";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
@@ -263,7 +266,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
-  const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
+  // The version id of the build that rendered this document (the kit's own
+  // meta tag, read by lib/shipsite-events.ts on every event it sends). It
+  // comes from the build kit's emit of this build's tree id and never from
+  // a timestamp or a guess: "unversioned" only when the kit left nothing
+  // behind, and the kit's own validator then drops the marker.
+  // lib/shipsite-version.json is emitted by scripts/emit-site-version.mjs
+  // (versionId key); the meta tag feeds the kit's site_version_id on every
+  // event it posts to /api/_site/events.
+  const deployedVersionId = buildSiteVersionJson.versionId;
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),

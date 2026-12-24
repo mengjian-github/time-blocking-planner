@@ -22,6 +22,26 @@ const sha256Hex = async (text) => {
 };
 const uuid = () => crypto.randomUUID();
 const nowIso = () => new Date().toISOString();
+
+// The build's own version id for server-created event rows, so an order the
+// Worker records can be attributed to the build that rendered the checkout
+// (owner-accounts.md > Events). Same shape the browser kit validates
+// (ver_…); a missing or malformed binding simply records no version and
+// never blocks the payment. Never inferred from a timestamp.
+const siteVersionOf = (env) => {
+  const v = String(env?.SHIPSITE_EVENT_VERSION || "").trim();
+  return /^ver_[A-Za-z0-9._-]{1,124}$/.test(v) ? v : undefined;
+};
+// Props for a Worker-created event row: the browser kit's own validated
+// site_version_id first (the visitor's build), the Worker's binding as the
+// fallback, never a value from visitor input and never a guessed version.
+const eventProps = (body, env) => {
+  const incoming = body && body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const kit = typeof incoming.site_version_id === "string" && /^ver_[A-Za-z0-9._-]{1,124}$/.test(incoming.site_version_id.trim())
+    ? incoming.site_version_id.trim()
+    : undefined;
+  return { ...incoming, ...(kit ? {} : siteVersionOf(env) ? { site_version_id: siteVersionOf(env) } : {}) };
+};
 const cookieValue = (request, name) => {
   const header = request.headers.get("Cookie") || "";
   for (const part of header.split(/;\s*/)) {
@@ -245,7 +265,7 @@ async function route(request, env, ctx, { url, path, method }) {
     if (env.DB) {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?1,?2,?3,?4,?5,?6)")
         .bind(uuid(), body.name.slice(0, 120), String(body.path || "").slice(0, 300),
-          body.props ? JSON.stringify(body.props).slice(0, 2000) : null,
+          body.props ? JSON.stringify(eventProps(body, env)).slice(0, 2000) : null,
           typeof body.sid === "string" ? body.sid.slice(0, 64) : null, nowIso()).run();
     }
     return json({ ok: true });
