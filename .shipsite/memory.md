@@ -20,6 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-24 · 2026-12-24 06:11 UTC 复查：预览发布与正式托管仍卡在平台侧（preview_isolation_unverified / production_database_unverified missing_pin），平台团队已接手；按既定方针不重试覆盖、不重复派发增长页，每小时自动复查继续（既有的 6 个定时复查仍在排队，未新增）。 — why: 保留每小时复查节奏并避免重复派发，等待平台修复后再核对三个增长页承接情况。 (from dijiang:turn_6a6189d226b4494ea76e)
 - 2026-12-22 · 发布保护仍未解除：23:00 复查时最新一次构建仍因「无法确认会保留最新修改」停止，线上版本保持不变，未重试。已每 2 小时复查，解除且通道空闲后推进暂缓的 /what-is-time-blocking 指南页、首页 time blocking online 补节和 /time-blocking-method 指南页。 — why: 自动复查确认阻塞仍在，按计划不重试，避免覆盖线上已发布内容。 (from dijiang:turn_1486f3933c2a46b7af4c)
 - 2026-12-20 · 2026-12-20：施工通道构建停止（无法核实会保留最新线上版本）持续未恢复，今日增长项「time blocking timer」新页暂缓，未覆盖线上版本；/printable-template 已核验保持上线。已安排 16:41 UTC 复查。 — why: 按跟进指示：通道未恢复时不重写线上版本，仅记录原因并等待复查。 (from dijiang:turn_9f25ddcd7a1c4637a898)
 - 2026-12-16 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec,print-day-plan:day-planner:tool-default-input-error:day-planner:the tool opens with tbstart, tbend filled but required tbdate, tasktitle, tbtaskduration empty, so the f — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_b4976f95-419-infra-qa)

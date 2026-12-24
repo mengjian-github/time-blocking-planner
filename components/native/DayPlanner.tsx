@@ -54,6 +54,42 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [plan, setPlan] = useState<DayPlan | null>(null);
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState<string>(t.taskEmpty);
+  // The row whose start-time field a click on its timeline block opened.
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  // Highlighted row goes out when the visitor edits anywhere else (typing,
+  // tabbing, clicking another control). A click on that same field keeps the
+  // highlight in place — the handler records what it touched and returns early
+  // when the next pointerdown is already inside it.
+  const editingRowRef = useRef<HTMLElement | null>(null);
+  const editingRowJustActivatedRef = useRef(false);
+  useEffect(() => {
+    function clear() {
+      setEditingId(null);
+    }
+    const onPointerDownCapture = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && editingRowJustActivatedRef.current && editingRowRef.current?.contains(target)) {
+        return;
+      }
+      editingRowJustActivatedRef.current = false;
+      editingRowRef.current = null;
+      clear();
+    };
+    const onFocusCapture = (e: FocusEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && editingRowJustActivatedRef.current && editingRowRef.current?.contains(target)) return;
+      editingRowJustActivatedRef.current = false;
+      editingRowRef.current = null;
+      clear();
+    };
+    document.addEventListener("pointerdown", onPointerDownCapture, true);
+    document.addEventListener("focusin", onFocusCapture, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDownCapture, true);
+      document.removeEventListener("focusin", onFocusCapture, true);
+    };
+  }, []);
   const [fixedTitle, setFixedTitle] = useState("");
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
   const [fixedStart, setFixedStart] = useState("");
@@ -110,8 +146,29 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const d = dragRef.current;
     dragRef.current = null;
     setDragging(null);
-    if (block.kind !== "task") return;
-    if (!d || d.id !== block.id || !d.delta) return;
+    if (block.kind !== "task") {
+      // Fixed blocks and breaks are not draggable, so every press on one is a
+      // plain click: open the panel where that block is listed and can be edited.
+      setMoreOpen(true);
+      requestAnimationFrame(() => {
+        document.getElementById("tbp-hours-fixed")?.scrollIntoView({ block: "nearest" });
+      });
+      return;
+    }
+    if (!d || d.id !== block.id) return;
+    // A plain click, not a drag: open this task where it can be edited.
+    if (!d.delta) {
+      setEditingId(block.taskId);
+      requestAnimationFrame(() => {
+        const input = document.getElementById(`tbp-start-${block.taskId}`);
+        const row = (input?.closest("li") as HTMLElement | null) ?? null;
+        editingRowRef.current = row;
+        editingRowJustActivatedRef.current = true;
+        row?.scrollIntoView({ block: "center", behavior: "smooth" });
+        input?.focus({ preventScroll: true });
+      });
+      return;
+    }
     const target = d.start + d.delta;
     if (placementConflict(dayStartMin, dayEndMin, fixed, plan?.blocks ?? [], block.id, target, block.end - block.start)) {
       setState("error");
@@ -565,7 +622,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                 {tasks.map((task) => {
                   const block = plan?.blocks.find(b => b.kind === "task" && b.taskId === task.id);
                   return (
-                  <li key={task.id}>
+                  <li key={task.id} data-editing={editingId === task.id ? "task" : ""}>
                     <div className="tbp-kept-task">
                       <strong>{task.title}</strong>
                       <span>{task.duration} min · {priorityLabel(task.priority, t)}</span>
@@ -573,9 +630,11 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                     {block ? <label className="tbp-start-label">
                       Start
                           <input
+                            id={`tbp-start-${task.id}`}
                             className="tbp-block-start"
                             type="time"
                             data-block-start=""
+                            data-editing={editingId === task.id ? "task" : ""}
                             aria-label={`${block.name} start time`}
                             defaultValue={formatTime(block.start)}
                             key={`${block.id}-${block.start}`}
@@ -607,7 +666,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
 
           <div className="tbp-tools">
           <div className="tbp-settings">
-          <details className="tbp-more tbp-day-options tbp-fixed-options" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
+          <details id="tbp-hours-fixed" className="tbp-more tbp-day-options tbp-fixed-options" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
             <summary>
               <strong>Hours &amp; fixed blocks{fixed.length ? " (" + fixed.length + ")" : ""}</strong>
               <span>{date} · {dayStart}–{dayEnd}</span>
