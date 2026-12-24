@@ -21,6 +21,21 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// Platform-owned unified sign-in and owner-relay mounts (read-only modules in
+// lib/, rewritten on every build — never edited here). Mounted at the very top
+// of fetch, before static fallback, the catch-all 404 and handleApi, so:
+//   - handleShipsiteAuth owns /api/auth/config, /api/auth/google/start and
+//     /api/auth/google/callback when the bridge pair is bound, and returns
+//     null otherwise so the site's own handlers serve those paths;
+//   - handleShipsiteRelay verifies OWNER_RELAY_SECRET + freshness on
+//     /api/pay/relay and calls back into the site's shared
+//     fulfillStripeEvent(event, env) with the already-verified event. The
+//     site's own /api/auth/me, /api/auth/logout and /api/pay/webhook handlers
+//     are reached only after these mounts return null.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/api.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,6 +217,25 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // Platform mounts FIRST: unified Google sign-in (owns /api/auth/config,
+    // /api/auth/google/start and /api/auth/google/callback while the bridge
+    // pair is bound) and the owner-relay (/api/pay/relay, verified with
+    // OWNER_RELAY_SECRET then fulfilled through the site's shared
+    // fulfillStripeEvent). Both return null when they do not own the path, so
+    // the site's own /api/auth/me, /api/auth/logout and /api/pay/webhook
+    // handlers below keep serving those routes unchanged.
+    const authResponse = await handleShipsiteAuth(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+    });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     // The site's own API answers before the assets layer; API responses are
     // never slash-redirected and never cached.
     const apiPath = new URL(request.url).pathname;

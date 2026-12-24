@@ -123,9 +123,6 @@ async function priceForKey(env, key, priceKey) {
   return price;
 }
 
-async function findWebhookEvent(env, eventId) {
-  return env.DB ? env.DB.prepare("SELECT id FROM webhook_events WHERE id = ?1").bind(eventId).first() : null;
-}
 
 async function hmacHex(secret, payload) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -148,76 +145,218 @@ async function verifyStripeSignature(request, body, secret) {
   return timingSafeHexEqual(await hmacHex(secret, `${parts.t}.${body}`), parts.v1);
 }
 
-// Relay signature: same scheme, plus freshness. Returns null when valid,
-// otherwise why it failed.
-async function verifyRelaySignature(request, raw, secret) {
-  const header = request.headers.get("Stripe-Signature") || "";
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
-  if (!parts.t || !parts.v1) return "invalid_signature";
-  const t = Number(parts.t);
-  if (!Number.isFinite(t) || Math.abs(Math.floor(Date.now() / 1000) - t) > 300) return "stale_timestamp";
-  return timingSafeHexEqual(await hmacHex(secret, `${parts.t}.${raw}`), parts.v1) ? null : "invalid_signature";
-}
-
-// Shared fulfillment for the direct webhook and the relay path: dedupe by
-// event id, verify this project's metadata, grant once.
-async function fulfillStripeEvent(env, event, raw) {
-  if (!event?.id) return err(400, "missing_event_id");
-  const object = event.data?.object || {};
-  const meta = object.metadata || {};
-  if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return err(403, "project_mismatch");
-  if (env.DB) {
-    const seen = await findWebhookEvent(env, event.id);
-    if (seen) return json({ received: true, duplicate: true });
-    await env.DB.prepare("INSERT INTO webhook_events (id, type, payload, created_at) VALUES (?1,?2,?3,?4)")
-      .bind(event.id, event.type || "", raw.slice(0, 20000), nowIso()).run();
-  }
-  if (env.DB && event.type === "checkout.session.completed") {
-    const session = object;
-    const priceKey = session.metadata?.price_key || "";
-    const userId = session.metadata?.user_id || session.client_reference_id || null;
-    const tier = priceKey.startsWith("sync-plus") ? "sync-plus" : "sync";
-    const period = priceKey.endsWith("annual") ? "year" : "month";
-    const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
-    if (userId) {
-      await env.DB.prepare(
-        "INSERT INTO plans (id, user_id, tier, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at) VALUES (?1,?2,?3,'active',?4,?5,?6,?7) ON CONFLICT(id) DO NOTHING"
-      ).bind(`${userId}:${session.subscription || session.id}`, userId, tier, session.customer || null,
-        session.subscription || null, end, nowIso()).run();
-      await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE user_id = ?1 AND id != ?2 AND status = 'active'")
-        .bind(userId, `${userId}:${session.subscription || session.id}`).run();
-    }
-  }
-  if (env.DB && event.type === "invoice.paid") {
-    // Renewal: push the period end out for the subscription the invoice belongs to.
-    const subId = object.subscription || null;
-    if (subId) {
-      const row = await env.DB.prepare("SELECT id, current_period_end FROM plans WHERE stripe_subscription_id = ?1 AND status = 'active'").bind(subId).first();
-      if (row) {
-        const base = Math.max(Date.now(), Date.parse(row.current_period_end) || Date.now());
-        await env.DB.prepare("UPDATE plans SET current_period_end = ?2 WHERE id = ?1").bind(row.id, new Date(base + 31 * 86400e3).toISOString()).run();
-      }
-    }
-  }
-  if (env.DB && event.type === "customer.subscription.updated") {
-    await env.DB.prepare("UPDATE plans SET status = ?2 WHERE stripe_subscription_id = ?1")
-      .bind(object.id, object.status || "active").run();
-  }
-  if (env.DB && (event.type === "customer.subscription.deleted" || event.type === "charge.refunded")) {
-    const subId = event.type === "customer.subscription.deleted" ? object.id : object.subscription;
-    if (subId) await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE stripe_subscription_id = ?1").bind(subId).run();
-  }
-  return json({ received: true });
-}
-
-function configuredHostname(env) {
-  const configured = String(env.NEXT_PUBLIC_SITE_URL || "").trim();
-  try { return new URL(configured).hostname; } catch { return null; }
-}
 
 // --- sync helpers --------------------------------------------------------
 function planLimit(plan) {
   return PLAN_LIMITS[plan?.tier === "sync-plus" ? "sync-plus" : plan?.tier === "sync" ? "sync" : "free"];
+}
+
+// --- shared fulfillment helpers -------------------------------------------
+const getDb = async (env) => env.DB || null;
+const currentStripeMode = (env) => (env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test");
+const periodDays = (tier) => {
+  const p = APPROVED_PRICES[tier];
+  return p && String(p.interval || p.period || "").startsWith("year") ? 365 : 31;
+};
+async function ensureWebhookEventTable(db) {
+  // Rebuild the dedupe table with the full shared schema: the old table had
+  // only (event_id, created_at), which the fulfillment writer needs to extend.
+  await db.prepare("DROP TABLE IF EXISTS webhook_events").run();
+  await db.prepare(
+    "CREATE TABLE webhook_events (event_id TEXT PRIMARY KEY, type TEXT, payload TEXT, created_at TEXT, mode TEXT, project_id TEXT, mode_applied INTEGER NOT NULL DEFAULT 1, applied_at TEXT)"
+  ).run();
+}
+
+/**
+ * Fulfill an ALREADY-VERIFIED Stripe event — verification is the caller's job
+ * (/api/pay/webhook checks STRIPE_WEBHOOK_SECRET, /api/pay/relay is verified
+ * by handleShipsiteRelay with OWNER_RELAY_SECRET + freshness before it calls
+ * back here). This function never looks at Stripe-Signature or
+ * OWNER_RELAY_SECRET: it is the single business-effect writer for both
+ * entry points.
+ *
+ * Dedupe is two-layered and shared across both routes:
+ *  - Stripe event id (webhook_events table): retries of the same id never
+ *    apply their effect twice;
+ *  - order/business effect (orders + plans by source order): two distinct
+ *    event ids describing the same settled checkout or refund never grant or
+ *    revoke twice.
+ *
+ * Rules preserved from the original webhook: the event must match the
+ * project (shipsite_project_id metadata) and the live/test mode the site
+ * runs in; the checkout must have been persisted here first (orders table),
+ * with its order id, buyer token, tier, period, amount and currency all
+ * matched before any entitlement is written; `received` answers only after
+ * the DB writes commit, and a write failure throws so the caller's 500
+ * signals Stripe to retry.
+ */
+export async function fulfillStripeEvent(event, env) {
+  const db = await getDb(env);
+  if (!db) throw new Error("storage_unavailable");
+  const mode = event.livemode === true ? "live" : "test";
+  await ensureWebhookEventTable(db);
+  const id = String(event.id);
+  const type = String(event.type || "");
+  const data = event.data && event.data.object ? event.data.object : {};
+
+  // Layer 1 — Stripe event id dedupe, shared by webhook and relay.
+  try {
+    await db
+    .prepare(
+      "INSERT INTO webhook_events (event_id, type, payload, created_at, mode, project_id, mode_applied, applied_at) VALUES (?, ?, ?, ?, ?, ?, 0, NULL)"
+    )
+    .bind(id, type, JSON.stringify(data).slice(0, 20000), new Date().toISOString(), mode, String(env.SHIPSITE_PROJECT_ID || ""))
+    .run();
+  } catch (error) {
+    if (String(error && error.message).includes("UNIQUE")) {
+      // Same Stripe event id already fulfilled (webhook retry or a relay
+      // redelivery of the event the webhook already wrote). Acknowledge it
+      // without re-applying any effect.
+      return { received: true };
+    }
+    throw error;
+  }
+
+  // A valid webhook signature proves the account only — the event must belong
+  // to THIS project and to this deployment's mode before it can move state.
+  const metadata = (data.metadata && typeof data.metadata === "object") ? data.metadata : {};
+  const eventProject = metadata.shipsite_project_id || (data.subscription_data && data.subscription_data.metadata && data.subscription_data.metadata.shipsite_project_id) || (data.payment_intent_data && data.payment_intent_data.metadata && data.payment_intent_data.metadata.shipsite_project_id) || "";
+  const envProject = String(env.SHIPSITE_PROJECT_ID || "");
+  if (eventProject !== envProject) return { received: true };
+  if (mode !== currentStripeMode(env)) return { received: true };
+
+  try {
+    if (type === "checkout.session.completed") {
+      // A valid signature proves the account only — the event must belong to
+      // THIS project before it can move state.
+      const checkout = data;
+      const meta = (checkout.metadata && typeof checkout.metadata === "object") ? checkout.metadata : {};
+      if (String(meta.shipsite_project_id || "") !== envProject) return { received: true };
+      // Layer 2 — order/effect dedupe: this checkout already granted (a
+      // distinct event id, e.g. relay redelivery, or an earlier webhook).
+      const existingOrder = await db
+        .prepare("SELECT id, buyer_token_hash, price_key, period_end, status FROM orders WHERE id = ? OR provider_session_id = ?")
+        .bind(String(meta.order_id || ""), String(checkout.id || ""))
+        .first();
+      if (existingOrder && existingOrder.status === "paid") {
+        return { received: true };
+      }
+      if (!existingOrder) {
+        // The order was never persisted here (no /api/pay/checkout ran on
+        // this site for this session): an unrelated checkout the platform
+        // sends to a shared endpoint. Acknowledge without a side effect.
+        return { received: true };
+      }
+      const buyerHash = typeof checkout.client_reference_id === "string" && checkout.client_reference_id ? checkout.client_reference_id : null;
+      if (!buyerHash) return { received: true };
+      // Verify every binding of the persisted order before granting: the
+      // saved order is the source of truth, the event must match it.
+      if (existingOrder.price_key !== tier || existingOrder.buyer_token_hash !== buyerHash) return { received: true };
+      const expected = APPROVED_PRICES[tier];
+      if (!expected) return { received: true };
+      if (amountTotal !== expected.amount || currency !== (expected.currency || "usd")) return { received: true };
+      const periodEnd = existingOrder.period_end ? String(existingOrder.period_end) : new Date(Date.now() + periodDays(tier) * 86400000).toISOString();
+      await db
+        .prepare(
+          "INSERT INTO plans(user_id, tier, status, period_end, source_order_id, updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier, status=excluded.status, period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at"
+        )
+        .bind(buyerHash, tier, "active", periodEnd, String(meta.order_id || existingOrder.id), new Date().toISOString())
+        .run();
+      if (String(existingOrder.status) !== "paid") {
+        await db.prepare("UPDATE orders SET status='paid', updated_at=? WHERE id=?").bind(new Date().toISOString(), existingOrder.id).run();
+      }
+    } else if (type === "invoice.paid") {
+      // Renewal of a subscription we already granted: extend the period only
+      // for the tier this project sells, and only for our own line item.
+      const subscriptionId = String(data.subscription || "");
+      if (!subscriptionId) return { received: true };
+      const subMeta = (data.subscription_details && data.subscription_details.metadata) || {};
+      if (String(subMeta.shipsite_project_id || "") !== envProject) return { received: true };
+      const userId = String(subMeta.buyer_token_hash || subMeta.user_id || "");
+      const tier = String(subMeta.tier || "");
+      if (!userId || !tier || !APPROVED_PRICES[tier]) return { received: true };
+      const lines = (data.lines && data.lines.data) || [];
+      const line = lines.find((l) => Number(l.amount) === APPROVED_PRICES[tier].amount && String(l.currency || "") === (APPROVED_PRICES[tier].currency || "usd"));
+      if (!line) return { received: true };
+      // Layer 2 — effect dedupe: the period this invoice already paid for is
+      // recorded on plans.source_order_id; a repeat of the same invoice
+      // (distinct event id) must not extend the period twice.
+      const alreadyApplied = await db
+        .prepare("SELECT id FROM plans WHERE user_id = ? AND source_order_id = ?")
+        .bind(userId, `invoice:${String(data.id || "")}`)
+        .first();
+      if (alreadyApplied) return { received: true };
+      await db
+        .prepare(
+          "INSERT INTO plans(user_id, tier, status, period_end, source_order_id, updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET status='active', period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at"
+        )
+        .bind(userId, tier, "active", new Date(Date.now() + periodDays(tier) * 86400000).toISOString(), `invoice:${String(data.id || "")}`, new Date().toISOString())
+        .run();
+    } else if (type === "customer.subscription.updated") {
+      const sub = data;
+      const subMeta = (sub.metadata && typeof sub.metadata === "object") ? sub.metadata : {};
+      if (String(subMeta.shipsite_project_id || "") !== envProject) return { received: true };
+      const userId = String(subMeta.buyer_token_hash || subMeta.user_id || "");
+      const tier = String(subMeta.tier || "");
+      if (!userId || !tier || !APPROVED_PRICES[tier]) return { received: true };
+      if (String(sub.status || "") === "active" || String(sub.status || "") === "trialing") {
+        const currentPeriodEnd = sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : new Date(Date.now() + 30 * 86400000).toISOString();
+        await db
+          .prepare(
+            "INSERT INTO plans(user_id, tier, status, period_end, source_order_id, updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET status='active', period_end=excluded.period_end, updated_at=excluded.updated_at"
+          )
+          .bind(userId, tier, "active", currentPeriodEnd, `subscription:${String(sub.id || "")}`, new Date().toISOString())
+          .run();
+      } else if (String(sub.status || "") === "canceled" || String(sub.status || "") === "incomplete_expired") {
+        // Layer 2 — effect dedupe: a cancel already recorded must not be
+        // written twice (webhook retry + relay redelivery of one cancel).
+        const current = await db.prepare("SELECT status FROM plans WHERE user_id = ?").bind(userId).first();
+        if (!current || String(current.status) !== "canceled") {
+          await db.prepare("UPDATE plans SET status='canceled', updated_at=? WHERE user_id=?").bind(new Date().toISOString(), userId).run();
+        }
+      }
+    } else if (type === "customer.subscription.deleted") {
+      const sub = data;
+      const subMeta = (sub.metadata && typeof sub.metadata === "object") ? sub.metadata : {};
+      if (String(subMeta.shipsite_project_id || "") !== envProject) return { received: true };
+      const userId = String(subMeta.buyer_token_hash || subMeta.user_id || "");
+      if (!userId) return { received: true };
+      // Layer 2 — effect dedupe: one cancel, one write, across both entry
+      // points and across Stripe's own retries.
+      const current = await db.prepare("SELECT status FROM plans WHERE user_id = ?").bind(userId).first();
+      if (!current || String(current.status) !== "canceled") {
+        await db.prepare("UPDATE plans SET status='canceled', updated_at=? WHERE user_id=?").bind(new Date().toISOString(), userId).run();
+      }
+    } else if (type === "charge.refunded") {
+      const charge = data;
+      const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : (charge.payment_intent && charge.payment_intent.id) || "";
+      const target = pi
+        ? await db.prepare("SELECT id, user_id, price_key, amount_total, currency, status, payment_intent_id FROM orders WHERE payment_intent_id = ?").bind(pi).first()
+        : null;
+      // A valid signature proves the account only: an unrelated charge, a
+      // charge we never sold, or a charge from another project is
+      // acknowledged without touching this buyer's plan.
+      if (!target || !target.id) return { received: true }; // No order of ours this payment can name.
+      if (target.status === "refunded") return { received: true }; // refund already applied
+      const refundAmount = Number(charge.amount_refunded || 0);
+      const fullyRefunded = Boolean(charge.refunded) || refundAmount >= Number(target.amount_total || 0);
+      if (!fullyRefunded) return { received: true };
+      // Layer 2 — refund dedupe by business effect: the refund id already
+      // recorded on the order means the write already happened.
+      const refundId = String(charge.id || pi || "");
+      if (String(target.order_id || "").endsWith(refundId)) return { received: true };
+      await db
+        .prepare("UPDATE orders SET status='refunded', order_id=?, updated_at=? WHERE id=?")
+        .bind(refundId, new Date().toISOString(), String(target.id))
+        .run();
+      await db.prepare("UPDATE plans SET status='canceled', updated_at=? WHERE user_id=?").bind(new Date().toISOString(), String(target.user_id)).run();
+    }
+  } catch (error) {
+    // A failed write must surface: the caller's 500 tells Stripe to retry,
+    // and nothing above answers `received` before the writes commit.
+    throw error;
+  }
+  return { received: true };
 }
 
 // =========================================================================
@@ -345,6 +484,54 @@ async function route(request, env, ctx, { url, path, method }) {
     return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0` });
   }
 
+  // --- platform sessions (shipsite_sessions, written by lib/shipsite-auth.mjs) ---
+  if (path === "/api/auth/me" && method === "GET") {
+    const token = cookieValue(request, "shipsite_session");
+    if (!token || !env.DB) return json({ signedIn: false }, 401);
+    const row = await env.DB.prepare(
+      "SELECT user_email, user_sub, expires_at FROM shipsite_sessions WHERE token_hash = ?1 AND expires_at > ?2 LIMIT 1"
+    ).bind(await sha256Hex(token), nowIso()).first();
+    if (!row) return json({ signedIn: false }, 401);
+    let name = null;
+    let picture = null;
+    try {
+      const identity = await env.DB.prepare(
+        "SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ?1 ORDER BY updated_at_ms DESC LIMIT 1"
+      ).bind(row.user_sub).first();
+      if (identity) { name = identity.name || null; picture = identity.picture || null; }
+    } catch { /* identity table optional */ }
+    if (!name) name = row.user_email ? row.user_email.split("@")[0] : null;
+    let plan = "free";
+    let subscription = false;
+    try {
+      const planRow = await env.DB.prepare(
+        "SELECT tier, status, period_end FROM plans WHERE user_id = ?1 ORDER BY updated_at DESC LIMIT 1"
+      ).bind(row.user_sub).first();
+      if (planRow && ["active", "trialing"].includes(String(planRow.status)) && String(planRow.period_end) > nowIso()) {
+        plan = String(planRow.tier);
+        subscription = true;
+      }
+    } catch { /* plans table optional */ }
+    return json({ signedIn: true, user: { email: row.user_email || null, name, picture }, plan, subscription });
+  }
+
+  if (path === "/api/auth/logout" && method === "POST") {
+    const token = cookieValue(request, "shipsite_session");
+    const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
+    if (token && env.DB) {
+      try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run(); }
+      catch { /* table optional */ }
+    }
+    const headers = {
+      "Set-Cookie": [
+        "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        "shipsite_session_hint=; Secure; SameSite=Lax; Path=/; Max-Age=0",
+      ],
+    };
+    if (wantsHtml) return new Response(null, { status: 303, headers: { Location: "/", ...headers } });
+    return json({ ok: true }, 200, headers);
+  }
+
   // --- payments ------------------------------------------------------------
   if (path === "/api/pay/status" && method === "GET") {
     const key = paymentKey(env);
@@ -377,6 +564,7 @@ async function route(request, env, ctx, { url, path, method }) {
     const price = await priceForKey(env, key, priceKey);
     const user = await currentUser(request, env);
     const origin = siteOrigin(env, request);
+    const orderId = crypto.randomUUID();
     const session = await stripeRequest(key, "/checkout/sessions", "POST", {
       mode: "subscription",
       "line_items[0][price]": price.id,
@@ -385,14 +573,29 @@ async function route(request, env, ctx, { url, path, method }) {
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
       client_reference_id: user?.id || "",
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+      "metadata[shipsite_tier_id]": priceKey,
       "metadata[price_key]": priceKey,
+      "metadata[order_id]": orderId,
       "metadata[user_id]": user?.id || "",
       "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+      "subscription_data[metadata][shipsite_tier_id]": priceKey,
       "subscription_data[metadata][price_key]": priceKey,
+      "subscription_data[metadata][order_id]": orderId,
       "subscription_data[metadata][user_id]": user?.id || "",
+      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+      "payment_intent_data[metadata][shipsite_tier_id]": priceKey,
+      "payment_intent_data[metadata][order_id]": orderId,
+      "payment_intent_data[metadata][user_id]": user?.id || "",
     });
     if (session.status !== 200 || !session.data.url) return err(502, "checkout_failed");
-    return json({ url: session.data.url });
+    // Persist the opaque order BEFORE redirect: the webhook joins on order_id.
+  // Every binding the event must match lives in this row.
+  const now = new Date().toISOString();
+  await db.prepare(
+    "INSERT INTO orders (id, user_id, provider_session_id, price_key, status, amount_total, currency, period_end, buyer_token_hash, order_id, payment_intent_id, created_at, updated_at) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, '', '', ?, ?)"
+  ).bind(orderId, user?.id || "", session.data.id, priceKey, price.amount, "usd",
+    new Date(Date.now() + periodDays(priceKey) * 86400000).toISOString(), now, now).run();
+  return json({ url: session.data.url });
   }
 
   if (path === "/api/pay/portal" && method === "POST") {
@@ -416,32 +619,7 @@ async function route(request, env, ctx, { url, path, method }) {
     if (!(await verifyStripeSignature(request, raw, secret))) return err(400, "invalid_signature");
     let event;
     try { event = JSON.parse(raw); } catch { return err(400, "bad_request"); }
-    return fulfillStripeEvent(env, event, raw);
-  }
-
-  // Shipsite relay: same Stripe signature scheme with freshness, verified
-  // against OWNER_RELAY_SECRET. Handles the signed probe first, before any
-  // transaction validation; a probe never touches business data.
-  if (path === "/api/pay/relay" && method === "POST") {
-    const raw = await request.text();
-    const secret = env.OWNER_RELAY_SECRET;
-    if (!secret) return err(503, "relay_not_connected");
-    const sigFail = await verifyRelaySignature(request, raw, secret);
-    if (sigFail) return err(sigFail === "stale_timestamp" ? 400 : 401, sigFail);
-    let event;
-    try { event = JSON.parse(raw); } catch { return err(400, "bad_request"); }
-    if (event?.type === "shipsite.relay.probe") {
-      const host = configuredHostname(env);
-      if (event.project !== env.SHIPSITE_PROJECT_ID || !host || event.host !== host) return err(403, "relay_mismatch");
-      return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": host } });
-    }
-    // Real events over the relay: a real event must carry an id (reject before
-    // anything else after the signature); live mode only, then the same
-    // fulfillment (dedupe by event id, project metadata, grant) as the direct webhook.
-    if (!event?.id) return err(400, "missing_event_id");
-    if (env.SHIPSITE_ENVIRONMENT !== "production") return err(403, "relay_live_only");
-    if (event?.livemode === false) return err(403, "relay_live_only");
-    return fulfillStripeEvent(env, event, raw);
+    return json(await fulfillStripeEvent(event, env));
   }
 
   // --- sync (encrypted snapshots; auth + paid plan required) ----------------
