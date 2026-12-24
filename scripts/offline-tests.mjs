@@ -3,7 +3,7 @@
 // against a mock provider, per the plan's offline-checkout.json (plans: [],
 // reject: missing_price / unknown_plan / wrong_interval).
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHmac, createHash } from "node:crypto";
 import { handleApi } from "../backend/api.mjs";
 
 const SECRET = "whsec_offline_test_only";
@@ -142,6 +142,76 @@ await run("checkout: stamps project + plan metadata on session and subscription"
   assert.equal(params.get("subscription_data[metadata][price_key]"), "sync-plus-annual");
   assert.equal(params.get("mode"), "subscription");
   assert.ok(!call.body.includes("sk_test"), "secret never sent in body");
+});
+
+// --- /api/auth/me against a standard shipsite_sessions row ---------------
+const sha256HexSync = (text) => createHash("sha256").update(text, "utf8").digest("hex");
+
+function mockDb(sessions = [], plans = []) {
+  return {
+    prepare(sql) {
+      const params = [];
+      const stmt = {
+        bind(...args) { params.length = 0; params.push(...args); return stmt; },
+        async first() {
+          if (sql.includes("FROM shipsite_sessions")) {
+            return sessions.find((r) => r.token_hash === params[0]) || null;
+          }
+          if (sql.includes("FROM plans")) {
+            return plans.find((r) => r.user_id === params[0]) || null;
+          }
+          return null;
+        },
+        async all() { return { results: [] }; },
+        async run() { return { success: true, meta: {} }; },
+      };
+      return stmt;
+    },
+  };
+}
+
+await run("auth/me: standard session row -> 200 signedIn true, free plan", async () => {
+  const token = "offline_session_token_abc123";
+  const db = mockDb([
+    { id: "sess_1", token_hash: sha256HexSync(token), user_sub: "sub_offline_1", user_email: "buyer@example.com", user_name: "Offline Buyer", user_picture: null, expires_at: new Date(Date.now() + 86400000).toISOString() },
+  ]);
+  const req = new Request("http://localhost:8787/api/auth/me", { headers: { Cookie: `shipsite_session=${token}` } });
+  const res = await handleApi(req, { ...ENV, DB: db }, {});
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.signedIn, true);
+  assert.equal(body.user.email, "buyer@example.com");
+  assert.equal(body.user.name, "Offline Buyer");
+  assert.equal(body.plan, "free");
+  assert.equal(body.subscription, false);
+});
+
+await run("auth/me: no session cookie -> 401 signedIn false", async () => {
+  const req = new Request("http://localhost:8787/api/auth/me", { headers: {} });
+  const res = await handleApi(req, { ...ENV, DB: mockDb([]) }, {});
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).signedIn, false);
+});
+
+await run("auth/me: expired session row -> 401 signedIn false", async () => {
+  const token = "offline_expired_token";
+  const db = mockDb([
+    { id: "sess_2", token_hash: sha256HexSync(token), user_sub: "sub_offline_2", user_email: "old@example.com", user_name: null, user_picture: null, expires_at: new Date(Date.now() - 3600000).toISOString() },
+  ]);
+  const req = new Request("http://localhost:8787/api/auth/me", { headers: { Cookie: `shipsite_session=${token}` } });
+  const res = await handleApi(req, { ...ENV, DB: db }, {});
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).signedIn, false);
+});
+
+await run("auth/me: unknown token -> 401 signedIn false", async () => {
+  const db = mockDb([
+    { id: "sess_3", token_hash: sha256HexSync("some_other_token"), user_sub: "sub_offline_3", user_email: "x@example.com", user_name: null, user_picture: null, expires_at: new Date(Date.now() + 86400000).toISOString() },
+  ]);
+  const req = new Request("http://localhost:8787/api/auth/me", { headers: { Cookie: "shipsite_session=not_the_stored_token" } });
+  const res = await handleApi(req, { ...ENV, DB: db }, {});
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).signedIn, false);
 });
 
 console.log(process.exitCode ? "OFFLINE TESTS FAILED" : "ALL OFFLINE TESTS PASSED");

@@ -1,3 +1,6 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -156,6 +159,18 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Platform-owned payment fulfillment for a Stripe event that is ALREADY
+// VERIFIED (by /api/pay/webhook's STRIPE_WEBHOOK_SECRET check, or by the
+// relay's OWNER_RELAY_SECRET check) — no signature check happens here.
+// Dedupe by Stripe event id across both paths (webhook_events), then by the
+// order/business effect (plans rows are keyed and use ON CONFLICT DO NOTHING).
+// Returns {received:true} only after the writes commit; throws on failure so
+// the caller can answer 5xx and Stripe retries.
+async function fulfillStripeEvent(event, env) {
+  const { fulfillStripeEvent: fulfill } = await import("./backend/api.mjs");
+  return fulfill(event, env);
+}
+
 export function publicHostRedirect(request, env) {
   if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
   const url = new URL(request.url);
@@ -202,6 +217,20 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform mounts: the auth broker and the Stripe relay answer the routes
+    // they own (/api/auth/*, /api/pay/relay) before the site's own API. They
+    // return null when the owner has not connected the bridge/relay, so the
+    // site's own handlers below still answer /api/auth/me, /api/auth/logout and
+    // /api/pay/webhook.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e)
+    });
+    if (relayResponse) return relayResponse;
+
     // The site's own API answers before the assets layer; API responses are
     // never slash-redirected and never cached.
     const apiPath = new URL(request.url).pathname;

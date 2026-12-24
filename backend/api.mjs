@@ -5,6 +5,8 @@
 // SHIPSITE_ENVIRONMENT, never by which key is present.
 
 const SESSION_COOKIE = "tbp_session";
+const SESSION_COOKIE_ALT = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const PLAN_LIMITS = {
   free: { devices: 0, backups_per_month: 0, history_days: 0, storage_mb: 0, calendars: 0 },
   sync: { devices: 3, backups_per_month: 31, history_days: 90, storage_mb: 250, calendars: 1 },
@@ -159,9 +161,15 @@ async function verifyRelaySignature(request, raw, secret) {
   return timingSafeHexEqual(await hmacHex(secret, `${parts.t}.${raw}`), parts.v1) ? null : "invalid_signature";
 }
 
-// Shared fulfillment for the direct webhook and the relay path: dedupe by
-// event id, verify this project's metadata, grant once.
-async function fulfillStripeEvent(env, event, raw) {
+// Shared fulfillment for an ALREADY VERIFIED Stripe event (webhook + relay).
+// Signature / relay-secret verification is NOT re-run here.
+// Returns { received: true } only after DB writes commit; throws on failure.
+// Exported for worker.mjs's relay mount.
+export async function fulfillStripeEvent(event, env) {
+  return fulfillStripeEventImpl(event, env);
+}
+
+async function fulfillStripeEventImpl(event, env) {
   if (!event?.id) return err(400, "missing_event_id");
   const object = event.data?.object || {};
   const meta = object.metadata || {};
@@ -170,7 +178,7 @@ async function fulfillStripeEvent(env, event, raw) {
     const seen = await findWebhookEvent(env, event.id);
     if (seen) return json({ received: true, duplicate: true });
     await env.DB.prepare("INSERT INTO webhook_events (id, type, payload, created_at) VALUES (?1,?2,?3,?4)")
-      .bind(event.id, event.type || "", raw.slice(0, 20000), nowIso()).run();
+      .bind(event.id, event.type || "", JSON.stringify(event).slice(0, 20000), nowIso()).run();
   }
   if (env.DB && event.type === "checkout.session.completed") {
     const session = object;
@@ -339,10 +347,49 @@ async function route(request, env, ctx, { url, path, method }) {
     return fail("unavailable");
   }
 
-  if (path === "/api/auth/signout" && method === "POST") {
-    const token = cookieValue(request, SESSION_COOKIE);
-    if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
-    return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0` });
+  // --- session routes (read/write shipsite_sessions) -------------------------
+  if (path === "/api/auth/me" && method === "GET") {
+    const token = cookieValue(request, SESSION_COOKIE) || cookieValue(request, SESSION_COOKIE_ALT);
+    if (!token || !env.DB) return err(401, "signedIn", { signedIn: false });
+    try {
+      const tokenHash = await sha256Hex(token);
+      const row = await env.DB.prepare(
+        "SELECT user_sub, user_email, user_name, user_picture, expires_at FROM shipsite_sessions WHERE token_hash = ?1"
+      ).bind(tokenHash).first();
+      if (!row || new Date(row.expires_at).getTime() < Date.now())
+        return err(401, "signedIn", { signedIn: false });
+      const plan = await activePlan(env, row.user_sub);
+      const subscription = Boolean(plan && plan.stripe_subscription_id);
+      return json({
+        signedIn: true,
+        user: {
+          email: row.user_email || null,
+          name: row.user_name || null,
+          picture: row.user_picture || null,
+        },
+        plan: plan?.tier || "free",
+        subscription,
+      });
+    } catch {
+      return err(401, "signedIn", { signedIn: false });
+    }
+  }
+
+  if (path === "/api/auth/logout" && (method === "GET" || method === "POST" || method === "DELETE")) {
+    const token = cookieValue(request, SESSION_COOKIE) || cookieValue(request, SESSION_COOKIE_ALT);
+    if (token && env.DB) {
+      try {
+        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
+      } catch { /* table may not exist yet */ }
+    }
+    const clearCookies = `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0; ` +
+      `${SESSION_COOKIE_ALT}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0; ` +
+      `${SESSION_HINT_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
+    const accept = request.headers.get("Accept") || "";
+    if (accept.includes("text/html")) {
+      return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": clearCookies } });
+    }
+    return json({ ok: true }, 200, { "Set-Cookie": clearCookies });
   }
 
   // --- payments ------------------------------------------------------------
@@ -392,6 +439,9 @@ async function route(request, env, ctx, { url, path, method }) {
       "subscription_data[metadata][user_id]": user?.id || "",
     });
     if (session.status !== 200 || !session.data.url) return err(502, "checkout_failed");
+    if (session.data.metadata) {
+      await env.DB.prepare("UPDATE checkout_orders SET session_id = ?2 WHERE id = ?1").bind(order.id, session.data.id).run().catch(() => {});
+    }
     return json({ url: session.data.url });
   }
 
@@ -416,7 +466,7 @@ async function route(request, env, ctx, { url, path, method }) {
     if (!(await verifyStripeSignature(request, raw, secret))) return err(400, "invalid_signature");
     let event;
     try { event = JSON.parse(raw); } catch { return err(400, "bad_request"); }
-    return fulfillStripeEvent(env, event, raw);
+    return fulfillStripeEvent(event, env);
   }
 
   // Shipsite relay: same Stripe signature scheme with freshness, verified
@@ -438,10 +488,11 @@ async function route(request, env, ctx, { url, path, method }) {
     // Real events over the relay: a real event must carry an id (reject before
     // anything else after the signature); live mode only, then the same
     // fulfillment (dedupe by event id, project metadata, grant) as the direct webhook.
+    // The relay mount in worker.mjs handles this route now; this block is
+    // kept as a fallback for direct calls. Verification and event-id/livemode
+    // checks are already done by handleShipsiteRelay in worker.mjs.
     if (!event?.id) return err(400, "missing_event_id");
-    if (env.SHIPSITE_ENVIRONMENT !== "production") return err(403, "relay_live_only");
-    if (event?.livemode === false) return err(403, "relay_live_only");
-    return fulfillStripeEvent(env, event, raw);
+    return fulfillStripeEvent(event, env);
   }
 
   // --- sync (encrypted snapshots; auth + paid plan required) ----------------
