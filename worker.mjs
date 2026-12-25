@@ -1,3 +1,5 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -204,6 +206,29 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     // The site's own API answers before the assets layer; API responses are
     // never slash-redirected and never cached.
+    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: "prj_71f03dbc-26e" });
+    if (shipsiteAuthResponse) return shipsiteAuthResponse;
+    const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_71f03dbc-26e", fulfill: async (event, e) => {
+      if (!e.DB) return false;
+      const nowIso = new Date().toISOString();
+      if (event.type === "checkout.session.completed") {
+        const session = event.data?.object || {};
+        const userId = session.metadata?.user_id || session.client_reference_id || null;
+        const tier = (session.metadata?.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
+        const period = (session.metadata?.price_key || "").endsWith("annual") ? "year" : "month";
+        const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
+        if (userId) {
+          await e.DB.prepare("INSERT INTO plans (id, user_id, tier, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at) VALUES (?1,?2,?3,'active',?4,?5,?6,?7) ON CONFLICT(id) DO NOTHING").bind(`${userId}:${session.subscription || session.id}`, userId, tier, session.customer || null, session.subscription || null, end, nowIso).run();
+          await e.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE user_id = ?1 AND id != ?2 AND status = 'active'").bind(userId, `${userId}:${session.subscription || session.id}`).run();
+        }
+      } else if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
+        const sub = event.data?.object || {};
+        await e.DB.prepare("UPDATE plans SET status = ?2 WHERE stripe_subscription_id = ?1").bind(sub.id, event.type === "customer.subscription.deleted" ? "cancelled" : sub.status || "active").run();
+      }
+      return true;
+    } });
+    if (shipsiteRelayResponse) return shipsiteRelayResponse;
+
     const apiPath = new URL(request.url).pathname;
     if (apiPath === "/api" || apiPath.startsWith("/api/")) {
       const { handleApi } = await import("./backend/api.mjs");
