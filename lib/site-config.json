@@ -271,6 +271,17 @@
       "navLabel": "Time blocking app",
       "lastModified": "2026-12-25",
       "canonical": "/time-blocking-app/"
+    },
+    {
+      "path": "/time-blocking-schedule/",
+      "contentKey": "time-blocking-schedule",
+      "role": "guide",
+      "title": "Time Blocking Schedule Example: A Copyable Daily Plan",
+      "description": "Copy a complete daily time blocking schedule with exact start and end times, estimate each block, handle interruptions, and recreate it in the planner.",
+      "index": true,
+      "navLabel": "Time Blocking Schedule",
+      "lastModified": "2026-12-25",
+      "canonical": "/time-blocking-schedule/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Time blocking app",
       "href": "/time-blocking-app/"
+    },
+    {
+      "label": "Schedule",
+      "href": "/time-blocking-schedule/"
     }
   ],
   "navGroups": [],
