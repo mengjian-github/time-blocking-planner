@@ -66,6 +66,13 @@ export default function TimeBlockPlannerPage({ content, config }: { content: any
             ) : null}
           </Section>
         ))}
+        <Section id="related" title="Related guides">
+          <p>
+            For the week-level loop on top of these day plans — carrying over what did not fit and
+            reviewing planned against actual — follow the{" "}
+            <a href="/time-block-planning/">weekly time block planning workflow</a>.
+          </p>
+        </Section>
         {faqItems.length ? (
           <Section id="faq" className="ss-wide">
             <Faq items={faqItems} />

@@ -293,6 +293,17 @@
       "navLabel": "Time Block Planner Guide",
       "lastModified": "2026-12-25",
       "canonical": "/time-block-planner/"
+    },
+    {
+      "path": "/time-block-planning/",
+      "contentKey": "time-block-planning",
+      "role": "guide",
+      "title": "Time Block Planning: Step by Step, With an Example Week",
+      "description": "Plan your week in time blocks: estimate tasks, fix appointments, fill the free blocks, carry over what doesn't fit, and review planned vs actual.",
+      "index": true,
+      "navLabel": "Time Block Planning",
+      "lastModified": "2026-12-25",
+      "canonical": "/time-block-planning/"
     }
   ],
   "nav": [
@@ -323,6 +334,10 @@
     {
       "label": "Planner guide",
       "href": "/time-block-planner/"
+    },
+    {
+      "label": "Planning guide",
+      "href": "/time-block-planning/"
     }
   ],
   "navGroups": [],
@@ -1690,6 +1705,10 @@
         {
           "label": "Method",
           "href": "/time-blocking-method/"
+        },
+        {
+          "label": "Planning guide",
+          "href": "/time-block-planning/"
         }
       ]
     },

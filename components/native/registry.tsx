@@ -14,6 +14,7 @@ import GoogleCalendarTimeBlockingPage from "./GoogleCalendarTimeBlockingPage";
 import TimeBlockingAppPage from "./TimeBlockingAppPage";
 import TimeBlockingMethodPage from "./TimeBlockingMethodPage";
 import TimeBlockPlannerPage from "./TimeBlockPlannerPage";
+import TimeBlockPlanningPage from "./TimeBlockPlanningPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/time-blocking-app/": TimeBlockingAppPage,
   "/time-blocking-method/": TimeBlockingMethodPage,
   "/time-block-planner/": TimeBlockPlannerPage,
+  "/time-block-planning/": TimeBlockPlanningPage,
   "/privacy/": CopyPage,
   "/refund/": CopyPage,
   "/terms/": CopyPage,
