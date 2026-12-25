@@ -60,7 +60,7 @@
     {
       "id": "export-tool",
       "title": "Blank sheet or filled plan: which to print when",
-      "body": "Two print buttons cover both uses. **Print blank template** gives you the empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen. **Print day plan / PDF** prints the plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled.",
+      "body": "Two print buttons cover both uses. **Print blank template** gives you the empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen. **Print day plan / PDF** prints the plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled.\n\nFor the digital version of the same day, the guide to [time blocking in Google Calendar](/google-calendar-time-blocking/) shows how to turn each planned block into a calendar event with matching start and end times.",
       "table": {
         "caption": "Choosing between the two sheets",
         "columns": [

@@ -249,6 +249,17 @@
       "navLabel": "What is time blocking",
       "lastModified": "2026-12-25",
       "canonical": "/what-is-time-blocking/"
+    },
+    {
+      "path": "/google-calendar-time-blocking/",
+      "contentKey": "google-calendar-time-blocking",
+      "role": "guide",
+      "title": "Google Calendar Time Blocking: A Copyable Event Plan",
+      "description": "Plan a day of time blocks in Google Calendar: create events with start and end times, add buffers and switching time, then check the week against a planner.",
+      "index": true,
+      "navLabel": "Google Calendar",
+      "lastModified": "2026-12-25",
+      "canonical": "/google-calendar-time-blocking/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "What is time blocking",
       "href": "/what-is-time-blocking/"
+    },
+    {
+      "label": "Google Calendar",
+      "href": "/google-calendar-time-blocking/"
     }
   ],
   "navGroups": [],
@@ -1622,6 +1637,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Google Calendar guide",
+          "href": "/google-calendar-time-blocking/"
         }
       ]
     },

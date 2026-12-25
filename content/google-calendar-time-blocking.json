@@ -1,0 +1,120 @@
+{
+  "title": "Google Calendar Time Blocking: A Copyable Event Plan",
+  "description": "Plan a day of time blocks in Google Calendar: create events with start and end times, add buffers and switching time, then check the week against a planner.",
+  "h1": "How to Do Time Blocking in Google Calendar",
+  "heroText": "Time blocking in Google Calendar takes three steps. First, fit the day's estimated tasks into the free [time blocking planner](/) so you know which blocks actually fit and which do not. Second, create one calendar event per block, each with a start and an end time. Third, switch to week view to check the whole week and add buffers where the day runs tight. One thing to know up front: the blocks are copied over by hand, because the planner does not sync with Google Calendar — it runs entirely in your browser with no account, and your plan never leaves your device. That hand copy takes a couple of minutes, and this page gives you the exact event list for a worked example day so you can see the shape of the finished calendar before you build your own time blocking calendar.\n\n**Quick start:** open the [planner](/), enter your tasks with estimates, press **Plan my day**, then copy each block into Google Calendar as an event with the same start and end times.",
+  "ctas": [
+    {
+      "label": "Plan your blocks first",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan-first",
+      "title": "Plan the day first, then touch the calendar",
+      "body": "The most common mistake with time blocking in Google Calendar is starting in the calendar itself. A calendar is built to hold events, and it will happily accept twelve task events that cannot possibly fit between your first meeting and the end of the day. Nothing in the calendar tells you the day is overloaded until you are living inside it.\n\nSo begin in the planner. Drop in each task you want to accomplish today with a time estimate, set the boundaries of your workday, and mark any fixed commitments such as lunch or a meeting. Press **Plan my day** and the planner arranges the tasks around the fixed items in the available space. If something does not fit, it stays visible in the unscheduled list rather than being squeezed in silently — which is exactly the honest answer a bare calendar will not give you.\n\nThe worked example below uses the same scenario the homepage runs: a workday from **10:00 to 15:00**, lunch fixed at **12:00–13:00**, and three tasks — a project proposal estimated at 45 minutes, a client email pass at 30 minutes, and a design review at 30 minutes. To reproduce it, open the planner, enter those three tasks with those estimates, set the workday and lunch to the same boundaries, and press **Plan my day**. If your browser already holds another plan from an earlier visit, clear or edit those entries first so they do not compete for the same space. You should see the schedule below; these block times are the source for every calendar event listed in the next section, so check your result against them before you start copying.\n\n**What to check before moving on:**\n- Every task has a start and an end, and no two blocks overlap.\n- Lunch keeps exactly 12:00–13:00 and no task event sits inside it.\n- Anything the planner could not fit is showing under **Unscheduled** — that is information, not a failure.\n\nIf you want the underlying method explained from zero before doing it, the guide to [what time blocking is](/what-is-time-blocking/) covers the definition and the reasoning behind fixed commitments and estimates.",
+      "items": [
+        {
+          "title": "Draft project proposal — 10:00–10:45",
+          "body": "The 45-minute estimate opens the workday. Both the start and the end matter: at 10:45 the block is over, whether or not the draft feels finished."
+        },
+        {
+          "title": "Reply to client emails — 10:45–11:15",
+          "body": "The next block begins when the previous one ends. A hard end keeps the inbox pass from quietly expanding across the morning."
+        },
+        {
+          "title": "Review design mockups — 11:15–11:45",
+          "body": "The third task fits before lunch, ending at 11:45. That leaves a gap between the last block and the fixed lunch — which the next-but-one section turns into a deliberate buffer."
+        }
+      ]
+    },
+    {
+      "id": "create-the-blocks",
+      "title": "Create one event per block, with real start and end times",
+      "body": "Now open Google Calendar and turn the planner's output into events. The rule is simple: for each block in the plan, create an event named after the task, with the same start and end time the planner produced. The event title is the task name, not a vague category — \"Draft project proposal\", not \"Work\". A title you can recognise at a glance is what makes a time blocking calendar readable on a busy Tuesday.\n\nIn Google Calendar, click or tap the start time on the day grid, type the task name, and set the end time explicitly rather than accepting a default duration — the end time is the part of a block that does the work. On desktop the quick-create dialog handles this in a few keystrokes; on mobile use the create button and fill the times in the same way. If you colour-code events, one colour for deep work, one for admin, and one for fixed commitments makes the shape of the day visible before you read a single title. Keep the fixed lunch as its own event at exactly 12:00–13:00, so the calendar shows the boundary rather than hiding it inside a longer stretch.\n\nHere is the full copyable event list for the example day. Enter these four events and your calendar matches the planner's plan exactly:\n\n- **Draft project proposal — 10:00–10:45**\n- **Reply to client emails — 10:45–11:15**\n- **Review design mockups — 11:15–11:45**\n- **Lunch — 12:00–13:00**\n\nTwo habits keep the copy step clean. First, copy the blocks in order, top to bottom, so a mis-entered time cannot cascade. Second, when you are done, glance at the calendar day view next to the planner: the two should look like the same day. If a block sits at a different hour on one side, fix it now — a plan that disagrees with the calendar is worse than either alone.\n\nA note on what this page is not: there is no import button and no integration. The planner and Google Calendar are separate tools that answer separate questions, and the connection between them is a two-minute manual copy. That is deliberate, and it is covered honestly in the section on how the two tools work together.",
+      "items": [
+        {
+          "title": "Title each event with the task, not the category",
+          "body": "\"Draft project proposal\" tells you what finishing looks like. \"Work block 1\" tells you nothing when you are tired at 10:40."
+        },
+        {
+          "title": "Set the end time every time",
+          "body": "Google Calendar defaults to a duration you last used. Accepting a default instead of typing the planner's end time is how blocks drift out of alignment."
+        },
+        {
+          "title": "Keep fixed commitments as their own events",
+          "body": "Lunch at 12:00–13:00 as a real event means any task event that would overlap it is visibly wrong at a glance."
+        }
+      ]
+    },
+    {
+      "id": "buffers-and-switching",
+      "title": "Build buffers and switching time into the day",
+      "body": "A calendar full of back-to-back blocks looks efficient and runs badly. Every task ends and the next begins with zero minutes to close the previous one, find the next file, or simply stand up. Buffers are short stretches of unassigned time that absorb that switching cost, and they belong inside the event plan rather than in a separate mental note.\n\nThe worked example already contains one. Look again at the block times: the last morning task ends at **11:45** and lunch begins at **12:00**. That fifteen-minute gap is the planner deliberately leaving space before the fixed commitment, and it is your worked buffer. In the planner it is simply free margin; in Google Calendar you can either leave the gap empty — the calendar shows free space plainly — or, if you prefer your plan explicit, create a short event for it. Name a buffer event for what it is for: \"Wrap up + walk to lunch\" rather than \"Buffer\".\n\nBeyond gaps the planner leaves, two techniques cover the rest:\n\n**End deep-work blocks a few minutes early.** If a proposal block is scheduled 10:00–10:45 and you know the last five minutes are always notes and context-switching, schedule it 10:00–10:40. The five minutes you reclaim become buffer on the next boundary. A few early finishes across a day buy you a real margin without shortening any single task much.\n\n**Place short buffer events between unlike tasks.** Switching from writing to email costs more attention than moving between two similar tasks. Where the planner places two very different kinds of work back to back and you know the switch is expensive, insert a ten- or fifteen-minute buffer event between them — a walk, a tidy-up, or simply closing one set of tabs. Mark buffers clearly, in their own colour or with a consistent prefix, so you never mistake them for slack that a new task can claim by default.\n\nThe rule of thumb: buffers are spent on purpose or they evaporate. When an interruption eats your buffer, that is the buffer working — the interruption cost the gap, not the next task's block.",
+      "items": [
+        {
+          "title": "Leave the gap, or name it — never fill it by reflex",
+          "body": "The 11:45–12:00 margin exists so the morning can run a few minutes late without colliding with lunch. Adding a task there because it looks empty undoes that protection."
+        },
+        {
+          "title": "Mark buffer events so they read differently",
+          "body": "A consistent colour or prefix means you can scan the day and instantly see which space is committed work and which is deliberate slack."
+        }
+      ]
+    },
+    {
+      "id": "week-view",
+      "title": "Check the week in week view, and move both sides together",
+      "body": "A single day cannot tell you whether the week works. Switch Google Calendar to week view and read it the way you would read a plan: look for gaps you forgot to claim, and look for back-to-back stretches with no buffer anywhere. The week view is where an overcommitted Thursday becomes obvious — five task events wedged between two meetings — long before Thursday arrives. When you spot a bad stretch, fix it in the planner, not just the calendar: adjust the day's tasks or estimates there, and copy the changed blocks over again.\n\nWhen a meeting moves, update both sides. Drag or keyboard-move the affected block in the planner so the plan fits the new reality, then move the matching event in Google Calendar to the same time. The habit that matters is doing the two together — if you move only the calendar event, the planner still shows the old plan, and next time you copy blocks you will resurrect a schedule the day already abandoned. If the meeting lands on a different day entirely, plan that day in the planner and create the moved block there as a fresh event.\n\nWeek view is also where the planner's unscheduled list earns its keep. Tasks that did not fit stay visible in the planner's unscheduled list rather than vanishing. Reading the week view, you can look for the first open stretch in a later day, give those tasks estimates, and plan them into that day properly — instead of letting them rollover silently in your head until one of them becomes urgent. For a printable end-of-week ritual, the [printable time blocking template](/printable-template/) gives you a paper version of the same layout to plan or review away from a screen.",
+      "items": [
+        {
+          "title": "Read the week for two shapes only",
+          "body": "Gaps nobody claimed, and back-to-back stretches with no buffer. Every other week-view observation is a detail those two will surface anyway."
+        },
+        {
+          "title": "One change, two edits",
+          "body": "Meeting moved? Move the block in the planner and the event in Google Calendar in the same sitting. Half-moved plans are how the two views drift apart."
+        }
+      ]
+    },
+    {
+      "id": "how-they-work-together",
+      "title": "How the planner and Google Calendar divide the job",
+      "body": "The two tools do different jobs, and knowing which is which saves you from expecting the wrong things from either.\n\nThe planner is the planning brain. It fits your estimated tasks around fixed appointments, shows you what does not fit instead of hiding it, and runs entirely in your browser — offline, with no sign-up, and with the plan kept on your own device. Nothing is uploaded, no account is created, and the plan survives a refresh through your browser's own local storage. Its export and print views give you the plan in a form you can carry away from the screen.\n\nGoogle Calendar is the holding and sharing layer. It keeps the finished blocks next to your existing meetings, reminders the way your other commitments are reminded, and shows the whole week in the view your colleagues and your own muscle memory already use.\n\nThere is no sync, no import, and no coming-soon promise of one. The blocks are copied by hand, in both directions, and that is the whole integration. For the workflow on this page that cost is small: a plan changes a handful of times a day, and each change is a two-minute copy. If your workflow needs the planner and the calendar to be one system that updates itself, this pairing will not be it — and it is more honest to say that than to imply a sync that does not exist.\n\nWhat the pairing does give you is a complete loop: plan honestly in a tool whose only job is fitting tasks into real time, hold the result in the calendar you already live in, and review the week against the plan every Friday.",
+      "items": [
+        {
+          "title": "Planner: fitting, checking, honesty",
+          "body": "Estimates in, real blocks out, overflow visible. Runs offline with no account and keeps data on the device."
+        },
+        {
+          "title": "Google Calendar: holding, reminding, context",
+          "body": "Finished blocks live next to your meetings where the rest of your commitments already are."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the planner sync with Google Calendar?",
+      "answer": "No. There is no sync, import or integration — blocks are copied over by hand. You plan in the planner, then create one event per block in Google Calendar with the same start and end times, as shown in the worked example above."
+    },
+    {
+      "question": "Do I need an account to use the planner?",
+      "answer": "No. The planner needs no sign-up and works offline, and your plan stays on your own device — nothing is uploaded anywhere."
+    },
+    {
+      "question": "What happens to a task that does not fit?",
+      "answer": "It stays in the planner's unscheduled list, visible rather than squeezed in silently. From there you can give it an estimate on a day whose week view shows an open stretch, and plan it into that day properly."
+    },
+    {
+      "question": "How long does copying a day's blocks into Google Calendar take?",
+      "answer": "A couple of minutes for a day the size of the example — four events, each a title plus a start and end time. Days with more blocks scale roughly by the number of events, which is why copying in order and setting end times explicitly keeps it quick."
+    },
+    {
+      "question": "Can I use time blocking in Google Calendar without the planner?",
+      "answer": "You can create task events directly in the calendar, but the calendar will not tell you whether your tasks fit the available space or show you what got left out. Planning the day first, then copying the blocks over, is what turns a set of task events into a plan you can trust."
+    }
+  ]
+}
