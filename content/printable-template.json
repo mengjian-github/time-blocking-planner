@@ -55,7 +55,7 @@
     {
       "id": "whole-week",
       "title": "Printing a whole week on several sheets",
-      "body": "One sheet holds one day, so a week is several sheets — and that is deliberate: a day-at-a-time sheet stays readable, where a cramped week grid does not. Print five blank templates on Sunday evening and fill one in each morning by hand, or plan each day in the planner first and print the filled plan. Either way the sheet is the same size, so the week stacks neatly in a folder."
+      "body": "One sheet holds one day, so a week is several sheets — and that is deliberate: a day-at-a-time sheet stays readable, where a cramped week grid does not. Print five blank templates on Sunday evening and fill one in each morning by hand, or plan each day in the planner first and print the filled plan. Either way the sheet is the same size, so the week stacks neatly in a folder. For the decisions behind those five sheets — the weekly review, priorities and day-by-day distribution — follow the [weekly time blocking guide](/weekly-time-blocking/)."
     },
     {
       "id": "export-tool",

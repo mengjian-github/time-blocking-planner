@@ -249,6 +249,17 @@
       "navLabel": "What is time blocking",
       "lastModified": "2026-12-25",
       "canonical": "/what-is-time-blocking/"
+    },
+    {
+      "path": "/weekly-time-blocking/",
+      "contentKey": "weekly-time-blocking",
+      "role": "guide",
+      "title": "Weekly Time Blocking: A Repeatable Week-to-Day Workflow",
+      "description": "A step-by-step weekly time blocking routine: run a weekly review, estimate hours with buffers, then place each day's blocks on a daily timeline.",
+      "index": true,
+      "navLabel": "Weekly Time Blocking",
+      "lastModified": "2026-12-25",
+      "canonical": "/weekly-time-blocking/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "What is time blocking",
       "href": "/what-is-time-blocking/"
+    },
+    {
+      "label": "Weekly Time Blocking",
+      "href": "/weekly-time-blocking/"
     }
   ],
   "navGroups": [],

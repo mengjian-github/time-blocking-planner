@@ -10,6 +10,7 @@ import CopyPage from "./CopyPage";
 import PricingPage from "./PricingPage";
 import PrintableTemplatePage from "./PrintableTemplatePage";
 import WhatIsTimeBlockingPage from "./WhatIsTimeBlockingPage";
+import WeeklyTimeBlockingPage from "./WeeklyTimeBlockingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/printable-template/": PrintableTemplatePage,
   "/what-is-time-blocking/": WhatIsTimeBlockingPage,
+  "/weekly-time-blocking/": WeeklyTimeBlockingPage,
   "/privacy/": CopyPage,
   "/refund/": CopyPage,
   "/terms/": CopyPage,

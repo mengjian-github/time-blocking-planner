@@ -1,0 +1,117 @@
+{
+  "title": "Weekly Time Blocking: A Repeatable Week-to-Day Workflow",
+  "description": "A step-by-step weekly time blocking routine: run a weekly review, estimate hours with buffers, then place each day's blocks on a daily timeline.",
+  "h1": "Weekly Time Blocking: Review the Week, Then Plan Each Day",
+  "heroText": "Weekly time blocking works best as a loop from a broad weekly decision to a concrete daily schedule: review what happened, choose what matters next, estimate the work, distribute it across days, then run each day on a timeline. You do not need to hold five daily plans in your head or pretend every estimate will survive contact with real work. Start with the [time blocking planner](/), keep the week’s priorities visible, and build tomorrow’s plan when you are ready.",
+  "ctas": [
+    {
+      "label": "Build a day in the planner",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get the printable weekly template",
+      "href": "/printable-template/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-step-answer",
+      "title": "How to do weekly time blocking in five steps",
+      "body": "Use this sequence at the end of the working week or before the next one begins. It keeps strategic choices separate from clock-time placement, so you can reject an unrealistic week before rearranging individual appointments.\n\n1. **Run the weekly review:** list unfinished and still-unscheduled work, then compare planned vs actual minutes task by task.\n2. **Pick next week’s priorities:** choose a small set of outcomes that can fit the hours genuinely available after commitments and breaks.\n3. **Estimate hours with buffers:** put time estimates on every priority, turn them into blocks, and reserve explicit space for overruns and interruptions.\n4. **Assign priorities to specific days:** match demanding work to suitable days while keeping every block clear of fixed appointments.\n5. **Run each day on the timeline:** enter that day’s tasks, protect meetings and breaks, auto-fit the plan, handle what remains unscheduled, and adjust blocks directly.\n\nIf the terms are new, [time blocking is simply giving tasks defined places on a daily schedule](/what-is-time-blocking/). The weekly layer above it decides which work deserves days; the daily layer decides exactly when that work happens. Keeping those decisions separate prevents a crowded calendar from quietly becoming your priority list."
+    },
+    {
+      "id": "worked-week",
+      "title": "One complete Monday-to-Friday example week",
+      "body": "This worked week shows how priorities become checkable daily plans. Every day runs from **09:00 to 17:00**, and lunch is a **fixed appointment from 12:00 to 13:00** each day. Lunch therefore supplies one fixed hour daily but is not counted as a task or buffer. Each day also includes two meetings as fixed appointments: **09:00–09:30** and **16:30–17:00**. Available task-and-buffer capacity is consequently **09:30–12:00 (150 minutes)** plus **13:00–16:30 (210 minutes)**, or **360 minutes per day**.\n\nThe estimates below include their labeled buffer blocks. On each day, task minutes plus buffer minutes equal the **360 minutes** available, leaving no hidden overflow. Arrival and departure boundaries are fixed, so a buffer can absorb an overrun without pushing a meeting or lunch. You can reproduce each row in the planner by entering only that day’s tasks and fixed blocks, then comparing the resulting schedule with your intended placement.",
+      "items": [
+        {
+          "title": "Monday — 330 task minutes + 30 buffer minutes = 360 minutes",
+          "body": "**Fixed:** 09:00–09:30 stand-up, 12:00–13:00 lunch, 16:30–17:00 project meeting. **Blocks:** Draft client proposal, 09:30–10:45 (**75 min**); Buffer for proposal revisions and interruptions, 10:45–11:15 (**30 min**); Reply to client questions, 11:15–11:45 (**30 min**); Morning notes and handoff, 11:45–12:00 (**15 min**); Research workshop examples, 13:00–14:15 (**75 min**); Outline workshop slides, 14:15–15:45 (**90 min**); Review proposal changes, 15:45–16:30 (**45 min**). Task check: 75 + 30 + 15 + 75 + 90 + 45 = **330 minutes**; buffers: **30 minutes**."
+        },
+        {
+          "title": "Tuesday — 330 task minutes + 30 buffer minutes = 360 minutes",
+          "body": "**Fixed:** 09:00–09:30 stand-up, 12:00–13:00 lunch, 16:30–17:00 project meeting. **Blocks:** Build workshop slides part one, 09:30–11:00 (**90 min**); Buffer for design questions, 11:00–11:30 (**30 min**); Check workshop references, 11:30–12:00 (**30 min**); Build workshop slides part two, 13:00–14:30 (**90 min**); Rehearse workshop opening, 14:30–15:15 (**45 min**); Revise slides from rehearsal, 15:15–16:30 (**75 min**). Task check: 90 + 30 + 90 + 45 + 75 = **330 minutes**; buffers: **30 minutes**."
+        },
+        {
+          "title": "Wednesday — 330 task minutes + 30 buffer minutes = 360 minutes",
+          "body": "**Fixed:** 09:00–09:30 stand-up, 12:00–13:00 lunch, 16:30–17:00 project meeting. **Blocks:** Write analytics brief, 09:30–10:45 (**75 min**); Buffer for data questions, 10:45–11:15 (**30 min**); Verify brief figures, 11:15–12:00 (**45 min**); Draft customer interview notes, 13:00–14:00 (**60 min**); Synthesize interview themes, 14:00–15:30 (**90 min**); Edit analytics brief, 15:30–16:30 (**60 min**). Task check: 75 + 45 + 60 + 90 + 60 = **330 minutes**; buffers: **30 minutes**."
+        },
+        {
+          "title": "Thursday — 330 task minutes + 30 buffer minutes = 360 minutes",
+          "body": "**Fixed:** 09:00–09:30 stand-up, 12:00–13:00 lunch, 16:30–17:00 project meeting. **Blocks:** Prepare client review deck, 09:30–11:00 (**90 min**); Buffer for deck changes, 11:00–11:30 (**30 min**); Proofread review notes, 11:30–12:00 (**30 min**); Assemble appendix examples, 13:00–14:15 (**75 min**); Practice client review walkthrough, 14:15–15:00 (**45 min**); Incorporate walkthrough edits, 15:00–16:30 (**90 min**). Task check: 90 + 30 + 75 + 45 + 90 = **330 minutes**; buffers: **30 minutes**."
+        },
+        {
+          "title": "Friday — 315 task minutes + 45 buffer minutes = 360 minutes",
+          "body": "**Fixed:** 09:00–09:30 stand-up, 12:00–13:00 lunch, 16:30–17:00 project meeting. **Blocks:** Buffer for early-week carryover, 09:30–10:15 (**45 min**); Finalize client review deck, 10:15–11:45 (**90 min**); Send review materials, 11:45–12:00 (**15 min**); Document weekly decisions, 13:00–14:00 (**60 min**); File research and source notes, 14:00–15:00 (**60 min**); Prepare next-week handoff notes, 15:00–16:00 (**60 min**); Clear small follow-ups, 16:00–16:30 (**30 min**). Task check: 90 + 15 + 60 + 60 + 60 + 30 = **315 minutes**; buffers: **45 minutes**."
+        }
+      ]
+    },
+    {
+      "id": "check-the-week-totals",
+      "title": "Check the arithmetic before you trust the week",
+      "body": "The task totals are **330 + 330 + 330 + 330 + 315 = 1,635 minutes**. Buffer totals are **30 + 30 + 30 + 30 + 45 = 165 minutes**. Together they make **1,800 planned minutes**, which equals **five days × 360 available minutes**. Across the full workday boundaries, lunch accounts for another **300 minutes**, and the ten half-hour meetings account for **300 minutes**: **1,800 + 300 + 300 = 2,400 minutes**, the same as **five eight-hour days**.\n\nThat check is deliberately stricter than “the calendar looks full.” A plan can look full while double-booking lunch, exceeding a workday, or omitting overflow. Checking by day catches placement errors; checking by week confirms that your chosen workload and protected margins reconcile. If you change an estimate, rerun the affected day’s arithmetic rather than borrowing silently from its buffer.\n\nThe example is a capacity demonstration, not a rule that every minute must be assigned to productive-looking work. Your own week can leave open gaps. Those gaps are useful only when you treat them as available margin rather than evidence that another large project fits."
+    },
+    {
+      "id": "weekly-review",
+      "title": "Step 1 and step 2: review evidence, then choose priorities",
+      "body": "Begin the **weekly review** with two inventories: tasks that were started but not finished, and tasks that remained unscheduled. Do not merge them into a single undifferentiated backlog. An unfinished task may need a revised remaining estimate; an unscheduled task needs a decision about whether it still matters. Both deserve an explicit disposition: carry forward, reschedule with a changed scope, delegate outside your plan, or drop.\n\nNext compare **planned vs actual** minutes task by task. Record the estimate you originally gave, the minutes you actually spent, and the difference. Group the largest misses before choosing new work. A writing task estimated at 60 minutes that repeatedly takes 100 is not evidence that you need a stricter morning; it is evidence that your planning input is wrong. A task that repeatedly fails because meetings interrupt it needs a better placement or a larger buffer, not merely a more optimistic number.\n\nThen calculate the hours genuinely available for priorities. Start with working boundaries, subtract fixed meetings and breaks, and leave room for the buffer policy you intend to keep. Compare that capacity with candidate outcomes, not with an unlimited backlog. “Publish the revised onboarding guide” is easier to bound than “improve documentation.” Choose outcomes small enough to finish within the available hours, and give carryover from the review a visible place in that capacity rather than treating it as free work.\n\nA useful priority list names the result, not just the topic. It also has a stopping point: one approved brief, one rehearsed deck, or one verified set of notes. When two priorities cannot both fit, decide which moves before assigning days. Deferring a priority now is a scheduling choice; discovering on Friday that it never had a slot is an overload you avoided seeing."
+    },
+    {
+      "id": "estimating-and-assigning",
+      "title": "Steps 3 and 4: estimate, buffer, and place on days",
+      "body": "Put **time estimates** on each chosen priority and on the smaller tasks required to finish it. Base the estimate on your review evidence and on how you actually work, then turn each estimate into a named block with a clear finish condition. “Draft workshop slides” becomes “build slides part one,” for example, because the smaller unit is easier to estimate, place, and recognize as complete.\n\nReserve **buffer blocks** explicitly for overruns and interruptions. Give a buffer a name and a duration just as you would a task so it appears in your arithmetic and occupies real space. Place it after uncertain work or in a morning position that can absorb carryover, and keep it clear of fixed commitments. Buffers are not spare space to donate back to the backlog merely because the week looks tidy.\n\nWhen assigning work to specific days, protect **fixed appointments** first: meetings, lunches, and obligations whose times other people expect. Then place demanding blocks where they can run without being broken around those commitments. Avoid splitting a task merely to make a calendar page look balanced. Use lighter follow-ups and administrative work to fit the genuinely smaller stretches, while leaving transition room where days change character.\n\nFinally, test the whole distribution against your daily capacity arithmetic. If Tuesday is full and Wednesday has room, move a named priority deliberately instead of letting its estimate float. Keep every block inside the working day and outside every fixed commitment; nothing should collide on paper just because it is urgent."
+    },
+    {
+      "id": "day-by-day-landing",
+      "title": "Step 5: land each day in the planner",
+      "body": "The weekly pass tells you what belongs on a date; the daily pass turns one date into instructions you can follow. Use the [working planner](/) one day at a time and repeat the landing routine rather than trying to store a whole week in one timeline.\n\n1. **Type the day’s tasks and estimates into the task inbox.** Use only the priorities and supporting tasks you assigned to that day, including a named buffer as its own task when you want it placed.\n2. **Set meetings and breaks under Hours & fixed blocks.** Enter the workday start and end, then add fixed appointments and lunch with their exact times.\n3. **Let the planner auto-fit the plan.** It arranges the task blocks around the boundaries you supplied rather than moving fixed commitments out of their way.\n4. **Read the unscheduled list.** Anything that does not fit remains visible there. Shorten scope, revise an estimate using evidence, move an item to another day, or remove a lower priority; do not assume it disappeared because it is absent from the timeline.\n5. **Drag blocks on the single-day timeline.** Adjust placement by hand when you know the morning will be quiet or an afternoon block needs a different position, and check that your edits do not overlap fixed blocks.\n6. **Start the focus timer for the active block.** Use it while working that block, and record the actual minutes spent so the next review compares evidence rather than impressions.\n\nTreat auto-fit as the first arrangement, not a substitute for judgment. After dragging blocks, read the result again: task name, start, end, nearby fixed appointment, and remaining unscheduled items. That short verification catches the difference between a technically fitted schedule and one you can actually run."
+    },
+    {
+      "id": "single-day-limit",
+      "title": "The limit: one timeline, not a week view",
+      "body": "This **offline planner** has a **single-day timeline and no week view**. It runs in your browser without an account, and its data stays on your device; those properties do not add a multi-day calendar. Trying to force Monday through Friday onto one day’s timeline would distort the estimates and fixed boundaries you rely on.\n\nThe practical workaround is the loop already described: complete the **weekly review**, choose and distribute priorities using your capacity arithmetic, and then open **one daily plan at a time** to place and run that date’s blocks. Your weekly list holds the distribution decisions; the planner holds the detailed execution schedule for the day in front of you.\n\nIf you want the entire week visible on paper beside you, use the [printable weekly time blocking template](/printable-template/). Write the five daily allocations from your review onto it, mark fixed commitments, and keep the buffers drawn in. Use paper for the week-level overview and the planner for daily fitting, adjustment, and review; each format then does only the job it handles well."
+    },
+    {
+      "id": "failure-causes-and-fixes",
+      "title": "Common failure causes and their fixes",
+      "body": "A weekly routine usually breaks for a small set of repeatable reasons. Diagnose the mechanism before adding more discipline or buying another system.",
+      "items": [
+        {
+          "title": "An overfilled week",
+          "body": "**Cause:** Chosen priorities plus carryover exceed the hours left after fixed commitments, breaks, and protected margin. **Fix:** Return to capacity arithmetic, drop or defer named outcomes before assigning days, and check the unscheduled list rather than treating overflow as invisible. A week is realistic only when its task and buffer totals fit the available minutes."
+        },
+        {
+          "title": "Missing buffers",
+          "body": "**Cause:** Every open minute is given to a task, so one overrun displaces several later blocks. **Fix:** Add named buffer blocks to the daily estimates before assigning work, place them near uncertain work, and count them in your totals. If a buffer is repeatedly consumed by the same task type, revise that task’s estimate instead of permanently removing the margin."
+        },
+        {
+          "title": "Blocks booked over fixed appointments",
+          "body": "**Cause:** Work is placed by dragging across a clock time without rechecking lunch, meetings, or the workday boundary. **Fix:** Enter fixed blocks first under Hours & fixed blocks, keep them exact, and re-read start and end times after every manual adjustment. Keep all task and buffer intervals inside the remaining open stretches."
+        },
+        {
+          "title": "Unscheduled tasks forgotten",
+          "body": "**Cause:** An item that did not fit stays out of sight until you think of it again, or gets copied forward without a fresh decision. **Fix:** Read the unscheduled list at the end of auto-fit and again when closing the day. Give every item a disposition—place it on a named future day, reduce its scope, revise its estimate, or deliberately drop it—and verify that any carried task appears in the next day’s inputs."
+        },
+        {
+          "title": "Estimates that keep missing",
+          "body": "**Cause:** New estimates are copied from optimistic intentions rather than recorded results, or tasks are too vague to bound. **Fix:** Compare planned vs actual minutes task by task in the weekly review, look for recurring gaps, and carry the observed difference into future estimates. Split oversized tasks into finishable outcomes and recheck daily totals whenever a revised estimate increases the load."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "When should I run the weekly review?",
+      "answer": "Use a consistent boundary when the week’s evidence is fresh and before you commit the next week’s days: Friday afternoon or Sunday evening both work. The important choice is consistency. Review unfinished and unscheduled tasks first, compare actual minutes with estimates, and only then choose priorities for the coming days."
+    },
+    {
+      "question": "Should buffers be typed as tasks?",
+      "answer": "Typing a named buffer such as “Buffer for proposal overruns” with its own estimate is the simplest way to make it occupy space in auto-fit and appear in your daily totals. Give it the duration you reserved, then keep it clear of fixed appointments. If you leave margin unassigned instead, count it separately so your capacity check still includes it."
+    },
+    {
+      "question": "What should I do with a priority that still does not fit on its assigned day?",
+      "answer": "Leave it visible as unscheduled while you decide, rather than squeezing it over an appointment. Move it to a specific day whose arithmetic has room, reduce its scope into a finishable block, or trade out a lower-priority task. If it carries into another week, let the next review reassess whether it remains a priority."
+    }
+  ]
+}
