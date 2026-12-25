@@ -21,6 +21,13 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// Shipsite's read-only platform modules (rewritten by the build; never
+// edited): the sign-in broker and the verified Stripe relay, mounted at the
+// top of fetch below.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/api.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,6 +209,18 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Shipsite's read-only platform receivers answer first: the sign-in
+    // broker (null unless it is a broker route it owns) and the verified
+    // Stripe relay (null on any other path), exactly as owner-accounts.md
+    // mounts them — before static fallback, the catch-all 404 and handleApi.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     // The site's own API answers before the assets layer; API responses are
     // never slash-redirected and never cached.
     const apiPath = new URL(request.url).pathname;
