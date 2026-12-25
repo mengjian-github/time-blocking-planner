@@ -11,6 +11,7 @@ export type CopySection = {
   body?: string;
   steps?: CopyStep[];
   items?: Array<CopyStep | string>;
+  paragraphs?: string[];
   table?: unknown;
 };
 export type CopyFaq = { question?: string; answer?: string };
@@ -129,6 +130,9 @@ export function Sections({
               }))}
             />
           ) : null}
+          {section.paragraphs?.length
+            ? section.paragraphs.map((p, i) => <p key={`${section.id}-p-${i}`}>{rich(p)}</p>)
+            : null}
           {sectionVisuals?.[section.id] ?? null}
           {section.table ? (
             <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>

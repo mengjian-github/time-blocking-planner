@@ -60,6 +60,19 @@
       "body": "[Return to the daily time blocking planner](#plan) and add your tasks with estimates and priorities. Set your workday and lunch under **Hours & fixed blocks**, then choose **Plan my day**. When you use this time blocking planner online, you can still adjust the schedule by hand. For example, to take a longer break, change the budget review’s **Start** to 14:00 and press Enter. The review ends at 15:00 and lunch stays put."
     },
     {
+      "id": "time-blocking-online",
+      "title": "Time blocking online, right in your browser",
+      "body": "You can start time blocking online on this page, right now. Nothing to install and nothing to sign up for — the planner above is free, no sign-up, and it opens straight into a day you can fill in. Write your tasks, set the hours, and your schedule is on screen in seconds.",
+      "items": [
+        "Time blocking online with no account: type a task and drag it into the day — the planner runs entirely in your browser.",
+        "Works offline after your first visit, so your plan is there on a plane, a train or anywhere the connection drops.",
+        "Your data stays on your device: plans are saved in your browser's local storage and never uploaded to a server."
+      ],
+      "paragraphs": [
+        "Because the planner runs locally on your device, it is also private by default. No server holds your day, and no account ties your schedule to anyone's records — close the tab and the plan is still waiting on your machine the next time you open this page. When you are ready, head back to the planner above and block out the rest of your day."
+      ]
+    },
+    {
       "id": "tool-support",
       "title": "What the planner does all day",
       "body": "Everything below is part of the same page — no separate app to install, nothing to configure before your first plan.",

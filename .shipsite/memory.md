@@ -18,6 +18,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-25 · 2026-12-25 14:08 UTC 增长复查：发布与托管已恢复（ver_73841d51-443 已上线）。strat-2026-12-22-960ce153（/what-is-time-blocking）正式站 200 已上线，记 done；strat-2026-12-22-46065e9d（首页 time blocking online 补节）有队列承接（pmq_fce089ea），线上尚未出现，暂不记 done；strat- — why: 按小时复查任务记录真实承接状态，避免重复提交或误标完成 (from dijiang:turn_cdebe06ef8634d06ae69)
 - 2026-12-25 · 2026-12-25 11:39 UTC 增长复查：发布保护已解除，线上为 ver_59d89cab-af1；strat-960ce153（/what-is-time-blocking）已上线收录并记 done。run_4b21f377-c11（checkout_started 统计 + /time-blocking-app 指南页 + f0081d11 内链）正在制作，通道忙，strat-46065e9d（首页 time blocki — why: 避免下一轮增长复查重复提交或误判剩余两项已完成 (from dijiang:turn_49ef6026e89d4800ad82)
 - 2026-12-25 · 2026-12-25 10:09 UTC 增长复查：发布通道已恢复（新版正在自动部署中，无发布保护报错）。strat-2026-12-22-960ce153（/what-is-time-blocking）已上线并收录，记 done；strat-2026-12-22-46065e9d（首页补 time blocking online 一节）线上和最新版源码均未见该节，strat-2026-12-22-91e59ecc（/time-bloc — why: 避免重复派发或误标增长项完成，供下次复查直接衔接。 (from dijiang:turn_d58ae6deb77f40809bd9)
 - 2026-12-25 · 2026-12-25 03:51 UTC 增长日志：发布保护仍生效（线上版本仍为 ver_8d4035ab-125，三条改动仍在排队），预览托管验证连续失败且修复额度已用完（禁止重试与再约检查）。三项已决定增长需求（strat-2026-12-22-960ce153 what is time blocking 新页、strat-2026-12-22-46065e9d 首页补 time blocking online 一节、strat-2 — why: 记录本轮增长复查结果与下一次可行动时间，供后续运行直接衔接。 (from dijiang:turn_fc527ba2cc334ca49a2f)
