@@ -45,6 +45,16 @@ export default function WhatIsTimeBlockingPage({ content, config }: { content: a
             ) : null}
           </Section>
         ))}
+        <Section id="related" title="Related guides">
+          <p>
+            Want the procedure in full? Read{" "}
+            <a href="/time-blocking-method/">
+              the time blocking method, step by step
+            </a>{" "}
+            — the five moves plus a worked example day — or see how to run it in{" "}
+            <a href="/google-calendar-time-blocking/">Google Calendar</a>.
+          </p>
+        </Section>
         {faqItems.length ? (
           <Section id="faq" className="ss-wide">
             <Faq items={faqItems} />

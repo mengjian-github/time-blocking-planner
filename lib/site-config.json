@@ -271,6 +271,17 @@
       "navLabel": "Time blocking app",
       "lastModified": "2026-12-25",
       "canonical": "/time-blocking-app/"
+    },
+    {
+      "path": "/time-blocking-method/",
+      "contentKey": "time-blocking-method",
+      "role": "guide",
+      "title": "Time Blocking Method: Step-by-Step Guide With Example Day",
+      "description": "The time blocking method: estimate tasks, mark fixed appointments, assign start and end times, protect buffers, review planned vs actual — with a worked day.",
+      "index": true,
+      "navLabel": "Time Blocking Method",
+      "lastModified": "2026-12-25",
+      "canonical": "/time-blocking-method/"
     }
   ],
   "nav": [
@@ -285,6 +296,10 @@
     {
       "label": "What is time blocking",
       "href": "/what-is-time-blocking/"
+    },
+    {
+      "label": "Method",
+      "href": "/time-blocking-method/"
     },
     {
       "label": "Google Calendar",
@@ -1656,6 +1671,10 @@
         {
           "label": "Google Calendar guide",
           "href": "/google-calendar-time-blocking/"
+        },
+        {
+          "label": "Method",
+          "href": "/time-blocking-method/"
         }
       ]
     },

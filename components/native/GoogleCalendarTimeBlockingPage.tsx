@@ -58,6 +58,17 @@ export default function GoogleCalendarTimeBlockingPage({ content, config }: { co
             ) : null}
           </Section>
         ))}
+        <Section id="related" title="Related guides">
+          <p>
+            For the method behind these blocks, read{" "}
+            <a href="/time-blocking-method/">
+              the time blocking method, step by step
+            </a>{" "}
+            — or start with{" "}
+            <a href="/what-is-time-blocking/">what time blocking is</a> if the
+            concept is still new.
+          </p>
+        </Section>
         {faqItems.length ? (
           <Section id="faq" className="ss-wide">
             <Faq items={faqItems} />
