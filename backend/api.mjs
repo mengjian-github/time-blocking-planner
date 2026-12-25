@@ -107,7 +107,11 @@ async function priceForKey(env, key, priceKey) {
   const query = `active:'true' AND metadata['shipsite_project_id':'${env.SHIPSITE_PROJECT_ID}'] AND metadata['shipsite_tier_id':'${priceKey}']`;
   const { data } = await stripeRequest(key, `/prices/search?query=${encodeURIComponent(query)}&limit=1`);
   const price = data?.data?.[0];
-  if (!price) throw { error: "price_not_found" };
+  if (!price) throw { status: 502, error: "price_not_found" };
+  const expected = priceKey.endsWith("annual") ? "year" : "month";
+  if ((price?.recurring?.interval || "month") !== expected) {
+    throw { status: 400, error: "wrong_interval" };
+  }
   return price;
 }
 

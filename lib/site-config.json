@@ -260,6 +260,17 @@
       "navLabel": "Google Calendar",
       "lastModified": "2026-12-25",
       "canonical": "/google-calendar-time-blocking/"
+    },
+    {
+      "path": "/time-blocking-app/",
+      "contentKey": "time-blocking-app",
+      "role": "guide",
+      "title": "Time Blocking App: A Free, Offline Day Planner",
+      "description": "What a time blocking app does, how free web planners compare with subscription apps, and when a free offline single-day planner is the better choice.",
+      "index": true,
+      "navLabel": "Time blocking app",
+      "lastModified": "2026-12-25",
+      "canonical": "/time-blocking-app/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Google Calendar",
       "href": "/google-calendar-time-blocking/"
+    },
+    {
+      "label": "Time blocking app",
+      "href": "/time-blocking-app/"
     }
   ],
   "navGroups": [],

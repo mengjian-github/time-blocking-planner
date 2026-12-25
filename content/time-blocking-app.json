@@ -1,0 +1,93 @@
+{
+  "title": "Time Blocking App: a Free, Offline Day Planner",
+  "description": "What a time blocking app is, how a free web planner differs from a registered to-do app, and when a free, offline, no-sign-up day planner like this one is the right choice — with a worked example you can reproduce in minutes.",
+  "h1": "Time blocking app: free, offline, no sign-up",
+  "heroText": "A time blocking app turns a task list into a schedule: each task gets its own block of hours on the day. This page explains what such an app actually does, how free web planners and registered apps differ, and when a free, offline, no-account planner — which is exactly what this site offers — is the better choice.",
+  "ctas": [
+    {
+      "label": "Plan your day for free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-counts",
+      "title": "What counts as a time blocking app",
+      "body": "A time blocking app has to do three things. First, it holds your tasks with an estimate of how long each will take — 45 minutes for a draft, 90 for research. Second, it places those tasks into named blocks on the hours of a day, respecting the fixed things you cannot move: a 10:00 meeting, lunch, a school pickup. Third, it shows honestly what did not fit, instead of letting overflow disappear the way it does on a list.\n\nThat third point is what separates a true time blocking app from a to-do list with a due date. If the app never tells you that your day is already full, it is a list manager, not a planner. A good time blocking app makes the shortage visible before the day starts, so you can drop a task or shrink an estimate while you still have the choice.\n\nA calendar comes close, because it is built from time. But a plain calendar holds events agreed with other people; it has no idea that \"draft the proposal\" needs 45 minutes or that the first quiet hour of your morning is the right place for it. That estimate-and-place job is the planner's."
+    },
+    {
+      "id": "free-vs-registered",
+      "title": "Free web planners versus registered apps",
+      "body": "Most time blocking apps ask for an account before you see anything. An account buys real things: syncing across your devices, history across weeks, reminders on your phone, and sharing with a team. If your week is a moving target that three devices and two colleagues touch, those features earn their sign-up.\n\nBut sign-up has a cost too. You hand over an email, you get a login to remember, your plan lives on someone else's server, and a tool you wanted for one focused morning becomes a subscription decision. For planning a single day, none of that is needed: the day ends, the plan has done its job, and tomorrow deserves a fresh sheet.\n\nA free web planner takes the other trade. Nothing to register, nothing to pay, the plan stays in your browser on your own device, and printing gives you a paper copy that outlives any app. What you give up is sync: finish the plan on your phone and the laptop will not know. For a one-day plan made once and then followed, that trade favours the free planner for most visitors.\n\nThis site is on the free side of that trade on purpose. The planner here is free, runs entirely in your browser, keeps your data on your device, needs no account, and prints a clean day sheet. Syncing to your own devices is the one paid extra — it exists as a plan on the pricing page, not as a gate in front of the tool."
+    },
+    {
+      "id": "when-this-tool",
+      "title": "When this free planner is the right choice",
+      "body": "Pick this tool when the job is one day and the plan is for you alone:\n\n- You want a realistic schedule for today before you start working, not a system to maintain for months.\n- You are between tools, or trying time blocking for the first time, and do not want to commit an account or a card to find out.\n- Your day is mostly fixed commitments plus a handful of tasks you keep pushing to tomorrow — the classic case a blocked day fixes.\n- You want a printable sheet to pin beside your screen; paper does not need a battery or a login.\n\nReach for a registered app instead when the plan must follow you across devices, when a team shares one schedule, or when you want last month's plans to inform this month's. Those are real needs; this single-day planner does not pretend to meet them, and there is no hidden sync button behind a signup wall here.\n\nThe honest summary: if you can describe what you need as \"lay out today, see what fits, print it\", the free planner below does it in about a minute. Anything beyond that — cross-device sync, shared calendars, week views — belongs to the bigger registered apps."
+    },
+    {
+      "id": "worked-example",
+      "title": "A real example you can reproduce in the planner",
+      "body": "Here is an ordinary Thursday, planned with exactly the inputs the free planner takes: a workday of 9:00–17:00, one fixed block for lunch at 12:00–13:00, and four tasks with honest estimates. Nothing below uses a feature the tool does not have.\n\nTry it yourself: open the planner, add the tasks below with the same estimates, mark lunch as fixed, and compare your result with this table. It should match — same inputs, same blocks.",
+      "items": [
+        {
+          "title": "Fixed: lunch — 12:00–13:00",
+          "body": "Added as a fixed item, not a task, so no estimate is needed and the planner never schedules a task through it."
+        },
+        {
+          "title": "Draft project proposal — 10:00–10:45",
+          "body": "Estimated at 45 minutes and placed first thing after the morning's email sweep, because the first quiet hour is where focused work goes."
+        },
+        {
+          "title": "Answer client questions — 09:00–09:30",
+          "body": "Estimated at 30 minutes and placed at 9:00, before the deep work block, so it cannot be blamed for pushing the proposal into lunch."
+        },
+        {
+          "title": "Review analytics dashboard — 10:45–11:15",
+          "body": "Estimated at 30 minutes and slotted right after the proposal, while the numbers from yesterday are still fresh."
+        },
+        {
+          "title": "Prepare slide deck outline — 13:00–14:15",
+          "body": "Estimated at 75 minutes and placed at the start of the afternoon, the day's second deep-work window."
+        },
+        {
+          "title": "Not fitting today: research competitor pricing",
+          "body": "Estimated at 90 minutes, and the planner shows it as overflow — 14:15 to 17:00 holds only 165 minutes and two smaller tasks still need space. Seeing that at 9 a.m. is the whole point of time blocking."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-example",
+      "title": "Reading the example: gaps and overflow",
+      "body": "Notice what the example shows without any extra features. The gaps — 09:30–10:00 and 11:15–12:00 — are left open on purpose: they absorb replies, corridor conversations and the overrun every estimate hides. The overflow task is named, not dropped: it moves to tomorrow as the first thing you plan, instead of resurfacing as a Friday-night surprise.\n\nIf you replay the example and your planner produces something different, the inputs differ — check the lunch block is fixed, and that each estimate was entered in minutes, not hours. The tool on this site's home page is the same planner described here; nothing on this page requires the paid sync plan."
+    },
+    {
+      "id": "related",
+      "title": "Go deeper",
+      "body": "If you want the method behind the example, the guide to what time blocking is explains the ideas in the same plain terms. If you plan inside Google Calendar already, the calendar guide shows how blocks and events differ there. And if you would rather work on paper, the printable template prints a blank day sheet — same fixed-block idea, no browser needed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this time blocking app really free?",
+      "answer": "Yes. Planning a day — tasks, estimates, fixed blocks, the schedule and printing — is free and unlimited, with no account. The only paid thing on this site is optional syncing of your plans across your own devices, listed on the pricing page."
+    },
+    {
+      "question": "Do I need to register or install anything?",
+      "answer": "No. The planner runs in your browser: open it, add tasks, get a schedule. There is no sign-up, no app store, and your plan stays on your own device."
+    },
+    {
+      "question": "Does the free planner work offline?",
+      "answer": "Yes. Once the page has loaded, planning and printing work without a connection, and your data never leaves the device. Syncing between devices is the part that needs an account, and it is the paid extra."
+    },
+    {
+      "question": "How is this different from a calendar app?",
+      "answer": "A calendar holds events agreed with other people; it has no estimate for \"draft the proposal\" and will not tell you the day is full. A time blocking app takes estimates and places them into the free hours around your fixed commitments, and shows what did not fit."
+    },
+    {
+      "question": "Can I use it for a whole week or a team schedule?",
+      "answer": "This planner is deliberately a single-day tool. For week views, shared schedules and cross-device sync, a registered time blocking app is the better fit — this site does not pretend to offer those."
+    }
+  ]
+}
