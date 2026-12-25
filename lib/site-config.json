@@ -238,6 +238,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/what-is-time-blocking/",
+      "contentKey": "what-is-time-blocking",
+      "role": "guide",
+      "title": "What Is Time Blocking? A Plain Definition & Example",
+      "description": "What is time blocking? Giving each task its own slot on your day, around fixed appointments. Definition, a worked example, and how to start free today.",
+      "index": true,
+      "navLabel": "What is time blocking",
+      "lastModified": "2026-12-25",
+      "canonical": "/what-is-time-blocking/"
     }
   ],
   "nav": [
@@ -248,6 +259,10 @@
     {
       "label": "Template",
       "href": "/printable-template/"
+    },
+    {
+      "label": "What is time blocking",
+      "href": "/what-is-time-blocking/"
     }
   ],
   "navGroups": [],

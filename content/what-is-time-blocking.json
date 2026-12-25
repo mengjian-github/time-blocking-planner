@@ -1,0 +1,83 @@
+{
+  "title": "What Is Time Blocking? A Plain Definition & Example",
+  "description": "What is time blocking? Giving each task its own slot on your day, around fixed appointments. Definition, a worked example, and how to start free today.",
+  "h1": "What is time blocking?",
+  "heroText": "Time blocking means giving each task its own block of time on a daily schedule, planned around fixed appointments such as meetings and lunch. Instead of keeping a list of things you hope to finish, you decide when each piece of work will happen and protect that space from the rest of the day. Try the idea in the free [time blocking planner](/): add your tasks, set the boundaries of your day, and get a timeline you can follow.",
+  "ctas": [
+    {
+      "label": "Build your day for free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-a-schedule-beats-a-list",
+      "title": "Why a schedule tells you more than a list",
+      "body": "A to-do list answers **what** to do, but never **when**. Ten reasonable tasks can sit comfortably on paper even though they cannot fit between your first appointment and dinner. The list hides that problem because it has no hours attached to it. You only discover the shortage at the end of the day, when unfinished items have to be carried forward again.\n\nA calendar can show some of those hours, but a simple calendar is built to hold events: a call at an agreed time, an appointment with another person, lunch at a fixed hour. A task is different. Writing a proposal or clearing a backlog has no appointment with somebody else, and its length is an estimate you supply. Putting only its name on a calendar does not reserve enough working time or show whether the remaining gaps can hold everything.\n\nTime blocking joins the two views. Fixed commitments keep the times other people expect; tasks fill the space that remains. Every block has a beginning and an end, so a vague intention such as “work on the proposal” becomes an appointment with your own work. When the plan is full, you can see it immediately and choose what moves, rather than discovering the overflow by running late all day.\n\nThis also changes how you decide during the day. If a meeting runs late or a request arrives, the cost is visible: it comes out of a named block. You can shorten a task, move it to an open slot, or accept that it will not happen today. The schedule is not a promise that nothing will change; it is a clear picture of what changing one thing displaces."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, hour by hour",
+      "body": "Here is the planner's own demonstration scenario: a workday running from **10:00 to 15:00**, with lunch fixed at **12:00–13:00**. The three tasks and their estimates come from the homepage example, and the schedule below is the arrangement produced for that workday rather than an idealised hand-drawn day.\n\nRead the table from top to bottom. Each task gets a continuous slot with both a start and an end time, while lunch keeps the exact hours set in advance. That is time blocking in its simplest form: tasks occupy the available space, and fixed commitments are not moved to accommodate them.\n\nTo reproduce it yourself, open the planner, enter the three task names with their estimates, and set the workday and lunch to these boundaries before pressing **Plan my day**. Check the result against the table from left to right: task, start, end, and fixed appointment. The times below are the schedule you should see, not target times to type into separate fields. If your browser already contains another plan, clear or adjust those entries first so that they do not compete for the same space.",
+      "items": [
+        {
+          "title": "Draft project proposal — 10:00–10:45",
+          "body": "The first task estimate is placed at the start of the workday. Giving it a finishing time matters: when 10:45 arrives, you know the block is over even if you could keep polishing."
+        },
+        {
+          "title": "Reply to client emails — 10:45–11:15",
+          "body": "The next block begins when the previous one ends. A defined end prevents a quick inbox session from expanding across the whole morning."
+        },
+        {
+          "title": "Review design mockups — 11:15–11:45",
+          "body": "The third block fits before lunch with fifteen minutes still open. That open margin is part of the plan, not an error or wasted space."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-example",
+      "title": "How to read the gaps, estimates and fixed lunch",
+      "body": "The example leaves **11:45–12:00** unassigned. That is fifteen minutes between the last morning block and lunch, and it is useful evidence about what time blocking does. The planner fills space that suits a task; it does not declare every minute owned. You might keep that margin for a short transition, stand up, refill a glass of water, or absorb the small overruns that estimates rarely capture. You do not need to invent a task merely to make the timeline look full.\n\nLunch demonstrates the other half of the method. Because **12:00–13:00** is fixed, the schedule works around it instead of treating the whole day as one uninterrupted container. The workday also ends at **15:00**, so an afternoon block cannot quietly drift beyond the boundary you set. Together, those boundaries turn a five-hour label into two separate working stretches: before lunch and after it.\n\nAn estimate is a planning input, not a promise about your performance. Its job in this exercise is to give the planner enough information to reserve a realistic interval and compare competing requests for that interval. A precise-looking estimate still comes from you. When you learn that a recurring task usually takes longer, change its estimate for the next plan rather than defending the old number and letting every later block slip.\n\nNotice also what the example does not do. It does not move lunch earlier because the tasks fit better elsewhere, shorten an estimate to force a task in, or place two jobs in the same minutes. A useful block therefore has a task, a start and an end, and enough separation from fixed commitments that you can understand the result without decoding it."
+    },
+    {
+      "id": "deciding-what-belongs",
+      "title": "Deciding what deserves a block today",
+      "body": "Start with commitments whose timing is not yours to move: appointments, fixed breaks and other obligations with a set hour. They form the edges of the available space. Then choose tasks that would otherwise compete for your attention during the remaining stretches. For a small day like the example, that selection is straightforward; on a crowded day, priority helps you decide which request gets considered first.\n\nGive each candidate a time estimate you can defend, rather than writing “work on project” as an open-ended category. A concrete piece of work is easier to place and easier to recognise when it is done. If an item is too vague to estimate, define a smaller outcome before expecting the schedule to help you with it.\n\nDecide in advance what you will do when demand exceeds capacity. The method is valuable partly because it makes that choice explicit. You can reduce today's list, choose a later working boundary where appropriate, or leave an item visibly unscheduled and return to it with intention. The goal is not to prove that everything belongs today. It is to make today's plan executable and the trade-offs legible.\n\nSome flexibility still belongs in the plan. Unassigned margins can absorb small overruns or interruptions without immediately disturbing fixed commitments. When a larger change arrives, edit the task or its timing and arrange the day again rather than mentally stacking new work onto blocks that are already full."
+    },
+    {
+      "id": "overflow-and-leftovers",
+      "title": "Overflow stays visible; leftover time is not failure",
+      "body": "The overflow rule is deliberately plain: **anything that does not fit stays in the unscheduled list where you can see it, never squeezed in silently.** If adding another task makes the available space insufficient, its name remains under Unscheduled rather than disappearing into a plan that looks finished.\n\nTie that rule back to the worked example's leftover time. The open **11:45–12:00** margin is shorter than any of the example estimates, so it does not hold one of those tasks as a complete block. Its existence does not contradict overflow handling: a gap can be real, visible and too small for the next job. Time blocking preserves whole task slots instead of slicing an estimate merely to colour in every gap.\n\nUnscheduled is therefore a decision queue, not a trash folder. Look at each remaining item and decide whether it belongs in another open interval today, needs a different estimate, or belongs on another day's plan. Because it stays visible, a carried-forward task is an explicit choice rather than something you forgot underneath a full-looking schedule.\n\nWhen you adjust a plan, watch two places together: the timeline and the unscheduled list. A task disappearing from the list should mean that it now has a slot you can locate, not that it has been dropped. Likewise, a gap on the timeline is only free space; it is not an automatic promise that the next item on your original list fits there."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting when your first plan looks wrong",
+      "body": "**The times differ from the example.** Confirm the workday boundaries first, then the fixed lunch and each task estimate. A changed start time shifts where the first block can begin; a changed lunch or estimate changes the available intervals. Also remove extra tasks you may have added while experimenting, since the documented result assumes this particular set.\n\n**Lunch moved when you did not want it to.** Lunch must be entered as a fixed block rather than treated as an ordinary task. Ordinary tasks are candidates for placement; fixed blocks are constraints. Reopen **Hours & fixed blocks**, check that lunch still covers **12:00–13:00**, and plan the day again.\n\n**A task landed in Unscheduled.** Read that as capacity feedback, not a malfunction. Compare its estimate with the open intervals before and after fixed blocks, and consider whether another task is claiming the space you expected it to use. If you want that task included, change something real—priority, task selection, estimates or working hours—instead of repeatedly pressing the plan button and hoping for a different answer.\n\n**The day looks fragmented.** Several short open intervals can hold small tasks but not a long estimate. Review whether a fixed block splits the period where you hoped a longer task would go. In the example, lunch naturally divides the day; that is a consequence of protecting a real commitment, not evidence that the arrangement failed.\n\n**The estimate range is refused.** Task estimates must be **between 5 and 480 minutes**. An entry outside that range is rejected with a message. Correct the number rather than trying to force it into a note or task name, and check units before saving: the estimate field expects minutes."
+    },
+    {
+      "id": "start-today",
+      "title": "Three steps to start today",
+      "body": "1. **Write tasks with time estimates into the inbox.** Use specific names and estimates in minutes, then choose priorities when you already know which work matters most.\n2. **Set the workday and lunch under Hours & fixed blocks.** Enter the hours you actually intend to work and protect appointments or breaks that cannot move.\n3. **Let it fit the day.** Press **Plan my day**, inspect the blocks on the timeline and review anything under Unscheduled. Adjust what you need, then return to the [working planner](/) to try your own list.\n\nWhen a block begins, the **focus timer** helps you work through that chosen interval with a visible countdown instead of constantly checking whether you should switch tasks.\n\nLater, the **weekly review's planned vs actual** comparison shows where your estimates and the day you lived diverged. Use that difference to improve future estimates and expectations, not to judge whether every hour went exactly as drawn.\n\nIf you prefer paper beside the screen, a [printable template](/printable-template/) lets you carry a blank day sheet or a plan you have already arranged, while the planner remains the place to revise the schedule."
+    },
+    {
+      "id": "day-not-perfect",
+      "title": "What a good blocked day actually looks like",
+      "body": "A good plan is not the one with the smallest amount of blank space. It is the one whose tasks you can plausibly complete around the commitments you cannot move, with overflow clear enough to handle deliberately. The worked example is good not because it is busy, but because every listed job has a home, lunch stays protected, and the remaining margin is easy to understand.\n\nOn a real day, expect to revise. Work expands, meetings run over, and estimates improve only after you compare them with reality. Keep the loop small: plan the day, work from named blocks, record what remains, and use what you learn in the next plan. Time blocking is simply the habit of giving that learning a place on a schedule instead of letting it live in an endlessly growing list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should every minute of my day be blocked?",
+      "answer": "No. Open margins can absorb transitions and small overruns, and an interval too short for a task does not need a block forced into it. Reserve what matters and leave understandable space around it."
+    },
+    {
+      "question": "How detailed should task names be?",
+      "answer": "Detailed enough that you know what finishing means when the block starts. “Draft project proposal” gives you a clearer stopping point than “project stuff” because the work and its estimate describe one bounded effort."
+    },
+    {
+      "question": "What should I do with a task that misses its block?",
+      "answer": "Decide consciously rather than letting later blocks collapse silently. You can place it in a suitable open interval, change its estimate for another attempt, or leave it unscheduled so it remains visible when you plan the next day."
+    }
+  ]
+}
