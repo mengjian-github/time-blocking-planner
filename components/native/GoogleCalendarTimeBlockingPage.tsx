@@ -66,7 +66,12 @@ export default function GoogleCalendarTimeBlockingPage({ content, config }: { co
             </a>{" "}
             — or start with{" "}
             <a href="/what-is-time-blocking/">what time blocking is</a> if the
-            concept is still new.
+            concept is still new. To run the whole day on the planner first,
+            follow{" "}
+            <a href="/time-block-planner/">
+              how to plan your day with a time block planner
+            </a>
+            .
           </p>
         </Section>
         {faqItems.length ? (

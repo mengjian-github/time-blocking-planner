@@ -50,6 +50,12 @@ export default function TimeBlockingMethodPage({ content, config }: { content: a
               )}
           </Section>
         ))}
+        <Section id="related" title="Related guides">
+          <p>
+            For the same five moves run on a worked example day, follow{" "}
+            <a href="/time-block-planner/">how to plan your day with a time block planner</a>.
+          </p>
+        </Section>
         {faqItems.length ? (
           <Section id="faq" className="ss-wide">
             <Faq items={faqItems} />

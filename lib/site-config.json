@@ -282,6 +282,17 @@
       "navLabel": "Time Blocking Method",
       "lastModified": "2026-12-25",
       "canonical": "/time-blocking-method/"
+    },
+    {
+      "path": "/time-block-planner/",
+      "contentKey": "time-block-planner",
+      "role": "guide",
+      "title": "How to Plan Your Day With a Time Block Planner",
+      "description": "Plan a real day with a time block planner: a task inbox with estimates, fixed appointments, visible overflow and a weekly review that sharpens your estimates.",
+      "index": true,
+      "navLabel": "Time Block Planner Guide",
+      "lastModified": "2026-12-25",
+      "canonical": "/time-block-planner/"
     }
   ],
   "nav": [
@@ -308,6 +319,10 @@
     {
       "label": "Time blocking app",
       "href": "/time-blocking-app/"
+    },
+    {
+      "label": "Planner guide",
+      "href": "/time-block-planner/"
     }
   ],
   "navGroups": [],

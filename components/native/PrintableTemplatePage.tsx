@@ -1,4 +1,4 @@
-import { Closing, inline } from "@/components/Layout";
+import { Closing, Section, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Sections, rich } from "./sections";
 
@@ -26,6 +26,15 @@ export default function PrintableTemplatePage({ content, config }: { content: an
           </div>
         </section>
         <Sections sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="faq" />
+        <Section id="related" title="Related guides">
+          <p>
+            Prefer the planner to fit the day for you? Follow{" "}
+            <a href="/time-block-planner/">
+              how to plan your day with a time block planner
+            </a>
+            .
+          </p>
+        </Section>
         <Closing
           id="print"
           title={last?.title}

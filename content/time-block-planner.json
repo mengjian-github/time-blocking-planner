@@ -1,0 +1,141 @@
+{
+  "title": "How to Plan Your Day With a Time Block Planner",
+  "description": "Plan a real day with a time block planner: a task inbox with estimates, fixed appointments, visible overflow and a weekly review that sharpens your estimates.",
+  "h1": "How to Plan Your Day With a Time Block Planner",
+  "heroText": "A time block planner is the tool side of time blocking: it turns a task inbox of tasks with time estimates into a timed day built around your fixed appointments. You write down what needs doing and roughly how long each thing takes, mark the hours that already belong to other people or to lunch, and the planner fits the rest into the space that remains. You need one if you recognise these signs: tasks that never fit between your meetings, rescheduled items that quietly vanish, and days you cannot account for when someone asks where the time went. This page walks through planning a real day on the site's own [time blocking planner](/), step by step, with an example you can reproduce exactly.",
+  "ctas": [
+    {
+      "label": "Try the steps in the planner",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-time-block-planner-does",
+      "title": "What a time block planner actually does",
+      "body": "The method, explained in the guide to [the time blocking method](/time-blocking-method/), is simple: give every task a slot on the day and plan around the commitments whose times are fixed. The planner exists so you do not have to do that arithmetic by hand, and so the result survives changes.\n\nIt holds two kinds of information, and the distinction matters. Fixed appointments — a team meeting, lunch, a dentist visit — keep the exact hours you set them at, and the plan works around them rather than through them. Tasks carry a name, a time estimate and a priority, and these are the raw material the planner arranges into blocks in the free stretches of your day.\n\nThree outputs separate a real planner from a blank template. First, automatic fitting: the planner places tasks into free blocks in priority order instead of you shuffling boxes around. Second, honest overflow: anything that does not fit stays visible in an unscheduled list, never squeezed silently into a corner of the day. Third, a record you can review: what you planned versus what actually happened, kept on your own device.\n\nThe signs that you need this rather than another to-do list are the ones in the opening. If your task list contains items that have failed to fit for three days running, the list is hiding a capacity problem. If you moved a task to \"tomorrow\" twice last week and it now exists only in your memory, it has no system holding it. If you finish a day unable to name what you did between nine and five, nothing in your current setup records the passage of time. A time block planner addresses all three by making the day's capacity — and its shortfall — visible before the day starts."
+    },
+    {
+      "id": "planning-your-day-step-by-step",
+      "title": "Planning your day, step by step",
+      "body": "Everything below happens on the homepage planner, which you can open alongside this page and follow along. No account is needed; the steps are the planner's real controls in the order you will use them."
+    },
+    {
+      "id": "step-1-write-tasks",
+      "title": "Step 1: Write your tasks into the inbox, one line each",
+      "body": "The task inbox is where the day begins. Write one task per line, and give each two properties: a time estimate and a priority. The estimate is how long you believe the work will take — \"45 min\", \"2h\" — and it is the single most important number on the page, because it is what the planner uses to decide whether the day can hold everything. The priority decides which task gets considered first when space is short.\n\nTwo habits make estimates useful instead of decorative. Write tasks as concrete pieces of work — \"draft the Q3 report intro\" rather than \"work on report\" — because a vague task cannot be honestly estimated. And estimate from experience, not hope: if you have never cleared your inbox in twenty minutes, do not write twenty minutes. Your first week of estimates will be imperfect; the weekly review at the end of this page is what fixes them."
+    },
+    {
+      "id": "step-2-set-hours",
+      "title": "Step 2: Set the workday and fixed appointments under Hours & fixed blocks",
+      "body": "Under **Hours & fixed blocks** you define the container of the day and the commitments that already own parts of it. Set the start and end of your workday — say 9:00 to 17:00. Then add each fixed appointment with its own start and end: the 10:00–10:30 team meeting, 13:00–14:00 for lunch, any call with a set hour.\n\nThese blocks are immovable in the plan. That is their whole job. When the planner fits tasks, it treats the meeting and lunch as walls, and schedules work in the stretches between them. A short walk or a reset break belongs here too, if you want it protected the same way — it is a commitment to yourself with exactly the same standing as a meeting with someone else."
+    },
+    {
+      "id": "step-3-plan-and-arrange",
+      "title": "Step 3: Let it fit the day, then drag what you want moved",
+      "body": "Press **Plan my day**. The planner takes the free stretches of your workday, walks your tasks in priority order, and places each into the first stretch that can hold its estimate, starting new blocks where gaps allow. What comes out is a timed day: every task with a start and an end, fixed appointments untouched.\n\nThe result is a starting point, not a verdict. Blocks on the timeline are draggable — pull a task later in the morning because you do your best writing after coffee, or swap the order of two blocks to batch similar work. When you drag, the planner keeps blocks from overlapping and keeps them inside the day you defined, so rearranging cannot quietly destroy the boundaries you set.\n\nIf a task lands in the unscheduled list instead of on the timeline, resist the urge to shorten its estimate just to force it in. The list is telling you something true: today, as drawn, cannot hold this work. Shorten the task, move it to a day that can, or accept a visible gap in today's plan. Those are the three honest answers; squeezing it in and running late is the dishonest one."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example day, reproducible in the planner",
+      "body": "This example uses only real planner input, and you can reproduce it exactly: open the [planner](/), enter the five tasks with these estimates and priorities, set the workday to **9:00–17:00**, and add the two fixed blocks — **10:00–10:30 team meeting** and **13:00–14:00 lunch** — before pressing Plan my day. If your browser already holds a plan, adjust or clear those entries first so they do not compete for the same space."
+    },
+    {
+      "id": "example-input",
+      "title": "The input",
+      "body": "Five tasks, each with an estimate and a priority:",
+      "items": [
+        {
+          "title": "Draft quarterly report outline — 90 min — High",
+          "body": "The day's most important creative work, estimated generously because drafting always runs long."
+        },
+        {
+          "title": "Reply to client emails — 30 min — Medium",
+          "body": "A bounded inbox session with a defined end, so it cannot expand across the morning."
+        },
+        {
+          "title": "Review teammate's design spec — 45 min — Medium",
+          "body": "Focused reading with comments, slotted after the meeting so questions raised there can be answered."
+        },
+        {
+          "title": "Prepare tomorrow's standup notes — 20 min — Low",
+          "body": "Small administrative work placed wherever a short gap remains."
+        },
+        {
+          "title": "Reorganise shared drive folders — 60 min — Low",
+          "body": "A genuinely worthwhile task that today simply cannot hold. It stays visible as overflow rather than vanishing."
+        }
+      ]
+    },
+    {
+      "id": "example-output",
+      "title": "The output",
+      "body": "With 9:00–17:00 set and the two fixed blocks in place, the free stretches are 9:00–10:00, 10:30–13:00 and 14:00–17:00. The planner fits the tasks in priority order and produces this day:",
+      "items": [
+        {
+          "title": "9:00–10:00 · Draft quarterly report outline",
+          "body": "The high-priority task opens the day in the first free stretch. The stretch holds sixty minutes and the estimate is ninety, so the task continues after the meeting — an honest continuation, not a squeezed block."
+        },
+        {
+          "title": "10:00–10:30 · Team meeting (fixed)",
+          "body": "The appointment keeps its exact hours. Note that it splits the report neatly into two working stretches, which for drafting work is often a benefit rather than an interruption."
+        },
+        {
+          "title": "10:30–12:00 · Draft quarterly report outline (continued)",
+          "body": "The remaining thirty minutes of the estimate are placed at the start of the second free stretch. Together with the morning hour, the task has its full ninety minutes around the meeting."
+        },
+        {
+          "title": "12:00–13:00 · Reply to client emails, then Prepare standup notes",
+          "body": "The thirty-minute inbox block runs 12:00–12:30, and the twenty-minute standup notes fill 12:30–12:50. Ten minutes remain before lunch — a real margin for transition, not a gap to be filled artificially."
+        },
+        {
+          "title": "13:00–14:00 · Lunch (fixed)",
+          "body": "Lunch keeps the full hour you set. The plan works around it without ever borrowing from it."
+        },
+        {
+          "title": "14:00–14:45 · Review teammate's design spec",
+          "body": "The forty-five-minute review opens the afternoon stretch, and the remaining space up to 17:00 holds 135 minutes of open margin — time for the overruns that estimates rarely predict."
+        },
+        {
+          "title": "Unscheduled · Reorganise shared drive folders",
+          "body": "The lowest-priority task does not fit: after the four placed tasks, no remaining stretch can hold sixty continuous minutes comfortably ahead of the day's end. It stays in the unscheduled list, visible and named, instead of being pressed into the afternoon and abandoned mid-way."
+        }
+      ]
+    },
+    {
+      "id": "verifying-the-example",
+      "title": "Verifying the result, and what to do if yours differs",
+      "body": "Run the input above and check the output against three things. First, the fixed blocks: the team meeting must read exactly 10:00–10:30 and lunch exactly 13:00–14:00; if either moved, it was entered as a task rather than a fixed block. Second, the estimates: every scheduled block should span its estimate, with the report correctly split into two parts around the meeting. Third, the overflow: the drive reorganisation should appear under the unscheduled list, not on the timeline.\n\nTwo differences from the schedule above are normal. If you entered a different priority for any task, the fitting order changes and blocks land in a different sequence — the planner honours your ordering, not the example's. If a previous plan still exists in your browser, its tasks compete for the same stretches and push the example's blocks later; clear the extra entries and plan again.\n\nIf a task you expected on the timeline appears unscheduled, check its estimate against the free stretches it would need. The planner will not slice an estimate to colour in a small gap, and that restraint is the point: a block that lies about its length is worse than an honest gap."
+    },
+    {
+      "id": "paper-vs-online",
+      "title": "Paper template or online planner?",
+      "body": "Both are honest tools, and the right answer depends on what you value. This site offers both, deliberately: a [printable template](/printable-template/) for the paper route, and the online planner for everything a sheet of paper cannot do.\n\nPaper keeps a tactile ritual many people genuinely love — a printed sheet, a pencil, the physical act of drawing the day — and it needs no device, no battery and no internet. Its weaknesses appear the moment the day changes. Every replan means recopying the whole day by hand, and a task you reschedule to tomorrow exists only if you remember to write it on tomorrow's sheet; nothing on paper holds it for you.\n\nThe online planner recalculates around your fixed appointments whenever the day shifts, and anything that does not fit stays in the unscheduled list until you deal with it — rescheduled work does not disappear. It also keeps past days on your device, which is what makes the weekly review possible at all. What it does not have is paper's physicality; if that ritual is the part of time blocking you would miss most, print the template, plan on paper, and use the online planner for the days that churn.\n\nIf your fixed appointments live in Google Calendar and you want the blocks mirrored there, the guide to [time blocking in Google Calendar](/google-calendar-time-blocking/) shows how to copy each block across as an event with matching times."
+    },
+    {
+      "id": "weekly-review",
+      "title": "The weekly review: turn this week's slippage into next week's accuracy",
+      "body": "Estimates improve only through comparison, and the comparison happens once a week. At the end of the week, open the review and compare planned versus actual minutes task by task. The planner records what you reserved for each block; the focus timer records how the time was really spent. The gap between the two is the lesson.\n\nRead the gaps for patterns rather than verdicts. If reply-to-emails blocks ran long three days out of five, the estimate for that recurring task is wrong and should be raised before the next daily plan. If every deep-work block ran short, you are over-padding and paying for it in avoided work. If a particular task ran long only once, that is a day, not a pattern — leave its estimate alone.\n\nThen carry the sharpened estimates forward. Update the numbers for recurring tasks in your inbox, plan Monday morning with the corrected figures, and the week's schedule stops inheriting last week's optimism. Past days stay in the planner's local history on your device, so you can check any day of the week — or an earlier week — without reconstructing anything from memory.\n\nFifteen minutes on a Friday afternoon is enough for the whole loop: scan the week's blocks, adjust the recurring estimates that consistently missed, and note one habit to change. The payoff compounds quietly — a planner whose estimates are trustworthy produces days that actually finish."
+    },
+    {
+      "id": "scope",
+      "title": "What this planner is, plainly",
+      "body": "One honest statement of scope, stated here and nowhere else on this page. This is an offline planner that schedules a single day on a draggable timeline. It needs no account, and the plan never leaves your device: everything is stored locally, and you can export or clear your data from the planner itself. It is not a team scheduling tool, it does not sync with external calendars in both directions, and there is nothing to subscribe to on this page — no prices, no plans, no coming-soon promises. You open it, plan a day, review the week, and your data stays where you put it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the planner on my phone?",
+      "answer": "Yes. The planner is a web page that runs entirely in your browser, on desktop or mobile, and it keeps working without an internet connection once loaded."
+    },
+    {
+      "question": "What happens to my plan if I close the browser?",
+      "answer": "Your plan and past days persist in your browser's local storage on your device, so reopening the planner brings your day back. Clearing your browser's site data will remove it, which is also how you start fresh."
+    },
+    {
+      "question": "Do I have to use priorities?",
+      "answer": "No. Without priorities the planner still fits your tasks into the free stretches of the day; priorities only decide the order tasks are considered when space is tight, as in the worked example's overflow."
+    }
+  ]
+}
