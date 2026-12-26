@@ -8,13 +8,6 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 // billing-period toggle only switches which set shows.
 type Item = { title: string; body: string };
 
-const TIER_IDS: Record<string, string> = {
-  sync: "sync",
-  yearly: "sync-annual",
-  plus: "sync-plus",
-  plusYearly: "sync-plus-annual",
-};
-
 function CheckoutLink({ plan, label }: { plan: string; label: string }) {
   return (
     <a className="ss-button ss-button-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
@@ -47,7 +40,7 @@ function planFrom(item: Item, featured: boolean, billing?: "month" | "year", tie
       features={sentences.slice(0, 3)}
       action={
         tier ? (
-          <CheckoutLink plan={TIER_IDS[tier]} label={actionLabel ?? `Get ${name}`} />
+          <CheckoutLink plan={tier} label={actionLabel ?? `Get ${name}`} />
         ) : (
           <span className="plan-status">Included free</span>
         )

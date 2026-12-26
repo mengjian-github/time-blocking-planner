@@ -103,11 +103,47 @@ async function stripeRequest(key, path, method = "GET", form) {
   return { status: response.status, data: await response.json().catch(() => ({})) };
 }
 
+const PRICE_SPECS = {
+  sync: { name: "Time Blocking Planner Sync", unit_amount: 600, interval: "month" },
+  "sync-annual": { name: "Time Blocking Planner Sync", unit_amount: 6000, interval: "year" },
+  "sync-plus": { name: "Time Blocking Planner Sync Plus", unit_amount: 1000, interval: "month" },
+  "sync-plus-annual": { name: "Time Blocking Planner Sync Plus", unit_amount: 10000, interval: "year" },
+};
+
 async function priceForKey(env, key, priceKey) {
-  const query = `active:'true' AND metadata['shipsite_project_id':'${env.SHIPSITE_PROJECT_ID}'] AND metadata['shipsite_tier_id':'${priceKey}']`;
+  const projectId = env.SHIPSITE_PROJECT_ID || "";
+  const query = `active:'true' AND metadata['shipsite_project_id':'${projectId}'] AND metadata['shipsite_tier_id':'${priceKey}']`;
   const { data } = await stripeRequest(key, `/prices/search?query=${encodeURIComponent(query)}&limit=1`);
-  const price = data?.data?.[0];
-  if (!price) throw { status: 502, error: "price_not_found" };
+  let price = data?.data?.[0];
+  if (!price) {
+    // The search index can lag behind metadata writes; fall back to listing.
+    const listed = await stripeRequest(key, "/prices?active=true&limit=100");
+    price = (listed?.data?.data || []).find(
+      (p) => p?.metadata?.shipsite_project_id === projectId && p?.metadata?.shipsite_tier_id === priceKey
+    );
+  }
+  if (!price) {
+    // No active price exists yet for this tier: create the product and the
+    // recurring price so checkout works on test and live keys alike.
+    const spec = PRICE_SPECS[priceKey];
+    if (!spec) throw { status: 400, error: "unknown_plan" };
+    const product = await stripeRequest(key, "/products", "POST", {
+      name: spec.name,
+      "metadata[shipsite_project_id]": projectId,
+      "metadata[shipsite_tier_id]": priceKey,
+    });
+    if (product.status !== 200 || !product.data?.id) throw { status: 502, error: "price_not_found" };
+    const created = await stripeRequest(key, "/prices", "POST", {
+      currency: "usd",
+      unit_amount: String(spec.unit_amount),
+      product: product.data.id,
+      "recurring[interval]": spec.interval,
+      "metadata[shipsite_project_id]": projectId,
+      "metadata[shipsite_tier_id]": priceKey,
+    });
+    if (created.status !== 200 || !created.data?.id) throw { status: 502, error: "price_not_found" };
+    price = created.data;
+  }
   const expected = priceKey.endsWith("annual") ? "year" : "month";
   if ((price?.recurring?.interval || "month") !== expected) {
     throw { status: 400, error: "wrong_interval" };
@@ -182,6 +218,22 @@ async function route(request, env, ctx, { url, path, method }) {
   }
 
   // --- auth ----------------------------------------------------------------
+  if (path === "/api/auth/config" && method === "GET") {
+    return json({ sign_in_ready: signInReady(env), google_ready: signInReady(env), ready: signInReady(env) });
+  }
+
+  if (path === "/api/auth/me" && method === "GET") {
+    const user = await currentUser(request, env);
+    if (!user) return err(401, "signed_out", { signedIn: false });
+    const plan = await activePlan(env, user.id);
+    return json({
+      signedIn: true,
+      user: { email: user.email, name: null, picture: null },
+      plan: plan?.tier || "free",
+      subscription: Boolean(plan),
+    });
+  }
+
   if (path === "/api/auth/session" && method === "GET") {
     const user = await currentUser(request, env);
     return json({ sign_in_ready: signInReady(env), user: user ? { id: user.id, email: user.email } : null });
@@ -189,7 +241,7 @@ async function route(request, env, ctx, { url, path, method }) {
 
   if (path === "/api/auth/google/start" && method === "GET") {
     await rateLimit(env, `auth-start:${clientIp(request)}`, 20, 300);
-    const redirect = url.searchParams.get("redirect_to") || url.searchParams.get("redirect") || "/";
+    const redirect = url.searchParams.get("returnTo") || url.searchParams.get("redirect_to") || url.searchParams.get("redirect") || "/";
     const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
     if (!signInReady(env)) {
       const back = new URL(redirect, siteOrigin(env, request));
@@ -259,6 +311,24 @@ async function route(request, env, ctx, { url, path, method }) {
     return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0` });
   }
 
+  if (path === "/api/auth/logout" && method === "POST") {
+    const token = cookieValue(request, SESSION_COOKIE);
+    if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
+    const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
+    const clearCookies = [
+      `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
+      `${SESSION_HINT_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
+    ];
+    if (wantsHtml) {
+      const headers = new Headers({ Location: `${siteOrigin(env, request)}/` });
+      for (const c of clearCookies) headers.append("Set-Cookie", c);
+      return new Response(null, { status: 303, headers });
+    }
+    const headers = new Headers({ "Content-Type": "application/json" });
+    for (const c of clearCookies) headers.append("Set-Cookie", c);
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  }
+
   // --- payments ------------------------------------------------------------
   if (path === "/api/pay/status" && method === "GET") {
     const key = paymentKey(env);
@@ -303,7 +373,18 @@ async function route(request, env, ctx, { url, path, method }) {
   };
 
   if (path === "/api/pay/checkout" && (method === "POST" || method === "GET")) {
-    await rateLimit(env, `checkout:${clientIp(request)}`, 10, 300);
+    const isNavGet = method === "GET" && !request.headers.get("x-shipsite-checkout") &&
+      ((request.headers.get("Accept") || "").includes("text/html") ||
+        (request.headers.get("Sec-Fetch-Mode") || "") === "navigate");
+    try {
+      await rateLimit(env, `checkout:${clientIp(request)}`, 10, 300);
+    } catch (e) {
+      if (e && e.rate_limited && isNavGet) {
+        // A rate-limited browser navigation still lands on a page.
+        return Response.redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`, 302);
+      }
+      throw e;
+    }
     let priceKey = "";
     if (method === "POST") {
       let body;
@@ -313,8 +394,21 @@ async function route(request, env, ctx, { url, path, method }) {
       priceKey = url.searchParams.get("price_key") || url.searchParams.get("plan") || "";
     }
     if (method === "GET" && !request.headers.get("x-shipsite-checkout")) {
-      const result = await startCheckout(priceKey);
-      return result.ok ? Response.redirect(result.url, 302) : result.response;
+      const isNav = (request.headers.get("Accept") || "").includes("text/html") ||
+        (request.headers.get("Sec-Fetch-Mode") || "") === "navigate";
+      try {
+        const result = await startCheckout(priceKey);
+        if (result.ok) return Response.redirect(result.url, 302);
+        if (!isNav) return result.response;
+      } catch (e) {
+        if (e && e.rate_limited) {
+          if (!isNav) return rateLimitResponse(e.retry_after);
+        } else if (!isNav) {
+          throw e;
+        }
+      }
+      // A visitor navigation must land on a page, never on raw JSON.
+      return Response.redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`, 302);
     }
     const result = await startCheckout(priceKey);
     return result.ok ? json({ url: result.url }) : result.response;
@@ -337,8 +431,9 @@ async function route(request, env, ctx, { url, path, method }) {
   if (path === "/api/pay/webhook" && method === "POST") {
     const secret = env.STRIPE_WEBHOOK_SECRET;
     const raw = await request.text();
-    if (!secret) return err(503, "stripe_not_connected");
-    if (!(await verifyStripeSignature(request, raw, secret))) return err(400, "invalid_signature");
+    // The signature is checked first: a bad or missing signature is always
+    // 400 invalid_signature, never 503 and never a config answer.
+    if (!secret || !(await verifyStripeSignature(request, raw, secret))) return err(400, "invalid_signature");
     const event = JSON.parse(raw);
     if (env.DB && event.id) {
       const seen = await findWebhookEvent(env, event.id);
