@@ -508,7 +508,7 @@ body .ss-header .ss-header-menu summary { min-width:44px; justify-content:center
 body .ss-header .ss-header-nav,body .ss-header .ss-header-actions { align-items:center }
 /* Nav words never break inside a word: the kit folds the row into the drawer
    before the row gets tight, so nowrap is safe and labels stay on one line. */
-body .ss-header .ss-header-nav > :is(a,details) { white-space:nowrap; overflow-wrap:normal; text-wrap:nowrap }
+body .ss-header .ss-header-nav > :is(a,details) { white-space:nowrap; overflow-wrap:normal; text-wrap:nowrap; flex:0 0 auto }
 body .ss-header .ss-header-nav > details > summary { white-space:nowrap; overflow-wrap:normal }
 body .ss-header .ss-header-drop a { white-space:nowrap }
 body .ss-header .ss-header-group:not([open]) > .ss-header-drop { display:none }

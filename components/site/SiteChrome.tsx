@@ -6,6 +6,7 @@ import type { SiteConfig, Route } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Analytics } from "@/components/site/Analytics";
 import { CheckoutEvents } from "@/components/site/CheckoutEvents";
+import { AccountArea } from "@/components/AccountArea";
 
 // The site's own chrome: one header row (brand left, links grouped close
 // together, the main action at the right end) and the footer's columns.
@@ -52,9 +53,12 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
         ),
       }}
       actions={
-        <a className="ss-header-cta" href="/#plan">
-          {t.headerAction}
-        </a>
+        <>
+          <AccountArea />
+          <a className="ss-header-cta" href="/#plan">
+            {t.headerAction}
+          </a>
+        </>
       }
     />
     </>

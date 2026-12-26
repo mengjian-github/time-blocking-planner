@@ -18,9 +18,21 @@ function splitTitle(title: string): { name: string; price: string; period?: stri
   return { name, price: rest };
 }
 
+// The checkout tier id for a plan: the ids the Worker's checkout (and the
+// payment platform's products, tagged shipsite_tier_id) use. The yearly cards
+// share their tier's name with "(yearly)" appended, so the id comes from the
+// base name plus the card's billing period.
+function tierIdFor(name: string, billing?: "month" | "year"): string | null {
+  const base = name.replace(/\s*\((yearly|monthly)\)\s*$/i, "").trim();
+  if (base === "Sync") return billing === "year" ? "sync-annual" : "sync";
+  if (base === "Sync Plus") return billing === "year" ? "sync-plus-annual" : "sync-plus";
+  return null;
+}
+
 function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
   const { name, price, period } = splitTitle(item.title);
   const sentences = item.body.split(/(?<=\.)\s+/).filter(Boolean);
+  const tierId = tierIdFor(name, billing);
   return (
     <PlanCard
       key={item.title}
@@ -30,7 +42,9 @@ function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
       featured={featured}
       billing={billing}
       features={sentences.slice(0, 3)}
-      action={<span className="plan-status">Coming soon</span>}
+      action={tierId
+        ? <a className="ss-cta ss-plan-cta" href={`/api/pay/checkout?plan=${tierId}`} data-shipsite-checkout="true" data-product={tierId}>Get {name}</a>
+        : <span className="plan-status">Included</span>}
     />
   );
 }

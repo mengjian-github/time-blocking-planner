@@ -1547,9 +1547,9 @@
       "Renders the visitor's day plan, or a blank template, as a print-ready sheet: one press opens the browser's print dialog for paper or PDF, and nothing leaves the device."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1746,13 +1746,6 @@
   "footerNote": "Independent and owner-run; not affiliated with any planning product mentioned. Free planning stays on your device unless you opt in to sync.",
   "contactEmail": "hello@timeblockingplanner.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-EHD4VRZR7X",
     "clarity": "ztproavymi",
