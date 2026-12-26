@@ -2,11 +2,26 @@ import { Closing, Section, Plans, PlanCard, Faq, inline } from "@/components/Lay
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 // Pricing: the plans side by side, the comparison table the copy carries,
-// the billing questions, and one way back to the free planner. The site's
-// launch config keeps public sales off (publicSalesAllowed false), so no
-// card carries a checkout control — the page states the prices the contract
-// charges and shows the free planner as the one action.
+// the comparison table the copy carries, the billing questions, and one way
+// back to the free planner. Every paid tier carries its own checkout link
+// (monthly and yearly alike; the billing switch only shows one set), so the
+// page states the prices the contract charges and sells exactly those.
 type Item = { title: string; body: string };
+
+const PLAN_PRODUCTS = [
+  { prefix: "Sync Plus (yearly)", tier: "sync-plus-annual", label: "Get Sync Plus" },
+  { prefix: "Sync Plus —", tier: "sync-plus", label: "Get Sync Plus" },
+  { prefix: "Sync (yearly)", tier: "sync-annual", label: "Get Sync" },
+  { prefix: "Sync —", tier: "sync", label: "Get Sync" },
+];
+
+function checkoutAction(tier: string, label: string) {
+  return (
+    <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>
+      {label}
+    </a>
+  );
+}
 
 function splitTitle(title: string): { name: string; price: string; period?: string } {
   const dash = title.indexOf("—");
@@ -20,6 +35,7 @@ function splitTitle(title: string): { name: string; price: string; period?: stri
 
 function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
   const { name, price, period } = splitTitle(item.title);
+  const product = PLAN_PRODUCTS.find((plan) => item.title.startsWith(plan.prefix));
   const sentences = item.body.split(/(?<=\.)\s+/).filter(Boolean);
   return (
     <PlanCard
@@ -30,7 +46,7 @@ function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
       featured={featured}
       billing={billing}
       features={sentences.slice(0, 3)}
-      action={<span className="plan-status">Coming soon</span>}
+      action={product ? checkoutAction(product.tier, product.label) : null}
     />
   );
 }

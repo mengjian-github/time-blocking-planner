@@ -280,11 +280,16 @@ async function route(request, env, ctx, { url, path, method }) {
     });
   }
 
-  if (path === "/api/pay/checkout" && method === "POST") {
+  if (path === "/api/pay/checkout" && (method === "POST" || method === "GET")) {
     await rateLimit(env, `checkout:${clientIp(request)}`, 10, 300);
-    let body;
-    try { body = await request.json(); } catch { return err(400, "bad_request"); }
-    const priceKey = String(body?.price_key || body?.plan || "");
+    let priceKey = "";
+    if (method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return err(400, "bad_request"); }
+      priceKey = String(body?.price_key || body?.plan || "");
+    } else {
+      priceKey = String(url.searchParams.get("plan") || url.searchParams.get("price_key") || "");
+    }
     if (!PRICE_KEYS.includes(priceKey)) return err(400, "unknown_plan");
     const key = paymentKey(env);
     if (!key) return err(503, "stripe_not_connected");
@@ -303,6 +308,11 @@ async function route(request, env, ctx, { url, path, method }) {
       "metadata[user_id]": user?.id || "",
     });
     if (session.status !== 200 || !session.data.url) return err(502, "checkout_failed");
+    if (method === "GET") {
+      const out = new Response(null, { status: 302, headers: { Location: session.data.url } });
+      out.headers.append("Cache-Control", "no-store");
+      return out;
+    }
     return json({ url: session.data.url });
   }
 
