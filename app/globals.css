@@ -506,6 +506,19 @@ body .ss-header a,body .ss-header summary { min-height:44px; align-items:center 
 body .ss-header .ss-header-nav a,body .ss-header .ss-header-actions a { display:inline-flex }
 body .ss-header .ss-header-menu summary { min-width:44px; justify-content:center }
 body .ss-header .ss-header-nav,body .ss-header .ss-header-actions { align-items:center }
+/* Nav words never break inside a word: the kit folds the row into the drawer
+   before the row gets tight, so nowrap is safe and labels stay on one line. */
+body .ss-header .ss-header-nav > :is(a,details) { white-space:nowrap; overflow-wrap:normal; text-wrap:nowrap }
+body .ss-header .ss-header-nav > details > summary { white-space:nowrap; overflow-wrap:normal }
+body .ss-header .ss-header-drop a { white-space:nowrap }
+body .ss-header .ss-header-group:not([open]) > .ss-header-drop { display:none }
+/* Fold the secondary guides into the More menu before the row gets tight
+   (the kit folds at 68rem; this site's brand + labels need a little more). */
+@container ss-nav (width < 75rem) {
+  body .ss-header .ss-header-row > .ss-header-nav:has(> :nth-child(5)) { display:none }
+  body .ss-header .ss-header-nav:has(> :nth-child(5)) + .ss-header-actions { margin-inline-start:auto }
+  body .ss-header .ss-header-nav:has(> :nth-child(5)) + .ss-header-actions .ss-header-menu { display:block }
+}
 body .ss-header .ss-header-actions>a { padding:8px 16px; border-radius:10px; text-decoration:none; color:white; background:var(--accent); font-weight:630 }
 @media (max-width:520px) { body .ss-header .ss-header-actions>a {display:none} }
 body .ss-header .ss-header-drawer { z-index:10; box-shadow:0 12px 34px #1536281c }

@@ -5,6 +5,7 @@ import { Header, Footer, Brand } from "@/components/Layout";
 import type { SiteConfig, Route } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Analytics } from "@/components/site/Analytics";
+import { CheckoutEvents } from "@/components/site/CheckoutEvents";
 
 // The site's own chrome: one header row (brand left, links grouped close
 // together, the main action at the right end) and the footer's columns.
@@ -31,10 +32,13 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   return (
     <>
       <Analytics />
+      <CheckoutEvents />
       <a className="ss-skip-link" href="#main">Skip to main content</a>
+      {/* The kit's Header counts these and folds the extras into its one More menu:
+          pass the array itself — a fragment would arrive as one child and defeat the fold. */}
       <Header
       brand={<Brand name={brandName} logo={<img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />} />}
-      links={<>{links}</>}
+      links={links}
       group={{
         label: t.moreGroupLabel,
         links: (
