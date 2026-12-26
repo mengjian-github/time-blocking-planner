@@ -228,6 +228,12 @@ export default {
       return true;
     } });
     if (shipsiteRelayResponse) return shipsiteRelayResponse;
+    // When the unified broker pair is not bound yet, /api/auth/config must
+    // still answer so the page's sign-in control and the API agree: the
+    // not-connected state (sign_in_ready: false) instead of a 404.
+    if (new URL(request.url).pathname.replace(/\/+$/, "") === "/api/auth/config") {
+      return new Response(JSON.stringify({ sign_in_ready: false, unified_broker: true, bridge_bound: false }), { status: 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+    }
 
     const apiPath = new URL(request.url).pathname;
     if (apiPath === "/api" || apiPath.startsWith("/api/")) {
