@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_71f03dbc-26e"
 NEXT_PUBLIC_SITE_URL = "https://prj-71f03dbc-26e-time-blocking-p.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
