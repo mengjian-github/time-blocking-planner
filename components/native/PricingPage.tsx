@@ -2,11 +2,26 @@ import { Closing, Section, Plans, PlanCard, Faq, inline } from "@/components/Lay
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 // Pricing: the plans side by side, the comparison table the copy carries,
-// the billing questions, and one way back to the free planner. The site's
-// launch config keeps public sales off (publicSalesAllowed false), so no
-// card carries a checkout control — the page states the prices the contract
-// charges and shows the free planner as the one action.
+// the billing questions, and one way back to the free planner. Selling is on
+// (publicSalesAllowed true): every paid tier carries its own checkout link —
+// monthly and yearly alike, so both sets are in the page's HTML and the
+// billing-period toggle only switches which set shows.
 type Item = { title: string; body: string };
+
+const TIER_IDS: Record<string, string> = {
+  sync: "sync",
+  yearly: "sync-annual",
+  plus: "sync-plus",
+  plusYearly: "sync-plus-annual",
+};
+
+function CheckoutLink({ plan, label }: { plan: string; label: string }) {
+  return (
+    <a className="ss-button ss-button-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
+      {label}
+    </a>
+  );
+}
 
 function splitTitle(title: string): { name: string; price: string; period?: string } {
   const dash = title.indexOf("—");
@@ -18,7 +33,7 @@ function splitTitle(title: string): { name: string; price: string; period?: stri
   return { name, price: rest };
 }
 
-function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
+function planFrom(item: Item, featured: boolean, billing?: "month" | "year", tier?: string, actionLabel?: string) {
   const { name, price, period } = splitTitle(item.title);
   const sentences = item.body.split(/(?<=\.)\s+/).filter(Boolean);
   return (
@@ -30,7 +45,13 @@ function planFrom(item: Item, featured: boolean, billing?: "month" | "year") {
       featured={featured}
       billing={billing}
       features={sentences.slice(0, 3)}
-      action={<span className="plan-status">Coming soon</span>}
+      action={
+        tier ? (
+          <CheckoutLink plan={TIER_IDS[tier]} label={actionLabel ?? `Get ${name}`} />
+        ) : (
+          <span className="plan-status">Included free</span>
+        )
+      }
     />
   );
 }
@@ -86,10 +107,10 @@ export default function PricingPage({ content, config }: { content: any; config:
                 }
               />
             ) : null}
-            {sync ? planFrom(sync, true, "month") : null}
-            {syncYear ? planFrom(syncYear, true, "year") : null}
-            {plus ? planFrom(plus, false, "month") : null}
-            {plusYear ? planFrom(plusYear, false, "year") : null}
+            {sync ? planFrom(sync, true, "month", "sync", "Get Sync") : null}
+            {syncYear ? planFrom(syncYear, true, "year", "sync-annual", "Get Sync yearly") : null}
+            {plus ? planFrom(plus, false, "month", "sync-plus", "Get Sync Plus") : null}
+            {plusYear ? planFrom(plusYear, false, "year", "sync-plus-annual", "Get Sync Plus yearly") : null}
           </Plans>
         </Section>
         {comparison ? (

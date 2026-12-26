@@ -280,14 +280,10 @@ async function route(request, env, ctx, { url, path, method }) {
     });
   }
 
-  if (path === "/api/pay/checkout" && method === "POST") {
-    await rateLimit(env, `checkout:${clientIp(request)}`, 10, 300);
-    let body;
-    try { body = await request.json(); } catch { return err(400, "bad_request"); }
-    const priceKey = String(body?.price_key || body?.plan || "");
-    if (!PRICE_KEYS.includes(priceKey)) return err(400, "unknown_plan");
+  const startCheckout = async (priceKey) => {
+    if (!PRICE_KEYS.includes(priceKey)) return { ok: false, response: err(400, "unknown_plan") };
     const key = paymentKey(env);
-    if (!key) return err(503, "stripe_not_connected");
+    if (!key) return { ok: false, response: err(503, "stripe_not_connected") };
     const price = await priceForKey(env, key, priceKey);
     const user = await currentUser(request, env);
     const origin = siteOrigin(env, request);
@@ -302,8 +298,26 @@ async function route(request, env, ctx, { url, path, method }) {
       "metadata[price_key]": priceKey,
       "metadata[user_id]": user?.id || "",
     });
-    if (session.status !== 200 || !session.data.url) return err(502, "checkout_failed");
-    return json({ url: session.data.url });
+    if (session.status !== 200 || !session.data.url) return { ok: false, response: err(502, "checkout_failed") };
+    return { ok: true, url: session.data.url };
+  };
+
+  if (path === "/api/pay/checkout" && (method === "POST" || method === "GET")) {
+    await rateLimit(env, `checkout:${clientIp(request)}`, 10, 300);
+    let priceKey = "";
+    if (method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return err(400, "bad_request"); }
+      priceKey = String(body?.price_key || body?.plan || "");
+    } else {
+      priceKey = url.searchParams.get("price_key") || url.searchParams.get("plan") || "";
+    }
+    if (method === "GET" && !request.headers.get("x-shipsite-checkout")) {
+      const result = await startCheckout(priceKey);
+      return result.ok ? Response.redirect(result.url, 302) : result.response;
+    }
+    const result = await startCheckout(priceKey);
+    return result.ok ? json({ url: result.url }) : result.response;
   }
 
   if (path === "/api/pay/portal" && method === "POST") {
