@@ -53,7 +53,9 @@ export default function TimeBlockingMethodPage({ content, config }: { content: a
         <Section id="related" title="Related guides">
           <p>
             For the same five moves run on a worked example day, follow{" "}
-            <a href="/time-block-planner/">how to plan your day with a time block planner</a>.
+            <a href="/time-block-planner/">how to plan your day with a time block planner</a>,
+            and for what each row of a copyable one-day template holds, see the{" "}
+            <a href="/time-block-template/">time block template guide</a>.
           </p>
         </Section>
         {faqItems.length ? (

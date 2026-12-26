@@ -32,7 +32,8 @@ export default function PrintableTemplatePage({ content, config }: { content: an
             <a href="/time-block-planner/">
               how to plan your day with a time block planner
             </a>
-            .
+            . For the row-by-row anatomy of a one-day template, read the{" "}
+            <a href="/time-block-template/">time block template guide</a>.
           </p>
         </Section>
         <Closing

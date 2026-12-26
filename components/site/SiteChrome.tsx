@@ -43,6 +43,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
         label: t.moreGroupLabel,
         links: (
           <>
+            <a href="/time-block-template/">Time Block Template</a>
             <a href="/privacy/">Privacy</a>
             <a href="/terms/">Terms</a>
             <a href="/cookies/">Cookies</a>

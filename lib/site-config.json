@@ -304,6 +304,17 @@
       "navLabel": "Time Block Planning",
       "lastModified": "2026-12-25",
       "canonical": "/time-block-planning/"
+    },
+    {
+      "path": "/time-block-template/",
+      "contentKey": "time-block-template",
+      "role": "guide",
+      "title": "Time Block Template: A Copyable One-Day Example",
+      "description": "See what goes in each row of a time block template, copy a one-day example with start and end times, and adapt it around fixed appointments and breaks.",
+      "index": true,
+      "navLabel": "Time Block Template",
+      "lastModified": "2026-12-26",
+      "canonical": "/time-block-template/"
     }
   ],
   "nav": [

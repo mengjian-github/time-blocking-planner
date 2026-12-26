@@ -15,6 +15,7 @@ import TimeBlockingAppPage from "./TimeBlockingAppPage";
 import TimeBlockingMethodPage from "./TimeBlockingMethodPage";
 import TimeBlockPlannerPage from "./TimeBlockPlannerPage";
 import TimeBlockPlanningPage from "./TimeBlockPlanningPage";
+import TimeBlockTemplatePage from "./TimeBlockTemplatePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/time-blocking-method/": TimeBlockingMethodPage,
   "/time-block-planner/": TimeBlockPlannerPage,
   "/time-block-planning/": TimeBlockPlanningPage,
+  "/time-block-template/": TimeBlockTemplatePage,
   "/privacy/": CopyPage,
   "/refund/": CopyPage,
   "/terms/": CopyPage,
