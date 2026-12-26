@@ -20,6 +20,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-26 · 2026-12-26 07:52 UTC 增长复查：发布与托管正常（昨晚与今晨两次发布 run 均 done）。strat-2026-12-22-960ce153（/what-is-time-blocking）、strat-2026-12-22-46065e9d（首页 time blocking online 一节，content/home.json 已含该节）、strat-2026-12-22-91e59ecc（/time-block — why: 每小时复查的结论存档，避免重复提交已上线增长项 (from dijiang:turn_a0b9a3cc9b7245d79c20)
 - 2026-12-25 · 2026-12-25 18:07 UTC 增长复查：发布与托管正常（ver_8f452a78-8e7 在线）。strat-2026-12-22-960ce153（/what-is-time-blocking）、strat-2026-12-22-46065e9d（首页 time blocking online 一节）、strat-2026-12-22-91e59ecc（/time-blocking-method）均已上线并核实，全部记 d — why: 三项结转需求全部完成，避免后续每小时复查重复派发或重复建页 (from dijiang:turn_c73cf0d3e0df4fcc83c8)
 - 2026-12-25 · 2026-12-25 17:36 UTC 增长复查：发布保护已解除，线上为 ver_8f452a78-8e7。strat-960ce153（/what-is-time-blocking）与 strat-91e59ecc（/time-blocking-method）正式站均 200 在线（后者重复建页已停止、不重试）；strat-46065e9d（首页 time blocking online 节）已在线上版本 content/home. — why: 三项结转增长需求已全部在线核实，避免后续复查重复提交 add_page 造成 duplicate 阻塞。 (from dijiang:turn_d02beb67be4d44d8838a)
 - 2026-12-25 · 2026-12-25 17:06 UTC 增长复查：发布与域名正常，正式版 ver_8f452a78-8e7 已上线且 live_check 通过。三项结转需求全部核实落地：strat-2026-12-22-960ce153（/what-is-time-blocking/）200、strat-2026-12-22-91e59ecc（/time-blocking-method/）200，strat-2026-12-22-46065e9d  — why: 续写增长日志并防止后续小时复查重复提交已上线需求 (from dijiang:turn_45811786526c424da638)
