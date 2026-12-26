@@ -56,6 +56,11 @@
       "body": "**The times differ from the example.** Confirm the workday boundaries first, then the fixed lunch and each task estimate. A changed start time shifts where the first block can begin; a changed lunch or estimate changes the available intervals. Also remove extra tasks you may have added while experimenting, since the documented result assumes this particular set.\n\n**Lunch moved when you did not want it to.** Lunch must be entered as a fixed block rather than treated as an ordinary task. Ordinary tasks are candidates for placement; fixed blocks are constraints. Reopen **Hours & fixed blocks**, check that lunch still covers **12:00–13:00**, and plan the day again.\n\n**A task landed in Unscheduled.** Read that as capacity feedback, not a malfunction. Compare its estimate with the open intervals before and after fixed blocks, and consider whether another task is claiming the space you expected it to use. If you want that task included, change something real—priority, task selection, estimates or working hours—instead of repeatedly pressing the plan button and hoping for a different answer.\n\n**The day looks fragmented.** Several short open intervals can hold small tasks but not a long estimate. Review whether a fixed block splits the period where you hoped a longer task would go. In the example, lunch naturally divides the day; that is a consequence of protecting a real commitment, not evidence that the arrangement failed.\n\n**The estimate range is refused.** Task estimates must be **between 5 and 480 minutes**. An entry outside that range is rejected with a message. Correct the number rather than trying to force it into a note or task name, and check units before saving: the estimate field expects minutes."
     },
     {
+      "id": "time-blocking-online",
+      "title": "Time blocking online, without an account",
+      "body": "Time blocking can be done entirely online in a browser, with no sign-up and nothing to install. This page's free [time blocking planner](/) is free to use and runs entirely in your browser: type your tasks, set your hours, and it fits them around your fixed appointments, and it keeps working offline once the page has loaded. If you prefer paper, the [printable template](/printable-template/) covers that side."
+    },
+    {
       "id": "start-today",
       "title": "Three steps to start today",
       "body": "1. **Write tasks with time estimates into the inbox.** Use specific names and estimates in minutes, then choose priorities when you already know which work matters most.\n2. **Set the workday and lunch under Hours & fixed blocks.** Enter the hours you actually intend to work and protect appointments or breaks that cannot move.\n3. **Let it fit the day.** Press **Plan my day**, inspect the blocks on the timeline and review anything under Unscheduled. Adjust what you need, then return to the [working planner](/) to try your own list.\n\nWhen a block begins, the **focus timer** helps you work through that chosen interval with a visible countdown instead of constantly checking whether you should switch tasks.\n\nLater, the **weekly review's planned vs actual** comparison shows where your estimates and the day you lived diverged. Use that difference to improve future estimates and expectations, not to judge whether every hour went exactly as drawn.\n\nIf you prefer paper beside the screen, a [printable template](/printable-template/) lets you carry a blank day sheet or a plan you have already arranged, while the planner remains the place to revise the schedule. For the whole procedure in one place, the [step-by-step time blocking method](/time-blocking-method/) guide walks through the five moves with a worked example day."
@@ -78,6 +83,10 @@
     {
       "question": "What should I do with a task that misses its block?",
       "answer": "Decide consciously rather than letting later blocks collapse silently. You can place it in a suitable open interval, change its estimate for another attempt, or leave it unscheduled so it remains visible when you plan the next day."
+    },
+    {
+      "question": "Is there a free time blocking planner online?",
+      "answer": "Yes. The planner on this site is free to use in the browser, needs no account, and your plan stays on your device — type your tasks, set your hours, and it fits them around your fixed appointments."
     }
   ]
 }
