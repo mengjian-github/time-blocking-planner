@@ -1,0 +1,87 @@
+{
+  "title": "Time Block Template: A Copyable One-Day Example",
+  "description": "See what goes in each row of a time block template, copy a one-day example with start and end times, and adapt it around fixed appointments and breaks.",
+  "h1": "Time Block Template: Row by Row, With a Copyable Example Day",
+  "heroText": "A time block template is a one-day table in which each row is one block of time. You fill in when the block starts and ends, what belongs in it, how long it should take, and how it actually went. The planner lays out one day at a time: you set the workday, place fixed appointments and breaks, and give flexible tasks estimates so the day has a shape you can follow. Copy the example below onto paper or into a spreadsheet, or open the free [time blocking planner](/) to build the day without moving each block by hand.",
+  "ctas": [
+    {
+      "label": "Build your day for free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get the printable blank template",
+      "href": "/printable-template/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-each-row-holds",
+      "title": "What each row holds",
+      "body": "A template works because every row answers the same questions in the same order. You can scan down the start times to see the shape of the day, then look sideways to understand one block without reading a paragraph of instructions.\n\n**Time range, with a start and an end.** Write both times, such as 10:00–10:45, rather than only “morning” or “45 minutes.” The start tells you when to begin; the end gives you a decision point. If the work is finished early, you can use the remaining space deliberately. If it is not finished, you can see which later block is affected instead of letting the overrun disappear.\n\n**Task or block type.** Name the concrete work in the row, and make fixed commitments and breaks explicit. “Draft project proposal” is easier to start than “project.” “Fixed appointment” and “Break” are useful labels because they tell you not to treat those rows as spare capacity. A break deserves a real row when it has a set place in your day; otherwise, it is often the first thing displaced.\n\n**Time estimate.** The estimate is the amount of time you expect the task to need. It is an input to the plan, not a measurement of how disciplined you are. For fixed appointments and breaks, the length is already set by their start and end. For tasks, estimate before filling the gaps so you can compare what fits with what remains.\n\n**Priority.** Use a simple label such as High, Medium or Low, or write a rank if that is easier for you. Priority matters most when there is not enough room for everything. It tells you which task should get first claim on an open stretch and which one belongs on the unscheduled line. It does not override a fixed appointment.\n\n**Notes for planned vs actual.** Keep one notes space that can hold a short comparison at the end of the day: what you planned, what happened, and why it differed. During the day, write briefly. “Planned 45 min; actual 60 min; revision added” is more useful than a long story, and “not started; urgent call” explains a miss without turning it into a judgement.\n\nUse the same columns on paper, in a notebook or in a spreadsheet. In a spreadsheet, put one block per row and keep the start and end in separate cells if you want them easy to edit. On paper, a wide notes column matters more than decorative shading: it is where the next day’s better estimates come from."
+    },
+    {
+      "id": "copyable-example-day",
+      "title": "A copyable example day",
+      "body": "This filled example reuses the planner’s demonstration day: a workday from **10:00 to 15:00** with lunch fixed at **12:00–13:00**. The three tasks and their estimates also come from the homepage example. Lunch and the afternoon break are shown as their own rows so you can see that fixed time is part of the template, not a gap between tasks.\n\nCopy the rows in order. The schedule leaves 11:45–12:00 open rather than filling every minute. Keep that space unassigned if you want a transition before lunch, or use it for a small task that genuinely fits.\n\nTo reproduce the three task blocks in the working planner, add **Draft project proposal** with a 45-minute estimate, **Reply to client emails** with a 30-minute estimate, and **Review design mockups** with a 30-minute estimate. Set the workday to 10:00–15:00 and lunch to 12:00–13:00, then choose **Plan my day**. Check the output by reading each result from left to right: task name, start time, end time, and fixed appointment. The morning output to verify is proposal at **10:00–10:45**, emails at **10:45–11:15**, and mockups at **11:15–11:45**, with lunch still fixed at **12:00–13:00**. The input is the task and estimate; the output is the reserved time range. Do not type the resulting times over an estimate field, and do not treat 11:45–12:00 as missing work.\n\nIf you are starting with an existing plan in your browser, remove or adjust entries that do not belong to this demonstration before comparing. Competing tasks can take different slots, so a different timeline is not automatically a broken one. If a task appears outside the working day or collides with lunch, check the workday boundaries and the lunch entry first, then run the plan again.",
+      "items": [
+        {
+          "title": "10:00–10:45 — Draft project proposal",
+          "body": "Type: focus work. Estimate: 45 minutes. Priority: High. Planned vs actual notes: leave blank while working; later write, for example, “Planned 45 min; actual 50 min; clarified opening section.”"
+        },
+        {
+          "title": "10:45–11:15 — Reply to client emails",
+          "body": "Type: focus work. Estimate: 30 minutes. Priority: Medium. Planned vs actual notes: “Started 10:45; finished 11:15” is enough when the plan held. The named end prevents inbox work from spreading across the whole morning."
+        },
+        {
+          "title": "11:15–11:45 — Review design mockups",
+          "body": "Type: focus work. Estimate: 30 minutes. Priority: Medium. Planned vs actual notes: record whether you finished the review or needed to carry a specific part forward. Do not merely write “done” if only part of the block was used."
+        },
+        {
+          "title": "11:45–12:00 — Open margin",
+          "body": "Type: unassigned transition. Estimate: 15 minutes. Priority: —. This is shorter than the three task estimates, so none of them fits there as a complete block. Notes: use it for a stretch, water, or a small overrun, and write down if you regularly need that buffer."
+        },
+        {
+          "title": "12:00–13:00 — Lunch",
+          "body": "Type: fixed break. Estimate: 60 minutes. Priority: Fixed. Notes: lunch is a wall in the schedule. Flexible work fits around it; it does not move lunch merely to make a morning block longer."
+        },
+        {
+          "title": "13:00–14:00 — Revisions to proposal",
+          "body": "Type: focus work. Estimate: 60 minutes. Priority: High. Planned vs actual notes: if the morning proposal block produced new work, name it here before filling the afternoon with unrelated tasks. This added afternoon block is an extension of the basic morning example, so place it yourself when copying on paper."
+        },
+        {
+          "title": "14:00–14:15 — Afternoon break",
+          "body": "Type: break. Estimate: 15 minutes. Priority: Fixed for this example. Notes: giving the break its own row makes the pause visible. If it repeatedly disappears, the notes are evidence that the afternoon has too little slack."
+        },
+        {
+          "title": "14:15–15:00 — Admin and tomorrow’s first task",
+          "body": "Type: lighter work and close-down. Estimate: 45 minutes. Priority: Medium. Notes: write the first concrete task for tomorrow’s template while the day is fresh. The workday ends at 15:00, so do not quietly add another block beyond that boundary."
+        },
+        {
+          "title": "Unscheduled — Extra reporting request",
+          "body": "Type: unscheduled task. Estimate: 45 minutes. Priority: Low. Notes: “Does not fit between fixed commitments and higher-priority blocks today.” This visible line keeps an overflow item from disappearing or being squeezed into lunch."
+        }
+      ]
+    },
+    {
+      "id": "blank-template-rows",
+      "title": "Blank rows you can copy now",
+      "body": "Copy this header once, then copy as many blank rows as your day needs. On paper, draw five columns: Time, Block or task and type, Estimate, Priority, and Planned vs actual notes. If the last heading is too wide, label the column simply **Notes** and use it for the comparison.\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\nAdd one final line below the table:\n\n**Unscheduled today:** task ____________________ | estimate ____ | priority ____ | next step ____________________\n\nIn a spreadsheet, use one row for each line and put the five labels in the first row as headers. Keep Time as written text such as 13:00–14:00 for a simple printable table, or use separate Start and End columns when you prefer editing times independently. A paper notebook works best with a full page turned sideways so the notes do not become a narrow margin. Do not pre-fill estimates with the example’s numbers; each estimate belongs to your own task.\n\nWhen you copy the template, begin with more blank rows than you expect to use. Unused rows are not wasted space, and you do not have to fill the last line. A table that ends early is a more honest plan than one padded with vague tasks."
+    },
+    {
+      "id": "adapt-around-fixed-appointments",
+      "title": "Adapt the template around fixed appointments",
+      "body": "Treat fixed appointments as walls. Write appointments, required meetings, fixed breaks and other commitments you cannot move into their exact time ranges before placing flexible work. Give each one its own row. Then look at the stretches between them: those gaps, not the full span of your workday, are what your tasks have to fit into.\n\nNext, list candidate tasks with honest time estimates and priorities. Work through them in priority order. For each task, look for an open gap that can hold its whole estimate between a start and an end. A 45-minute task does not fit into a 15-minute gap just because 15 minutes is technically available. Leave small margins where transitions or overruns are likely, and keep lunch or another fixed break from being absorbed by an optimistic estimate.\n\nSuppose your fixed commitments are a 10:30–11:00 call and lunch at 12:00–13:00, with a 10:00 start to the workday. The usable morning stretches are 10:00–10:30 and 11:00–12:00. A 45-minute proposal draft cannot fit in the first stretch, but it can fit in the second. A 20-minute email batch can fit before the call. If you put proposal first and try to place it at 10:00, you create an overlap; the fixed call is telling you to choose a different gap or a shorter piece of work, not to move the call.\n\nWhen a task does not fit in any remaining whole gap, write it on the visible **Unscheduled today** line. Include its estimate and priority so the line remains a decision queue rather than a graveyard. Do not silently drop it, and do not hide the overflow by extending every block into the next one. Later, you can choose a different day, renegotiate scope, or change an estimate based on what you know—but make that a decision, not an arithmetic accident.\n\nYou can edit the paper plan directly with a single line through a moved block and its new time written beside it. Avoid rewriting the whole table after every interruption. At a natural pause, update only the affected rows and confirm that the new times still stop before the next fixed commitment."
+    },
+    {
+      "id": "planned-vs-actual-review",
+      "title": "Fill planned vs actual at day’s end",
+      "body": "Fill the notes while the day is still easy to remember. For each row, compare the planned start, end and estimate with what actually happened. Use short, factual phrases: “Finished on time,” “Actual 60 min; scope added,” “Started 25 min late after call overran,” or “Not started; moved after urgent request.” Include open margins and unscheduled items when they matter, since a break that disappeared or an overflow item that stayed untouched is also useful information.\n\nDo not edit the original planned times to make the day look as though it went perfectly. Keep the plan you started with and put actuals in the notes. The difference between them is the material you review. A pattern of actual times running longer than estimates is a reason to change next week’s estimates; a pattern of late starts after appointments is a reason to add transition space; repeated unfinished low-priority work is a reason to stop placing it ahead of higher-priority tasks.\n\nAt a weekly review, read the notes across your days and look for repeated differences rather than one dramatic day. Pick one or two adjustments you can test: a more realistic estimate for a recurring task, a protected buffer after meetings, or a smaller first outcome for work that keeps stalling. Feed those decisions into the next day’s rows instead of treating the template as a scorecard.\n\nFor the complete sequence—capturing and estimating tasks, scheduling around fixed commitments, handling overflow and reviewing the week—use the [time blocking method](/time-blocking-method/) guide. This page gives you the table; that method guide walks through the whole planning practice."
+    },
+    {
+      "id": "paper-or-planner",
+      "title": "Choose paper, PDF or the planner",
+      "body": "If you want to write by hand or pin the day beside your keyboard, use the free [printable template](/printable-template/). It provides the blank template for printing or saving as a PDF, so you can fill the rows with your own times, priorities and notes. Print a fresh page for each day you want on paper, or copy its structure into a notebook.\n\nIf you would rather enter estimates and fixed blocks and have the schedule arranged around them, use the free planner on the [homepage](/). It fits tasks around fixed blocks automatically, keeps appointments and breaks in place, and shows tasks that do not fit instead of hiding them. You can still inspect and adjust the resulting blocks, and you do not need to create an account to use it.\n\nBoth options are free to use. Choose paper when the physical act of writing and crossing off helps you start; choose the planner when moving tasks around fixed commitments by hand is the part slowing you down. Whichever you use, keep the same discipline: real start and end times, fixed rows written first, estimates on flexible work, and an honest place for what does not fit."
+    }
+  ]
+}
