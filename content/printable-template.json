@@ -61,6 +61,16 @@
       "id": "export-tool",
       "title": "Blank sheet or filled plan: which to print when",
       "body": "Two print buttons cover both uses. Pick the one that matches how you plan.",
+      "steps": [
+        {
+          "title": "How a printed sheet is made",
+          "text": "Type each task with its estimate, press **Plan my day**, then drag any block where you want it."
+        },
+        {
+          "title": "What comes out",
+          "text": "The printed sheet matches the timeline, including anything left under Unscheduled."
+        }
+      ],
       "items": [
         {
           "title": "**Print blank template**",
@@ -68,7 +78,7 @@
         },
         {
           "title": "**Print day plan / PDF**",
-          "body": "The plan you built in the tool, exactly as arranged: type each task with its estimate, press **Plan my day**, drag any block where you want it, and the printed sheet matches the timeline, including anything left under Unscheduled."
+          "body": "The plan you built in the tool, exactly as arranged."
         }
       ],
       "paragraphs": [
