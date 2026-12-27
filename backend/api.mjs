@@ -396,6 +396,15 @@ async function route(request, env, ctx, { url, path, method }) {
     if (method === "GET" && !request.headers.get("x-shipsite-checkout")) {
       const isNav = (request.headers.get("Accept") || "").includes("text/html") ||
         (request.headers.get("Sec-Fetch-Mode") || "") === "navigate";
+      // A signed-out buyer's navigation goes through sign-in first, and sign-in
+      // returns straight to this checkout so the purchase is not lost.
+      if (isNav && PRICE_KEYS.includes(priceKey) && signInReady(env) && !(await currentUser(request, env))) {
+        const checkoutUrl = new URL("/api/pay/checkout", siteOrigin(env, request));
+        checkoutUrl.searchParams.set("plan", priceKey);
+        const start = new URL("/api/auth/google/start", siteOrigin(env, request));
+        start.searchParams.set("returnTo", checkoutUrl.pathname + checkoutUrl.search);
+        return Response.redirect(start.toString(), 302);
+      }
       try {
         const result = await startCheckout(priceKey);
         if (result.ok) return Response.redirect(result.url, 302);
