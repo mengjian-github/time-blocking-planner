@@ -10,7 +10,7 @@ type Item = { title: string; body: string };
 
 function CheckoutLink({ plan, label }: { plan: string; label: string }) {
   return (
-    <a className="ss-button ss-button-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
+    <a className="ss-button ss-button-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan} data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-offer={plan}>
       {label}
     </a>
   );
