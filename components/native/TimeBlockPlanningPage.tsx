@@ -18,7 +18,7 @@ export default function TimeBlockPlanningPage({ content, config }: { content: an
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main" className="tbp-reading">
+      <main id="main" tabIndex={-1} className="tbp-reading">
         <section id="guide" aria-labelledby="guide-title" className="ss-hero ss-lines">
           <div className="ss-hero-head">
             <h1 id="guide-title">{content.h1}</h1>

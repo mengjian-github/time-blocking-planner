@@ -2,6 +2,14 @@ import { Closing, Faq, inline, Points, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { rich, type CopyFaq, type CopySection } from "./sections";
 
+// The page's own last-modified date, shown where the visitor reads it.
+function UpdatedLine({ date }: { date?: string }) {
+  const label = date
+    ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : null;
+  return label ? <p className="ss-updated">Last updated {label}</p> : null;
+}
+
 // The definitional guide: what time blocking is, read beside the planner's own
 // worked example. Same family as /printable-template/ — same header, footer,
 // reading column and section kit — no tool of its own.
@@ -17,7 +25,7 @@ export default function WhatIsTimeBlockingPage({ content, config }: { content: a
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main" className="tbp-reading">
+      <main id="main" tabIndex={-1} className="tbp-reading">
         <section id="guide" aria-labelledby="guide-title" className="ss-hero ss-lines">
           <div className="ss-hero-head">
             <h1 id="guide-title">{content.h1}</h1>
@@ -26,6 +34,7 @@ export default function WhatIsTimeBlockingPage({ content, config }: { content: a
             <p>{inline(content.heroText)}</p>
           </div>
         </section>
+        <UpdatedLine date={content.dateModified} />
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {(section.body ?? "")

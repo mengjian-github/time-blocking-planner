@@ -25,11 +25,25 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const path = currentPath ?? pathname ?? route?.path ?? "/";
   const brandName = config.brandName ?? "Time Blocking Planner";
   const t = uiStringsFor(config.language ?? "en");
-  const links = (config.nav ?? []).map((item) => (
-    <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>
-      {item.label}
-    </a>
-  ));
+  // The owner keeps a few core links in one header row (Pricing, Template,
+  // Method); every other guide and the legal pages fold into the kit's one
+  // keyboard-operable More menu, so no label ever wraps mid-word on desktop.
+  const core = ["/pricing/", "/printable-template/", "/time-blocking-method/"];
+  const navItems = config.nav ?? [];
+  const links = navItems
+    .filter((item) => core.includes(item.href))
+    .map((item) => (
+      <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>
+        {item.label}
+      </a>
+    ));
+  const extraLinks = navItems
+    .filter((item) => !core.includes(item.href))
+    .map((item) => (
+      <a key={item.href} href={item.href} aria-current={isCurrent(item.href, path) ? "page" : undefined}>
+        {item.label}
+      </a>
+    ));
   return (
     <>
       <Analytics />
@@ -44,6 +58,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
         label: t.moreGroupLabel,
         links: (
           <>
+            {extraLinks}
             <a href="/time-block-template/">Time Block Template</a>
             <a href="/privacy/">Privacy</a>
             <a href="/terms/">Terms</a>

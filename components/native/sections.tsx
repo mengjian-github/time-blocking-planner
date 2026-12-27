@@ -21,9 +21,22 @@ export function rich(node: string | undefined): ReactNode {
   if (!node) return node;
   const parts: ReactNode[] = [];
   let last = 0;
-  for (const match of node.matchAll(/\*\*([^*]+)\*\*/g)) {
+  // Bold control names **like this**, and the template's fill-in blanks
+  // ____ , which render as drawn lines to write on — never raw markdown or
+  // bare underscores.
+  for (const match of node.matchAll(/\*\*([^*]+)\*\*|_{2,}/g)) {
     if (match.index > last) parts.push(inline(node.slice(last, match.index)));
-    parts.push(<strong key={match.index}>{inline(match[1])}</strong>);
+    if (match[0].startsWith("**")) {
+      parts.push(<strong key={match.index}>{inline(match[1])}</strong>);
+    } else {
+      parts.push(
+        <span
+          key={`blank-${match.index}`}
+          className="ss-blank"
+          style={{ width: `${Math.min(match[0].length * 0.45, 12)}em` }}
+        />,
+      );
+    }
     last = match.index + match[0].length;
   }
   if (last < node.length) parts.push(inline(node.slice(last)));
@@ -122,13 +135,15 @@ export function Sections({
             />
           ) : null}
           {section.items?.length ? (
-            <Points
-              items={section.items.map((item, i) => ({
-                key: `${section.id}-item-${i}`,
-                title: typeof item === "string" ? undefined : item.title,
-                text: rich(typeof item === "string" ? item : item.body ?? item.text),
-              }))}
-            />
+            <div className={section.items.length >= 4 ? "ss-points-cols" : undefined}>
+              <Points
+                items={section.items.map((item, i) => ({
+                  key: `${section.id}-item-${i}`,
+                  title: typeof item === "string" ? undefined : item.title,
+                  text: rich(typeof item === "string" ? item : item.body ?? item.text),
+                }))}
+              />
+            </div>
           ) : null}
           {section.paragraphs?.length
             ? section.paragraphs.map((p, i) => <p key={`${section.id}-p-${i}`}>{rich(p)}</p>)
