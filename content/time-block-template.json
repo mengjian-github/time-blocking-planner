@@ -21,6 +21,33 @@
       "body": "A template works because every row answers the same questions in the same order. You can scan down the start times to see the shape of the day, then look sideways to understand one block without reading a paragraph of instructions.\n\n**Time range, with a start and an end.** Write both times, such as 10:00–10:45, rather than only “morning” or “45 minutes.” The start tells you when to begin; the end gives you a decision point. If the work is finished early, you can use the remaining space deliberately. If it is not finished, you can see which later block is affected instead of letting the overrun disappear.\n\n**Task or block type.** Name the concrete work in the row, and make fixed commitments and breaks explicit. “Draft project proposal” is easier to start than “project.” “Fixed appointment” and “Break” are useful labels because they tell you not to treat those rows as spare capacity. A break deserves a real row when it has a set place in your day; otherwise, it is often the first thing displaced.\n\n**Time estimate.** The estimate is the amount of time you expect the task to need. It is an input to the plan, not a measurement of how disciplined you are. For fixed appointments and breaks, the length is already set by their start and end. For tasks, estimate before filling the gaps so you can compare what fits with what remains.\n\n**Priority.** Use a simple label such as High, Medium or Low, or write a rank if that is easier for you. Priority matters most when there is not enough room for everything. It tells you which task should get first claim on an open stretch and which one belongs on the unscheduled line. It does not override a fixed appointment.\n\n**Notes for planned vs actual.** Keep one notes space that can hold a short comparison at the end of the day: what you planned, what happened, and why it differed. During the day, write briefly. “Planned 45 min; actual 60 min; revision added” is more useful than a long story, and “not started; urgent call” explains a miss without turning it into a judgement.\n\nUse the same columns on paper, in a notebook or in a spreadsheet. In a spreadsheet, put one block per row and keep the start and end in separate cells if you want them easy to edit. On paper, a wide notes column matters more than decorative shading: it is where the next day’s better estimates come from."
     },
     {
+      "id": "how-to-time-block-your-day",
+      "title": "How to time block your day",
+      "body": "Once the rows make sense, filling a whole day is a five-step walk-through. You can do it on paper — or do your time blocking online in the free [daily time blocking planner](/), which places the blocks for you once the tasks and fixed times are in.",
+      "steps": [
+        {
+          "title": "List the day's tasks with rough minute estimates",
+          "body": "Write down everything you want the day to hold, and give each task a rough estimate in minutes. Honest estimates, not hopeful ones, decide what fits."
+        },
+        {
+          "title": "Mark fixed appointments and breaks first",
+          "body": "Put meetings, appointments and breaks into their exact time ranges before anything flexible. These are the walls the rest of the day fits around."
+        },
+        {
+          "title": "Place flexible tasks into the remaining free blocks",
+          "body": "Give each flexible task a start and an end time inside the gaps the fixed rows leave open, largest or highest-priority task first, so every task gets a whole block it fits in."
+        },
+        {
+          "title": "Leave short buffers between blocks",
+          "body": "Keep a few spare minutes between blocks so one overrun does not push the rest of the day off its times."
+        },
+        {
+          "title": "Review planned vs actual minutes at day's end",
+          "body": "In the notes column, compare what you planned with what actually happened. Tomorrow's estimates come straight from today's actuals."
+        }
+      ]
+    },
+    {
       "id": "copyable-example-day",
       "title": "A copyable example day",
       "body": "This filled example reuses the planner’s demonstration day: a workday from **10:00 to 15:00** with lunch fixed at **12:00–13:00**. The three tasks and their estimates also come from the homepage example. Lunch and the afternoon break are shown as their own rows so you can see that fixed time is part of the template, not a gap between tasks.\n\nCopy the rows in order. The schedule leaves 11:45–12:00 open rather than filling every minute. Keep that space unassigned if you want a transition before lunch, or use it for a small task that genuinely fits.\n\nTo reproduce the three task blocks in the working planner, add **Draft project proposal** with a 45-minute estimate, **Reply to client emails** with a 30-minute estimate, and **Review design mockups** with a 30-minute estimate. Set the workday to 10:00–15:00 and lunch to 12:00–13:00, then choose **Plan my day**. Check the output by reading each result from left to right: task name, start time, end time, and fixed appointment. The morning output to verify is proposal at **10:00–10:45**, emails at **10:45–11:15**, and mockups at **11:15–11:45**, with lunch still fixed at **12:00–13:00**. The input is the task and estimate; the output is the reserved time range. Do not type the resulting times over an estimate field, and do not treat 11:45–12:00 as missing work.\n\nIf you are starting with an existing plan in your browser, remove or adjust entries that do not belong to this demonstration before comparing. Competing tasks can take different slots, so a different timeline is not automatically a broken one. If a task appears outside the working day or collides with lunch, check the workday boundaries and the lunch entry first, then run the plan again.",

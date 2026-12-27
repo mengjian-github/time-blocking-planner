@@ -122,6 +122,11 @@
       "body": "The sheet is drawn by the page that is already open in your browser, not fetched from a server when you press print. After your first visit the planner and its print output run entirely on your device, so you can open it before a flight and print a **printable time blocking template** or a filled plan with the Wi-Fi off. Nothing is uploaded either way: the sheet goes straight from your device to the print dialog or the PDF file. If you would rather keep the whole day on screen, the same [time blocking online](/) planner is one click away."
     },
     {
+      "id": "plan-it-online",
+      "title": "Prefer to plan it online?",
+      "body": "The same blocks this sheet holds can be planned online instead, free and without sign-up, in the [daily time blocking planner](/). Add your tasks and fixed appointments, and the planner arranges the day on a timeline you can print from the same page."
+    },
+    {
       "id": "faq",
       "title": "Printing questions",
       "body": "Short answers to what people ask before they print."
