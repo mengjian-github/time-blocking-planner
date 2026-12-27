@@ -19,7 +19,9 @@ export default function HomePage({ content, config }: { content: any; config: an
   const cta = content.ctas?.[0];
   // Code-drawn visuals for the long reading stretch: each screen below the
   // tool gets something that shows what the text says, keeping its facts.
-  const visuals: Record<string, ReactNode> = {
+  // Prose-heavy sections take their figure beside the copy (Section's
+  // aside), so no screen keeps an empty half.
+  const asides: Record<string, ReactNode> = {
     "try-your-tasks": (
       <figure className="ss-diagram" aria-label="Example adjustment on the planner: moving the budget review later leaves lunch in place">
         <div className="ss-diagram-row">
@@ -46,6 +48,66 @@ export default function HomePage({ content, config }: { content: any; config: an
         <figcaption>Close the tab and the plan is still on your machine the next time you open this page.</figcaption>
       </figure>
     ),
+    "free-versus-paid": (
+      <figure className="ss-diagram" aria-label="What the free planner and the paid sync include, side by side">
+        <div className="ss-diagram-row">
+          <span className="ss-diagram-tile ss-diagram-grow">
+            Free planner
+            <em>Unlimited day plans · offline · no account</em>
+          </span>
+          <span className="ss-diagram-tile ss-diagram-block">
+            Sync add-on
+            <em>Google Calendar sync · saved week · priority help</em>
+          </span>
+        </div>
+        <figcaption>Everything you need to plan one day is free; sync across devices and saved weeks sit behind the paid add-on.</figcaption>
+      </figure>
+    ),
+    "your-data": (
+      <figure className="ss-diagram" aria-label="Your plan never leaves the device: browser storage only, cleared with one button">
+        <div className="ss-diagram-row">
+          <span className="ss-diagram-tile">Type a task</span>
+          <span className="ss-diagram-arrow" aria-hidden="true">→</span>
+          <span className="ss-diagram-tile ss-diagram-block">Saved on this device only</span>
+          <span className="ss-diagram-tile ss-diagram-no">Nothing uploaded</span>
+        </div>
+        <figcaption>Clear the page&rsquo;s storage from your browser settings and the plan is gone for good — nothing was ever sent anywhere.</figcaption>
+      </figure>
+    ),
+  };
+  // Inline anchors for the sections whose copy runs long between figures:
+  // a code-drawn picture of what the planner does, at the point the text says it.
+  const visuals: Record<string, ReactNode> = {
+    "tool-support": (
+      <figure className="ss-diagram" aria-label="One day in the planner: a fixed meeting first, then estimated tasks fitted into the remaining hours, one per block">
+        <div className="ss-diagram-row">
+          <span className="ss-diagram-tile ss-diagram-fixed">
+            Fixed 13:00–14:00
+            <em>Team stand-up, stays put</em>
+          </span>
+          <span className="ss-diagram-arrow" aria-hidden="true">→</span>
+          <span className="ss-diagram-tile ss-diagram-grow">
+            Draft proposal 90&nbsp;min
+            <em>High priority, fits first</em>
+          </span>
+          <span className="ss-diagram-tile ss-diagram-grow">
+            Inbox sweep 45&nbsp;min
+            <em>Medium, fitted after</em>
+          </span>
+        </div>
+        <div className="ss-diagram-row">
+          <span className="ss-diagram-tile ss-diagram-no">
+            Overflow stays visible
+            <em>Anything that cannot fit is never silently dropped</em>
+          </span>
+          <span className="ss-diagram-tile">
+            Drag or keyboard edits
+            <em>Times reflow, fixed blocks keep their hour</em>
+          </span>
+        </div>
+        <figcaption>The fixed block anchors the day; estimated tasks fill the gaps in priority order and everything that does not fit stays on the list.</figcaption>
+      </figure>
+    ),
   };
   return (
     <>
@@ -59,7 +121,7 @@ export default function HomePage({ content, config }: { content: any; config: an
         {updatedLabel ? (
           <p className="ss-updated">Last updated {updatedLabel}</p>
         ) : null}
-        <Sections showOpenGaps sectionVisuals={visuals} sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
+        <Sections showOpenGaps sectionVisuals={visuals} sectionAsides={asides} sections={sections.slice(0, -1)} faq={content.faq} faqSectionId="questions" />
         <Closing
           id="start"
           title={last?.title}
