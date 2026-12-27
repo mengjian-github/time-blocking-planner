@@ -20,6 +20,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-27 · 2026-12-27 00:52 UTC 增长复查：发布保护 production_changed_outside 未出现，正式版 ver_831fef95-e33 live_check passed、releaseControl rolloutStatus immediate_complete，首页 200。三项结转 strat-2026-12-22-960ce153（/what-is-time-blocking/）、strat-20 — why: 写入今日增长复查日志，避免重复提交已完成的三项结转需求 (from dijiang:turn_f068ae3f23964968a494)
 - 2026-12-26 · 2026-12-26 23:36 UTC 增长复查：正式发布与托管正常（正式版 live_check passed，域名 HTTP 200），当前另有新版正在质检，未派发新任务；/what-is-time-blocking、/time-blocking-method 与首页 time blocking online 节均已在正式站核实，strat-2026-12-22-960ce153 / 46065e9d / 91e59ecc 保持  — why: 自动增长复查记录，避免与正在质检的版本和既有队列重复 (from dijiang:turn_adf94a58eb6f4dbaaa0b)
 - 2026-12-26 · 2026-12-26 22:42 UTC 增长复查：发布保护未出现，线上 ver_831fef95-e33 检查通过；三项结转均在线不重复提交。ver_7e55e517-970 平台自动 selling_mode 刷新因定价页 Get Sync 结账链接 QA 失败停止（未覆盖线上），下次复查留意。 — why: 记录发布保护状态与三项结转完成结论，避免下次复查重复提交或对失败的销售刷新盲目重试。 (from dijiang:turn_5bfdeed770354d1483d3)
 - 2026-12-26 · 2026-12-26 20:47 UTC 增长复查：正式站 ver_2e3729c1-1e3 门禁 live_check 通过、首页 HTTP 200，域名生效无托管错误；/what-is-time-blocking 与 /time-blocking-method 均 200，首页含 time blocking online 一节，三项结转 strat-960ce153/46065e9d/91e59ecc 均已上线记 done，不重复提 — why: 每小时复查记录，避免重复建页与重复派发 (from dijiang:turn_a411450038944809a64d)
@@ -47,6 +48,7 @@ _(none yet)_
 - 2026-12-15 · 本站的 Home 首屏草稿已通过源码检查，但尚未经过浏览器渲染实测。 — why: 本轮 render_draft 返回 owner_browser_unavailable:cloud_browser_held；后续构建应优先补做桌面与手机的视觉和交互验收。 (from run_12690521-c75-design)
 
 ## Lessons
+- 2026-12-27 · 2026-12-27 01:12 UTC 增长复查：发布与托管正常（正式版 ver_831fef95-e33 门禁 live_check 通过，正式站首页、/what-is-time-blocking、/time-blocking-method 均 HTTP 200，首页含 time blocking online 一节）。三项结转 strat-2026-12-22-960ce153 / 46065e9d / 91e59ecc 均已上线 — why: 定时发布与增长复查留档，避免重复建页或重复派单 (from dijiang:turn_9bb9eddb03ad4257a7d2)
 - 2026-12-26 · 2026-12-26 22:47 UTC 发布与托管复查：正式站 ver_831fef95-e33 自动上线且 live_check passed，首页、/pricing、/what-is-time-blocking、/time-blocking-method 均 HTTP 200，未出现 production_database_unverified、missing_pin 或发布保护。三项结转 strat-2026-12-22-960 — why: 留存本轮发布复查与候选停止原因，避免盲目重试结账未就绪的候选或重复提交已上线内容。 (from dijiang:turn_7b2484ffae084b0bab78)
 - 2026-12-26 · 2026-12-26 20:52 UTC 增长复查：正式站 ver_2e3729c1-1e3 在线且 live_check passed，未出现发布保护或托管绑定故障；/what-is-time-blocking、/time-blocking-method 与首页 time blocking online 节均在线，三项结转保持 done、不重复提交。当前新版 ver_831fef95-e33 的质检 run_7a634cd7-3b1  — why: 记录本轮发布与增长核对结果，避免重复建页或打断正在运行的质检。 (from dijiang:turn_a4e11834cc9a4192a767)
 - 2026-12-26 · 2026-12-26 20:07 UTC 增长复查日志：发布保护 production_changed_outside / live_source_unconfirmed 未出现，正式站 ver_2e3729c1-1e3 门禁与线上检查通过。三项结转 strat-2026-12-22-960ce153（/what-is-time-blocking）、strat-2026-12-22-46065e9d（首页 time blocking o — why: 自动复查任务要求记录保护状态、通道占用与不重复提交原因；现有跟进名额已满。 (from dijiang:turn_d8ca3b0c1e58417aa152)
