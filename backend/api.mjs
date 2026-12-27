@@ -80,9 +80,9 @@ async function currentUser(request, env) {
 async function activePlan(env, userId) {
   if (!userId) return null;
   const row = await env.DB.prepare(
-    "SELECT tier, current_period_end FROM plans WHERE user_id = ?1 AND status IN ('active','trialing') ORDER BY current_period_end DESC LIMIT 1"
+    "SELECT tier, period_end FROM plans WHERE user_id = ?1 AND status IN ('active','trialing') ORDER BY period_end DESC LIMIT 1"
   ).bind(userId).first();
-  return row && row.current_period_end > nowIso() ? row : null;
+  return row && row.period_end > nowIso() ? row : null;
 }
 
 function signInReady(env) {
@@ -151,15 +151,59 @@ async function priceForKey(env, key, priceKey) {
   return price;
 }
 
+// --- server-side funnel events -------------------------------------------
+// The selling funnel's server-only events are written here, by the checkout
+// route and the payment webhook, never by a browser: POST /api/_site/events
+// refuses these names. Every id is "evs_" + hex, stable per logical event so
+// a replayed webhook inserts nothing new (INSERT OR IGNORE).
+const SERVER_ONLY_EVENTS = [
+  "checkout_started", "checkout_completed", "purchase", "refund", "paid_task",
+  "checkout_error", "checkout_expired", "payment_failed", "trial_task",
+];
+
+async function recordEvent(env, name, props, { path = "", sid = null, idSeed = null } = {}) {
+  if (!env.DB) return;
+  const hex = idSeed
+    ? (await sha256Hex(idSeed)).slice(0, 16)
+    : Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?1,?2,?3,?4,?5,?6)")
+    .bind(`evs_${hex}`, name, String(path).slice(0, 300),
+      props && Object.keys(props).length ? JSON.stringify(props).slice(0, 2000) : null,
+      sid, nowIso()).run();
+}
+
+// The checkout's order_id: the provider checkout's id, digested so no email,
+// session id or buyer reference ever lands in an analytics row.
+async function orderDigest(providerId) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(providerId))));
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+const FUNNEL_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+function funnelFromQuery(q) {
+  const tag = (v) => (v && FUNNEL_TAG.test(v) ? v : undefined);
+  const ref = q.get("sfr");
+  return {
+    ref: ref && /^[0-9a-f]{16}$/.test(ref) ? ref : undefined,
+    offer: tag(q.get("offer")),
+    variant: (q.get("variant") || "").length <= 80 && q.get("variant") ? q.get("variant") : undefined,
+    moment: tag(q.get("moment")),
+    sid: (q.get("sid") || "").slice(0, 64) || undefined,
+  };
+}
+
 async function findWebhookEvent(env, eventId) {
-  return env.DB ? env.DB.prepare("SELECT id FROM webhook_events WHERE id = ?1").bind(eventId).first() : null;
+  return env.DB ? env.DB.prepare("SELECT event_id FROM webhook_events WHERE event_id = ?1").bind(eventId).first() : null;
 }
 
 async function verifyStripeSignature(request, body, secret) {
   const header = request.headers.get("Stripe-Signature") || "";
   const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
   if (!parts.t || !parts.v1) return false;
-  const expected = await crypto.subtle.sign("HMAC", crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }),
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const expected = await crypto.subtle.sign("HMAC", key,
     new TextEncoder().encode(`${parts.t}.${body}`));
   const hex = [...new Uint8Array(expected)].map((b) => b.toString(16).padStart(2, "0")).join("");
   return hex === parts.v1;
@@ -192,6 +236,8 @@ async function route(request, env, ctx, { url, path, method }) {
     let body;
     try { body = await request.json(); } catch { return err(400, "bad_request"); }
     if (!body || typeof body.name !== "string" || !body.name) return err(400, "bad_request");
+    // Server-only funnel events are never accepted from a browser.
+    if (SERVER_ONLY_EVENTS.includes(body.name)) return err(400, "server_only_event");
     if (env.DB) {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?1,?2,?3,?4,?5,?6)")
         .bind(uuid(), body.name.slice(0, 120), String(body.path || "").slice(0, 300),
@@ -346,17 +392,20 @@ async function route(request, env, ctx, { url, path, method }) {
         interval: key.endsWith("annual") ? "year" : "month",
         limits: key.startsWith("sync-plus") ? PLAN_LIMITS["sync-plus"] : PLAN_LIMITS.sync,
       })),
-      current: plan ? { tier: plan.tier, current_period_end: plan.current_period_end } : null,
+      current: plan ? { tier: plan.tier, current_period_end: plan.period_end } : null,
     });
   }
 
-  const startCheckout = async (priceKey) => {
+  const startCheckout = async (priceKey, funnel = {}) => {
     if (!PRICE_KEYS.includes(priceKey)) return { ok: false, response: err(400, "unknown_plan") };
     const key = paymentKey(env);
     if (!key) return { ok: false, response: err(503, "stripe_not_connected") };
+    const probe = request.headers.get("x-shipsite-probe") ? true : undefined;
+    const test = /^(sk|rk)_live_/.test(key) ? undefined : true;
     const price = await priceForKey(env, key, priceKey);
     const user = await currentUser(request, env);
     const origin = siteOrigin(env, request);
+    const sid = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_sid=([A-Za-z0-9_-]{1,64})/)?.[1] || null;
     const session = await stripeRequest(key, "/checkout/sessions", "POST", {
       mode: "subscription",
       "line_items[0][price]": price.id,
@@ -367,9 +416,42 @@ async function route(request, env, ctx, { url, path, method }) {
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
       "metadata[price_key]": priceKey,
       "metadata[user_id]": user?.id || "",
+      ...(funnel.ref ? { "metadata[shipsite_ref]": funnel.ref } : {}),
+      ...(funnel.offer ? { "metadata[shipsite_offer]": funnel.offer } : {}),
+      ...(funnel.variant ? { "metadata[shipsite_variant]": funnel.variant } : {}),
+      ...(funnel.moment ? { "metadata[shipsite_moment]": funnel.moment } : {}),
+      ...(sid ? { "metadata[shipsite_sid]": sid } : {}),
     });
-    if (session.status !== 200 || !session.data.url) return { ok: false, response: err(502, "checkout_failed") };
+    if (session.status !== 200 || !session.data.url) {
+      await recordEvent(env, "checkout_error", {
+        plan_id: priceKey, provider: "stripe", reason: "other", ...(probe ? { probe: 1 } : {}), ...(test ? { test } : {}),
+      }, { path: "/api/pay/checkout" });
+      return { ok: false, response: err(502, "checkout_failed") };
+    }
+    // The checkout started: the server's own funnel row, never a browser post.
+    await recordEvent(env, "checkout_started", {
+      plan_id: priceKey,
+      ...(funnel.offer ? { offer_id: funnel.offer } : {}),
+      ...(funnel.variant ? { variant: funnel.variant } : {}),
+      ...(funnel.moment ? { moment: funnel.moment } : {}),
+      ...(funnel.ref ? { ref: funnel.ref } : {}),
+      order_id: await orderDigest(session.data.id),
+      provider: "stripe",
+      ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+      ...(probe ? { probe: 1 } : {}),
+      ...(test ? { test } : {}),
+    }, { path: "/api/pay/checkout", idSeed: `checkout_started:stripe:${session.data.id}` });
     return { ok: true, url: session.data.url };
+  };
+
+  const funnelFromQuery = (q) => {
+    const plain = (v) => (/^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(v || "") ? v : undefined);
+    return {
+      ref: /^[0-9a-f]{16}$/.test(q.get("sfr") || "") ? q.get("sfr") : undefined,
+      offer: plain(q.get("offer")),
+      variant: q.get("variant") && q.get("variant").length <= 80 && /^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(q.get("variant")) ? q.get("variant") : undefined,
+      moment: plain(q.get("moment")),
+    };
   };
 
   if (path === "/api/pay/checkout" && (method === "POST" || method === "GET")) {
@@ -406,7 +488,7 @@ async function route(request, env, ctx, { url, path, method }) {
         return Response.redirect(start.toString(), 302);
       }
       try {
-        const result = await startCheckout(priceKey);
+        const result = await startCheckout(priceKey, funnelFromQuery(url.searchParams));
         if (result.ok) return Response.redirect(result.url, 302);
         if (!isNav) return result.response;
       } catch (e) {
@@ -419,7 +501,7 @@ async function route(request, env, ctx, { url, path, method }) {
       // A visitor navigation must land on a page, never on raw JSON.
       return Response.redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`, 302);
     }
-    const result = await startCheckout(priceKey);
+    const result = await startCheckout(priceKey, funnelFromQuery(url.searchParams));
     return result.ok ? json({ url: result.url }) : result.response;
   }
 
@@ -467,23 +549,88 @@ async function route(request, env, ctx, { url, path, method }) {
     if (env.DB && event.id) {
       const seen = await findWebhookEvent(env, event.id);
       if (seen) return json({ received: true, duplicate: true });
-      await env.DB.prepare("INSERT INTO webhook_events (id, type, payload, created_at) VALUES (?1,?2,?3,?4)")
+      await env.DB.prepare("INSERT INTO webhook_events (event_id, type, payload, created_at) VALUES (?1,?2,?3,?4)")
         .bind(event.id, event.type || "", raw.slice(0, 20000), nowIso()).run();
     }
     if (env.DB && event.type === "checkout.session.completed") {
       const session = event.data?.object || {};
       const userId = session.metadata?.user_id || session.client_reference_id || null;
+      // Funnel settlement: checkout_completed once per checkout, purchase when
+      // the plan is actually granted, both with the same order_id digest as
+      // checkout_started and both stable under a replayed webhook.
+      const m = session.metadata || {};
+      const orderId = await orderDigest(session.id);
+      const amountUsd = typeof session.amount_total === "number" ? session.amount_total / 100 : null;
+      const funProps = {
+        plan_id: m.price_key || null,
+        offer_id: m.offer || undefined,
+        variant: m.variant || undefined,
+        moment: m.moment || undefined,
+        ref: m.sfr || undefined,
+        order_id: orderId,
+        amount_usd: amountUsd,
+        provider: "stripe",
+        test: session.livemode === false ? true : undefined,
+        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
+      };
+      await recordEvent(env, "checkout_completed", funProps, { path: "/api/pay/webhook", idSeed: `checkout_completed:stripe:${session.id}` });
       const tier = (session.metadata?.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
       const period = (session.metadata?.price_key || "").endsWith("annual") ? "year" : "month";
       const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
+      let granted = false;
       if (userId) {
         await env.DB.prepare(
-          "INSERT INTO plans (id, user_id, tier, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at) VALUES (?1,?2,?3,'active',?4,?5,?6,?7) ON CONFLICT(id) DO NOTHING"
-        ).bind(`${userId}:${session.subscription || session.id}`, userId, tier, session.customer || null,
-          session.subscription || null, end, nowIso()).run();
-        await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE user_id = ?1 AND id != ?2 AND status = 'active'")
-          .bind(userId, `${userId}:${session.subscription || session.id}`).run();
+          "INSERT INTO plans (user_id, tier, status, period_end, source_order_id, updated_at, stripe_subscription_id) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier, status='active', period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at, stripe_subscription_id=excluded.stripe_subscription_id"
+        ).bind(userId, tier, end, orderId, nowIso(), session.subscription || null).run();
+        granted = true;
       }
+      if (granted) await recordEvent(env, "purchase", {
+        plan: tier,
+        amount_usd: amountUsd,
+        provider: "stripe",
+        order_id: funProps.order_id,
+        offer_id: funProps.offer_id,
+        variant: funProps.variant,
+        moment: funProps.moment,
+        ref: funProps.ref,
+        test: session.livemode === false ? true : undefined,
+        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
+      }, { path: "/api/pay/webhook", idSeed: `purchase:stripe:${session.id}` });
+    }
+    if (env.DB && event.type === "charge.refunded") {
+      const ch = event.data?.object || {};
+      let orderId = await orderDigest(ch.payment_intent || ch.charge || ch.id);
+      try {
+        const row = await env.DB.prepare("SELECT payload FROM webhook_events WHERE type='checkout.session.completed' AND payload LIKE ?1 ORDER BY created_at DESC LIMIT 1")
+          .bind(`%${ch.payment_intent}%`).first();
+        const prev = row && typeof row.payload === "string" ? JSON.parse(row.payload) : row?.payload;
+        if (prev && typeof prev.id === "string" && prev.id.startsWith("cs_")) orderId = await orderDigest(prev.id);
+      } catch {}
+      await recordEvent(env, "refund", {
+        amount_usd: typeof ch.amount_refunded === "number" ? ch.amount_refunded / 100 : null,
+        provider: "stripe",
+        order_id: orderId,
+        test: ch.livemode === false ? true : undefined,
+        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
+      }, { path: "/api/pay/webhook", idSeed: `refund:stripe:${ch.id}` });
+    }
+    if (env.DB && event.type === "checkout.session.expired") {
+      const session = event.data?.object || {};
+      await recordEvent(env, "checkout_expired", {
+        provider: "stripe",
+        order_id: await orderDigest(session.id),
+        test: session.livemode === false ? true : undefined,
+        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
+      }, { path: "/api/pay/webhook", idSeed: `checkout_expired:stripe:${session.id}` });
+    }
+    if (env.DB && event.type === "invoice.payment_failed") {
+      const inv = event.data?.object || {};
+      await recordEvent(env, "payment_failed", {
+        reason: "card_declined",
+        provider: "stripe",
+        test: inv.livemode === false ? true : undefined,
+        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
+      }, { path: "/api/pay/webhook", idSeed: `payment_failed:stripe:${inv.id}` });
     }
     if (env.DB && (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated")) {
       const sub = event.data?.object || {};
