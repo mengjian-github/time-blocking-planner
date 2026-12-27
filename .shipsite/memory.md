@@ -20,6 +20,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-27 · 2026-12-27 04:26 UTC 增长复查：发布与域名正常（首页、/what-is-time-blocking、/time-blocking-method 正式站均 HTTP 200，content/home.json 含 time blocking online 一节），未出现 production_database_unverified / missing_pin；三项结转 strat-960ce153/46065e9d/9 — why: 记录每小时发布与托管复查结果，避免重复建页或重复排程 (from dijiang:turn_323e081eaeda44018689)
 - 2026-12-27 · 2026-12-27 00:52 UTC 增长复查：发布保护 production_changed_outside 未出现，正式版 ver_831fef95-e33 live_check passed、releaseControl rolloutStatus immediate_complete，首页 200。三项结转 strat-2026-12-22-960ce153（/what-is-time-blocking/）、strat-20 — why: 写入今日增长复查日志，避免重复提交已完成的三项结转需求 (from dijiang:turn_f068ae3f23964968a494)
 - 2026-12-26 · 2026-12-26 23:36 UTC 增长复查：正式发布与托管正常（正式版 live_check passed，域名 HTTP 200），当前另有新版正在质检，未派发新任务；/what-is-time-blocking、/time-blocking-method 与首页 time blocking online 节均已在正式站核实，strat-2026-12-22-960ce153 / 46065e9d / 91e59ecc 保持  — why: 自动增长复查记录，避免与正在质检的版本和既有队列重复 (from dijiang:turn_adf94a58eb6f4dbaaa0b)
 - 2026-12-26 · 2026-12-26 22:42 UTC 增长复查：发布保护未出现，线上 ver_831fef95-e33 检查通过；三项结转均在线不重复提交。ver_7e55e517-970 平台自动 selling_mode 刷新因定价页 Get Sync 结账链接 QA 失败停止（未覆盖线上），下次复查留意。 — why: 记录发布保护状态与三项结转完成结论，避免下次复查重复提交或对失败的销售刷新盲目重试。 (from dijiang:turn_5bfdeed770354d1483d3)
@@ -39,7 +40,6 @@ _(none yet)_
 - 2026-12-25 · 2026-12-25 14:08 UTC 增长复查：发布与托管已恢复（ver_73841d51-443 已上线）。strat-2026-12-22-960ce153（/what-is-time-blocking）正式站 200 已上线，记 done；strat-2026-12-22-46065e9d（首页 time blocking online 补节）有队列承接（pmq_fce089ea），线上尚未出现，暂不记 done；strat- — why: 按小时复查任务记录真实承接状态，避免重复提交或误标完成 (from dijiang:turn_cdebe06ef8634d06ae69)
 - 2026-12-25 · 2026-12-25 11:39 UTC 增长复查：发布保护已解除，线上为 ver_59d89cab-af1；strat-960ce153（/what-is-time-blocking）已上线收录并记 done。run_4b21f377-c11（checkout_started 统计 + /time-blocking-app 指南页 + f0081d11 内链）正在制作，通道忙，strat-46065e9d（首页 time blocki — why: 避免下一轮增长复查重复提交或误判剩余两项已完成 (from dijiang:turn_49ef6026e89d4800ad82)
 - 2026-12-25 · 2026-12-25 10:09 UTC 增长复查：发布通道已恢复（新版正在自动部署中，无发布保护报错）。strat-2026-12-22-960ce153（/what-is-time-blocking）已上线并收录，记 done；strat-2026-12-22-46065e9d（首页补 time blocking online 一节）线上和最新版源码均未见该节，strat-2026-12-22-91e59ecc（/time-bloc — why: 避免重复派发或误标增长项完成，供下次复查直接衔接。 (from dijiang:turn_d58ae6deb77f40809bd9)
-- 2026-12-25 · 2026-12-25 03:51 UTC 增长日志：发布保护仍生效（线上版本仍为 ver_8d4035ab-125，三条改动仍在排队），预览托管验证连续失败且修复额度已用完（禁止重试与再约检查）。三项已决定增长需求（strat-2026-12-22-960ce153 what is time blocking 新页、strat-2026-12-22-46065e9d 首页补 time blocking online 一节、strat-2 — why: 记录本轮增长复查结果与下一次可行动时间，供后续运行直接衔接。 (from dijiang:turn_fc527ba2cc334ca49a2f)
 
 ## Open issues
 - 2026-12-27 · Live-payments go-live for timeblockingplanner.com (prj_71f03dbc-26e) is blocked: the site is not provisioned in the shared owner-payments-f85d35b0 relay router (POST /probe/prj_71f03dbc-26e → 404; router routes map only  — why: Next run must not re-probe from scratch or attempt any catalog/webhook writes: platform must add the project route + delivery-key pairing in the shared router first; repairs may never edit that shared endpoint. (from run_6335fa56-ceb)

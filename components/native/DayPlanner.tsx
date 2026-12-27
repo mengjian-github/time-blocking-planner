@@ -679,7 +679,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
           </details>
           </div>
           <div className="tbp-example">
-            <button type="button" className="tbp-quiet" data-shipsite-example onClick={loadSample}>
+            <button type="button" className="tbp-quiet" data-shipsite-example data-shipsite-sample onClick={loadSample}>
               {demo ? "Exit sample day" : t.sampleLabel}
             </button>
           </div>

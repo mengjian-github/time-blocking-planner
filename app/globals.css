@@ -166,6 +166,68 @@ body .ss-footer :is(h2,h3) {
   font-size: 0.8125rem;
   color: var(--muted, #435C65);
 }
+/* Fill-in blanks from the template copy: a drawn line to write on, not raw underscores. */
+.ss-blank {
+  display: inline-block;
+  height: 1em;
+  border-bottom: 1.5px solid var(--muted, #435C65);
+  vertical-align: baseline;
+  margin: 0 0.15em;
+}
+/* Feature lists of four or more read in two columns on wide screens. */
+@media (min-width: 720px) {
+  .ss-points-cols .ss-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+}
+/* Small code-drawn diagrams beside the reading copy. */
+.ss-diagram {
+  margin: 1.25rem 0;
+}
+.ss-diagram-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.ss-diagram-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line, #52717A);
+  border-radius: 6px;
+  background: var(--surface, #FFFFFF);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ss-diagram-tile em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--muted, #435C65);
+}
+.ss-diagram-grow { flex: 1 1 8rem; }
+.ss-diagram-block { border-style: dashed; }
+.ss-diagram-fixed { border-color: var(--accent, #084E5C); color: var(--accent, #084E5C); }
+.ss-diagram-no {
+  border-style: dotted;
+  color: var(--muted, #435C65);
+  font-weight: 400;
+}
+.ss-diagram-arrow {
+  align-self: center;
+  color: var(--muted, #435C65);
+  font-size: 0.875rem;
+}
+.ss-diagram figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted, #435C65);
+}
 .tbp-add {
   height: 40px;
   padding: 0 1.1rem;

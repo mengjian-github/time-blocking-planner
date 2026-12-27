@@ -69,7 +69,7 @@ export default function PricingPage({ content, config }: { content: any; config:
   return (
     <>
       <SiteHeader config={config} route={content.route} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="ss-hero ss-lines" aria-labelledby="page-title">
           <div className="ss-hero-head">
             <h1 id="page-title">{content.h1}</h1>
