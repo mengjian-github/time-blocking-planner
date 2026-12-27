@@ -139,6 +139,14 @@ export default function PricingPage({ content, config }: { content: any; config:
         {trust ? (
           <Section id={trust.id} title={trust.title} className="ss-wide">
             <p>{inline(trust.body)}</p>
+            <p>
+              <a className="ss-button" href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage subscription
+              </a>{" "}
+              <span className="ss-smallprint">
+                Change card, switch plan or cancel — signs you in with the same Google account.
+              </span>
+            </p>
           </Section>
         ) : null}
         {faqSection && content.faq?.length ? (

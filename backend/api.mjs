@@ -414,17 +414,37 @@ async function route(request, env, ctx, { url, path, method }) {
     return result.ok ? json({ url: result.url }) : result.response;
   }
 
-  if (path === "/api/pay/portal" && method === "POST") {
+  if (path === "/api/pay/portal" && (method === "POST" || method === "GET")) {
+    const isNavGet = method === "GET" &&
+      ((request.headers.get("Accept") || "").includes("text/html") ||
+        (request.headers.get("Sec-Fetch-Mode") || "") === "navigate");
     const user = await currentUser(request, env);
     const plan = await activePlan(env, user?.id);
-    if (!plan?.stripe_customer_id) return err(401, "auth_required");
+    if (!plan?.stripe_customer_id) {
+      // A browser navigation always lands on a page, never on raw JSON.
+      if (isNavGet) {
+        return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=signin`, 302);
+      }
+      return err(401, "auth_required");
+    }
     const key = paymentKey(env);
-    if (!key) return err(503, "stripe_not_connected");
+    if (!key) {
+      if (isNavGet) {
+        return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=unavailable`, 302);
+      }
+      return err(503, "stripe_not_connected");
+    }
     const portal = await stripeRequest(key, "/billing_portal/sessions", "POST", {
       customer: plan.stripe_customer_id,
       return_url: `${siteOrigin(env, request)}/pricing/`,
     });
-    if (portal.status !== 200 || !portal.data.url) return err(502, "portal_failed");
+    if (portal.status !== 200 || !portal.data.url) {
+      if (isNavGet) {
+        return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=unavailable`, 302);
+      }
+      return err(502, "portal_failed");
+    }
+    if (isNavGet) return Response.redirect(portal.data.url, 302);
     return json({ url: portal.data.url });
   }
 

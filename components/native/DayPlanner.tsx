@@ -58,7 +58,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
   const [fixedStart, setFixedStart] = useState("");
   const [fixedEnd, setFixedEnd] = useState("");
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(true);
   const sampleBackup = useRef<(Persisted & { plan: DayPlan | null; title: string; duration: string; priority: string }) | null>(null);
   const [demo, setDemo] = useState(false);
   const [showResult, setShowResult] = useState(false);
@@ -72,6 +72,8 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const readFailed = useRef(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const printSheetRef = useRef<HTMLDivElement>(null);
+  // The print sheet is an output only once a print action has populated it.
+  const [sheetReady, setSheetReady] = useState(false);
   const printSummaryRef = useRef<HTMLParagraphElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ id: string; startY: number; start: number; duration: number; delta: number } | null>(null);
@@ -476,6 +478,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
+    setSheetReady(true);
     window.print();
   }, [dayStart, dayEnd, t]);
 
@@ -519,6 +522,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
     const foot = document.createElement("footer");
     foot.textContent = t.printFooter;
     sheet.appendChild(foot);
+    setSheetReady(true);
     window.print();
   }, [plan, date, t]);
 
@@ -685,7 +689,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
               {hasPlan && <button type="button" className="tbp-quiet" data-shipsite-export onClick={printPlan}>{t.printPlan}</button>}
             </div>
             <p ref={printSummaryRef} className="tbp-hint tbp-print-summary" role="status" />
-            <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output="" />
+            <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output={sheetReady ? "" : undefined} />
           </div>
           </div>
           {demo && <p className="tbp-hint" data-shipsite-example-credit>{t.sampleCredit}</p>}
@@ -693,7 +697,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
 
         {displayPlan ? (
           <div className="tbp-result" ref={timelineRef}>
-            <div data-tool-output="">
+            <div id="tool-output" data-tool-output="">
               <div className="tbp-clock-head"><h3>{t.timelineLabel}</h3><span>{date}</span></div>
               {axis.compact.length > 0 && <ul className="tbp-compact-list">
                 {axis.compact.map(block => <li key={block.id}>
