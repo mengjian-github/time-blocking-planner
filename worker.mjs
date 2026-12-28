@@ -214,12 +214,24 @@ export default {
       if (event.type === "checkout.session.completed") {
         const session = event.data?.object || {};
         const userId = session.metadata?.user_id || session.client_reference_id || null;
-        const tier = (session.metadata?.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
-        const period = (session.metadata?.price_key || "").endsWith("annual") ? "year" : "month";
+        const m = session.metadata || {};
+        const tier = (m.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
+        const period = (m.price_key || "").endsWith("annual") ? "year" : "month";
         const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
-        if (userId) {
-          await e.DB.prepare("INSERT INTO plans (id, user_id, tier, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at) VALUES (?1,?2,?3,'active',?4,?5,?6,?7) ON CONFLICT(id) DO NOTHING").bind(`${userId}:${session.subscription || session.id}`, userId, tier, session.customer || null, session.subscription || null, end, nowIso).run();
-          await e.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE user_id = ?1 AND id != ?2 AND status = 'active'").bind(userId, `${userId}:${session.subscription || session.id}`).run();
+        const local = await e.DB.prepare("SELECT * FROM orders WHERE provider_session_id = ?1").bind(session.id).first();
+        const amountCents = typeof session.amount_total === "number" ? session.amount_total : null;
+        const verified = !!local
+          && local.status === "pending"
+          && session.payment_status === "paid"
+          && local.price_key === (m.price_key || null)
+          && (local.currency || null) === (session.currency || null)
+          && local.amount_total === amountCents;
+        if (userId && verified) {
+          const marked = await e.DB.prepare("UPDATE orders SET status = 'paid', period_end = ?2, updated_at = ?3 WHERE id = ?1 AND status = 'pending'")
+            .bind(local.id, end, nowIso).run();
+          if (marked.meta?.changes) {
+            await e.DB.prepare("INSERT INTO plans (user_id, tier, status, period_end, source_order_id, stripe_subscription_id, updated_at) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier = excluded.tier, status = 'active', period_end = excluded.period_end, source_order_id = excluded.source_order_id, stripe_subscription_id = excluded.stripe_subscription_id, updated_at = excluded.updated_at").bind(userId, tier, end, local.id, session.subscription || null, nowIso).run();
+          }
         }
       } else if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
         const sub = event.data?.object || {};

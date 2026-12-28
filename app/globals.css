@@ -228,6 +228,14 @@ body .ss-footer :is(h2,h3) {
   font-size: 0.8125rem;
   color: var(--muted, #435C65);
 }
+/* A three-item list that the container lays out in two columns keeps its
+   last item from sitting alone under a half-filled row: it spans the row. */
+@container (min-width: 36rem) {
+  .ss-points[data-columns="3"] > li:last-child:nth-child(3) { grid-column: 1 / -1; }
+}
+@container (min-width: 56rem) {
+  .ss-points[data-columns="3"] > li:last-child:nth-child(3) { grid-column: auto; }
+}
 .tbp-add {
   height: 40px;
   padding: 0 1.1rem;

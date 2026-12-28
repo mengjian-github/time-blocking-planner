@@ -428,6 +428,24 @@ async function route(request, env, ctx, { url, path, method }) {
       }, { path: "/api/pay/checkout" });
       return { ok: false, response: err(502, "checkout_failed") };
     }
+    // Persist the opaque order the webhook later verifies against: this exact
+    // checkout session with its price key, amount and currency, still pending.
+    if (env.DB) {
+      try {
+        await env.DB.prepare(
+          "INSERT INTO orders (id, user_id, provider_session_id, price_key, status, amount_total, currency, buyer_token_hash, created_at, updated_at) VALUES (?1,?2,?3,?4,'pending',?5,?6,?7,?8,?8) ON CONFLICT(provider_session_id) DO NOTHING"
+        ).bind(
+          await orderDigest(session.data.id),
+          user?.id || `guest:${sid || "anon"}`,
+          session.data.id,
+          priceKey,
+          typeof session.data.amount_total === "number" ? session.data.amount_total : null,
+          session.data.currency || null,
+          sid || "",
+          nowIso()
+        ).run();
+      } catch {}
+    }
     // The checkout started: the server's own funnel row, never a browser post.
     await recordEvent(env, "checkout_started", {
       plan_id: priceKey,
@@ -574,15 +592,33 @@ async function route(request, env, ctx, { url, path, method }) {
         site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
       };
       await recordEvent(env, "checkout_completed", funProps, { path: "/api/pay/webhook", idSeed: `checkout_completed:stripe:${session.id}` });
+      // Grant only from a verified local order: paid at Stripe, matching this
+      // exact checkout (tier, currency, amount) and still pending locally — so
+      // duplicates, replays, unpaid or foreign sessions grant nothing.
+      const local = env.DB
+        ? await env.DB.prepare("SELECT * FROM orders WHERE provider_session_id = ?1").bind(session.id).first()
+        : null;
+      const amountCents = typeof session.amount_total === "number" ? session.amount_total : null;
+      const verified = !!local
+        && local.status === "pending"
+        && session.payment_status === "paid"
+        && local.price_key === (m.price_key || null)
+        && (local.currency || null) === (session.currency || null)
+        && local.amount_total === amountCents;
       const tier = (session.metadata?.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
       const period = (session.metadata?.price_key || "").endsWith("annual") ? "year" : "month";
       const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
       let granted = false;
-      if (userId) {
-        await env.DB.prepare(
-          "INSERT INTO plans (user_id, tier, status, period_end, source_order_id, updated_at, stripe_subscription_id) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier, status='active', period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at, stripe_subscription_id=excluded.stripe_subscription_id"
-        ).bind(userId, tier, end, orderId, nowIso(), session.subscription || null).run();
-        granted = true;
+      if (userId && verified) {
+        const marked = await env.DB.prepare(
+          "UPDATE orders SET status = 'paid', period_end = ?2, updated_at = ?3 WHERE id = ?1 AND status = 'pending'"
+        ).bind(orderId, end, nowIso()).run();
+        if (marked.meta?.changes) {
+          await env.DB.prepare(
+            "INSERT INTO plans (user_id, tier, status, period_end, source_order_id, updated_at, stripe_subscription_id) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier, status='active', period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at, stripe_subscription_id=excluded.stripe_subscription_id"
+          ).bind(userId, tier, end, orderId, nowIso(), session.subscription || null).run();
+          granted = true;
+        }
       }
       if (granted) await recordEvent(env, "purchase", {
         plan: tier,
