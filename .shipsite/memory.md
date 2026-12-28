@@ -42,9 +42,9 @@ _(none yet)_
 - 2026-12-25 · 三项 2026-12-22 结转增长需求（strat-2026-12-22-960ce153、strat-2026-12-22-46065e9d、strat-2026-12-22-91e59ecc）已于 2026-12-25 16:33 UTC 全部在正式站核实上线并写入增长日志 done；请勿再重复提交建页。 — why: what-is-time-blocking 与 time-blocking-method 两页正式站均 200，首页 time blocking online 一节已在正式版本 content/home.json 中；此前重复提交 time-blocking-method 建页触发了 add_page_duplicate 拦截。 (from dijiang:turn_d16b99899c35428ca2a0)
 
 ## Open issues
+- 2026-12-28 · 2026-12-28：发布保护复查——构建检查因数据库容量上限失败（12-27 19:44 UTC 起），自动修复多轮未果，无平台承接，线上未被覆盖，发布保护本身未在门禁中出现；按规则不重试、不覆盖线上。三项结转增长内容（what-is-time-blocking、首页 time blocking online、time-blocking-method）此前已核实上线。 — why: 留存当日停滞原因与处理决定，供下次复查续接，避免重复排查或误覆盖线上。 (from dijiang:turn_6fc13d727b244b64b296)
 - 2026-12-27 · 待办修复：基线 ver_ec02b2a4-579 首页 components/native/HomePage.tsx 第 56 行 "<em>Unlimited day plans · offline · no account</em>" 需改为 "<em>All your day plans · offline · no account</em>"，以解除质检 no-unlimited-claims 卡点；该批上线后修复（结账统计等  — why: 修复被暂停时保留精确改法与基线，额度恢复或业主要求继续时可直接执行，不重查重推。 (from dijiang:turn_bc7105dd275644908cd7)
 - 2026-12-27 · 2026-12-27 15:12 UTC：run_ec02b2a4-579（上线后修复批次）质检因首页首页可见文案「Unlimited day plans · offline · no account」（components/native/HomePage.tsx 第 56 行）的绝对化措辞被 route-1:no unlimited claims 拦下；修复额度已用完，本轮不再自动重试。待办：把该句改为不含 Unlimited 的写法 — why: 记录质检卡点与具体改法，供额度恢复后一次改对，避免再绕同一个词多轮重试。 (from dijiang:turn_24eb2aab38d9405b9a99)
-- 2026-12-27 · Live-payments go-live for timeblockingplanner.com (prj_71f03dbc-26e) is blocked: the site is not provisioned in the shared owner-payments-f85d35b0 relay router (POST /probe/prj_71f03dbc-26e → 404; router routes map only  — why: Next run must not re-probe from scratch or attempt any catalog/webhook writes: platform must add the project route + delivery-key pairing in the shared router first; repairs may never edit that shared endpoint. (from run_6335fa56-ceb)
 
 ## Lessons
 - 2026-12-27 · 2026-12-27 11:18 UTC 增长复查：发布与托管正常（最新正式版 ver_892abbb5-9e2 门禁 live_check 通过，09:12 UTC 自动上线，域名 HTTP 200），无 production_database_unverified / missing_pin；三项结转 strat-2026-12-22-960ce153（/what-is-time-blocking 200）、strat-2026-1 — why: 记录每小时发布与托管复查结果，避免重复提交已完成的增长项。 (from dijiang:turn_834ea66fc53a4707a8c7)
