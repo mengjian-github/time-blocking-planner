@@ -2,6 +2,14 @@ import { Closing, Faq, inline, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { rich, type CopyFaq, type CopySection } from "./sections";
 
+// The page's own last-modified date, shown where the visitor reads it.
+function UpdatedLine({ date }: { date?: string }) {
+  const label = date
+    ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : null;
+  return label ? <p className="ss-updated">Last updated {label}</p> : null;
+}
+
 // The step-by-step method guide: the five moves of the time blocking method
 // plus a worked example day. Same family as /what-is-time-blocking/ and the
 // Google Calendar guide — same header, footer, reading column and section
@@ -27,6 +35,7 @@ export default function TimeBlockingMethodPage({ content, config }: { content: a
             <p>{rich(content.heroText)}</p>
           </div>
         </section>
+        <UpdatedLine date={content.dateModified} />
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {(section.body ?? "")
