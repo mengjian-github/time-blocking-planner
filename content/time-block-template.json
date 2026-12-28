@@ -23,7 +23,7 @@
     {
       "id": "how-to-time-block-your-day",
       "title": "How to time block your day",
-      "body": "Once the rows make sense, filling a whole day is a five-step walk-through. You can do it on paper — or do your time blocking online in the free [daily time blocking planner](/), which places the blocks for you once the tasks and fixed times are in.",
+      "body": "Once the rows make sense, filling a whole day is a step-by-step walk-through. You can do it on paper — or do your time blocking online in the free [daily time blocking planner](/), which places the blocks for you once the tasks and fixed times are in.",
       "steps": [
         {
           "title": "List the day's tasks with rough minute estimates",
@@ -40,6 +40,10 @@
         {
           "title": "Leave short buffers between blocks",
           "body": "Keep a few spare minutes between blocks so one overrun does not push the rest of the day off its times."
+        },
+        {
+          "title": "Keep overflow visibly unscheduled",
+          "text": "When a task does not fit a whole block, leave it on the visible Unscheduled line with its estimate and priority instead of squeezing it into lunch or letting it swallow the next block. What does not fit stays in sight, so you decide it on purpose — move it to another day, trim the scope, or rethink an estimate."
         },
         {
           "title": "Review planned vs actual minutes at day's end",
@@ -98,7 +102,7 @@
     {
       "id": "adapt-around-fixed-appointments",
       "title": "Adapt the template around fixed appointments",
-      "body": "Treat fixed appointments as walls. Write appointments, required meetings, fixed breaks and other commitments you cannot move into their exact time ranges before placing flexible work. Give each one its own row. Then look at the stretches between them: those gaps, not the full span of your workday, are what your tasks have to fit into.\n\nNext, list candidate tasks with honest time estimates and priorities. Work through them in priority order. For each task, look for an open gap that can hold its whole estimate between a start and an end. A 45-minute task does not fit into a 15-minute gap just because 15 minutes is technically available. Leave small margins where transitions or overruns are likely, and keep lunch or another fixed break from being absorbed by an optimistic estimate.\n\nSuppose your fixed commitments are a 10:30–11:00 call and lunch at 12:00–13:00, with a 10:00 start to the workday. The usable morning stretches are 10:00–10:30 and 11:00–12:00. A 45-minute proposal draft cannot fit in the first stretch, but it can fit in the second. A 20-minute email batch can fit before the call. If you put proposal first and try to place it at 10:00, you create an overlap; the fixed call is telling you to choose a different gap or a shorter piece of work, not to move the call.\n\nWhen a task does not fit in any remaining whole gap, write it on the visible **Unscheduled today** line. Include its estimate and priority so the line remains a decision queue rather than a graveyard. Do not silently drop it, and do not hide the overflow by extending every block into the next one. Later, you can choose a different day, renegotiate scope, or change an estimate based on what you know—but make that a decision, not an arithmetic accident.\n\nYou can edit the paper plan directly with a single line through a moved block and its new time written beside it. Avoid rewriting the whole table after every interruption. At a natural pause, update only the affected rows and confirm that the new times still stop before the next fixed commitment."
+      "body": "Treat fixed appointments as walls. Write appointments, required meetings, fixed breaks and other commitments you cannot move into their exact time ranges before placing flexible work. Give each one its own row. Then look at the stretches between them: those gaps, not the full span of your workday, are what your tasks have to fit into.\n\nNext, list candidate tasks with honest time estimates and priorities. Work through them in priority order. For each task, look for an open gap that can hold its whole estimate between a start and an end. A 45-minute task does not fit into a 15-minute gap just because 15 minutes is technically available. Leave small margins where transitions or overruns are likely, and keep lunch or another fixed break from being absorbed by an optimistic estimate.\n\nSuppose your fixed commitments are a 10:30–11:00 call and lunch at 12:00–13:00, with a 10:00 start to the workday. The usable morning stretches are 10:00–10:30 and 11:00–12:00. A 45-minute proposal draft cannot fit in the first stretch, but it can fit in the second. A 20-minute email batch can fit before the call. If you put proposal first and try to place it at 10:00, you create an overlap; the fixed call is telling you to choose a different gap or a shorter piece of work, not to move the call.\n\nWhen a task does not fit in any remaining whole gap, write it on the visible **Unscheduled today** line. Include its estimate and priority so the line remains a decision queue rather than a graveyard. Do not silently drop it, and do not hide the overflow by extending every block into the next one. Later, you can choose a different day, renegotiate scope, or change an estimate based on what you know—but make that a decision, not an arithmetic accident.\n\nYou can edit the paper plan directly with a single line through a moved block and its new time written beside it. Avoid rewriting the whole table after every interruption. At a natural pause, update only the affected rows and confirm that the new times still stop before the next fixed commitment. When the plan is settled, [how to time block in Google Calendar](/google-calendar-time-blocking/) walks through moving the same rows across as calendar events, one event per block."
     },
     {
       "id": "planned-vs-actual-review",
@@ -109,6 +113,20 @@
       "id": "paper-or-planner",
       "title": "Choose paper, PDF or the planner",
       "body": "If you want to write by hand or pin the day beside your keyboard, use the free [printable template](/printable-template/). It provides the blank template for printing or saving as a PDF, so you can fill the rows with your own times, priorities and notes. Print a fresh page for each day you want on paper, or copy its structure into a notebook.\n\nIf you would rather enter estimates and fixed blocks and have the schedule arranged around them, use the free planner on the [homepage](/). It fits tasks around fixed blocks automatically, keeps appointments and breaks in place, and shows tasks that do not fit instead of hiding them. You can still inspect and adjust the resulting blocks, and you do not need to create an account to use it.\n\nBoth options are free to use. Choose paper when the physical act of writing and crossing off helps you start; choose the planner when moving tasks around fixed commitments by hand is the part slowing you down. Whichever you use, keep the same discipline: real start and end times, fixed rows written first, estimates on flexible work, and an honest place for what does not fit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should time blocks be?",
+      "answer": "Start at 45 to 90 minutes for focused work and 15 to 30 minutes for email, admin or errands, then adjust: short tasks fragment into half-hour rows, deep work needs longer runs. Write the length you honestly estimate, not the length you wish the task took, and keep a couple of half-hour gaps free so a block can stretch without moving the whole day."
+    },
+    {
+      "question": "What do I do when a task overruns its block?",
+      "answer": "Finish the thought if you are a few minutes over, then update that row's end time and push the affected rows down together, checking each against the next fixed commitment. Anything that no longer fits stays visibly unscheduled rather than being squeezed in — that is what tells you, at a glance, what has to wait until tomorrow."
+    },
+    {
+      "question": "Does this template cost anything or need an account?",
+      "answer": "No. The template on this page is free to use, the [daily time blocking planner](/) works offline in your browser with no sign-up, and the [printable template](/printable-template/) is free to print as well."
     }
   ]
 }
