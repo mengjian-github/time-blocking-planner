@@ -92,7 +92,7 @@ export default function GoogleCalendarTimeBlockingPage({ content, config }: { co
           <Closing
             id="next"
             title="Next"
-            line="Plan the day in the planner first, then copy the blocks across."
+            line="Take today's five tasks into the planner and build the calendar above beside it."
             action={
               <a className="ss-primary" href={cta.href}>
                 {cta.label}
