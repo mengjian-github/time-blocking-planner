@@ -2,6 +2,14 @@ import { Closing, Faq, Points, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { rich, type CopyFaq, type CopySection } from "./sections";
 
+// The page's own last-modified date, shown where the visitor reads it.
+function UpdatedLine({ date }: { date?: string }) {
+  const label = date
+    ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : null;
+  return label ? <p className="ss-updated">Last updated {label}</p> : null;
+}
+
 // The how-to guide for planning a day on the planner: read beside the homepage
 // tool it walks through. Same family as /what-is-time-blocking/ and
 // /time-blocking-method/ — same header, footer, reading column and section
@@ -34,6 +42,7 @@ export default function TimeBlockPlannerPage({ content, config }: { content: any
             ) : null}
           </div>
         </section>
+        <UpdatedLine date={content.dateModified} />
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {(section.body ?? "")

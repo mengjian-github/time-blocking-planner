@@ -45,6 +45,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-29 · 2026-12-29 04:12 UTC 复查：发布保护 production_changed_outside / live_source_unconfirmed 未出现，最近正式发布已于 2026-12-29 03:57 UTC 完成（ver_4d008403-a11，smoke pass），通道无运行中任务；三项结转 strat-2026-12-22-960ce153（/what-is-time-blocking）、strat-20 — why: 续写发布复查与增长记录，避免后续跟进重复提交已上线内容 (from dijiang:turn_12508a08d93a46e38196)
 - 2026-12-29 · 2026-12-29 03:09 UTC 发布复查：最近一次正式发布已于 12-28 20:37 UTC 完成，正式版 ver_3efa529e-bd6 在线，首页与 /what-is-time-blocking、/time-blocking-method 均 HTTP 200，首页含 time blocking online 一节；域名生效可访问，无 production_database_unverified / missing_p — why: 续写发布与增长复查记录，避免后续重复排查或重复提交已上线内容 (from dijiang:turn_57a220014863439db9aa)
 - 2026-12-29 · 2026-12-29 02:34 UTC 复查：数据库容量导致的构建阻塞早已解除，最新正式发布 2026-12-28 20:37 UTC 完成（ver_3efa529e-bd6，smoke pass）；三项结转（/what-is-time-blocking、/time-blocking-method、首页 time blocking online 节）正式站核实在线，保持 done，不再重提。 — why: 避免后续跟进重复排查已解除的发布阻塞或重复提交已上线内容 (from dijiang:turn_7fd8c4c6da0d4286998c)
 - 2026-12-29 · 2026-12-29 02:19 UTC 发布复查：正式发布与托管绑定正常（最近一次发布 run_4b17f74c-0e7 于 2026-12-28 20:37 UTC 完成，线上 ver_3efa529e-bd6，首页 HTTP 200，verify_launch 域名 live），未出现 production_database_unverified / missing_pin 或发布保护；当前无运行中任务，未重试、未覆盖线上、未派发 — why: 续写发布复查记录，避免后续重复排查已恢复的发布通道或重复提交已上线内容 (from dijiang:turn_44d3b8a72bd848aeaad0)
@@ -62,4 +63,3 @@ _(none yet)_
 - 2026-12-26 · 2026-12-26 18:37 UTC 增长复查：发布与域名正常（ver_2e3729c1-1e3 在线，live_check passed，首页及 /what-is-time-blocking、/time-blocking-method 均 200，首页含 time blocking online 节）。三项结转 strat-960ce153/46065e9d/91e59ecc 均已上线记 done，不重复提交。run_56b585 — why: 留存发布复查与三项结转完成结论，避免重复建页或重复预约已满的定时复查。 (from dijiang:turn_01f9930561384c13a5cf)
 - 2026-12-26 · 2026-12-26 17:47 UTC 增长复查：正式站发布与托管正常（ver_2e3729c1-1e3 在线，首页与两篇指南均 HTTP 200），无 production_database_unverified / missing_pin。最新一次候选版本 ver_56b58503-9e4 质检未过并停止自动重修（定价页 Get Sync 等结账链接指向 /api/pay/checkout 返回 price_not_found）， — why: 每小时发布与托管复查日志；避免重复建页或在公开销售关闭期间改动结账。 (from dijiang:turn_a4f9a6a052794bff83e9)
 - 2026-12-26 · 2026-12-26 12:43 UTC 每小时复查：正式站与域名正常（首页及 /what-is-time-blocking、/time-blocking-method 均 200，09:58 UTC 发布成功）。三项 12-22 结转需求早已全部上线并记 done，无需再核对或提交。当前无在跑任务；run_4edc24b3-2bc（strat-2026-12-26-74a6f2df）与 run_8f186c85-d15（strat-2 — why: 避免后续每小时复查重复提交已上线页面或重试因规划范围暂停的新页 (from dijiang:turn_8743560247964c0cb24e)
-- 2026-12-26 · 2026-12-26 13:50 UTC 增长复查：发布保护已解除（线上 ver_5af45d9e-52f，自动发布检查通过）。strat-2026-12-22-960ce153、strat-2026-12-22-46065e9d、strat-2026-12-22-91e59ecc 三项此前已全部上线核实并记 done，本轮不重复提交。周模板新页（strat-2026-12-26-74a6f2df、strat-2026-12-26-771c0766）按站长暂停意见不再重试，等站长确认功能范围后完整规划；其排队的重复启动已撤回。

@@ -159,6 +159,11 @@ body .ss-footer :is(h2,h3) {
 .ss-skip-link:focus {
   left: 0.5rem;
 }
+/* Same one-token rhythm as .ss-section + .ss-section in frame.css: the hero's
+   own bottom padding already supplies the section gap, so the first section
+   after it does not stack a second one on top. */
+main > .ss-hero:not(.ss-band) ~ .ss-section:not(.ss-band, .ss-closing):first-of-type { padding-block-start: 0; }
+
 .ss-updated {
   margin: 0 auto;
   max-width: var(--content-width, 72rem);
