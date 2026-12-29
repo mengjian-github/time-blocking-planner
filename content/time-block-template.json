@@ -22,34 +22,8 @@
     },
     {
       "id": "how-to-time-block-your-day",
-      "title": "How to time block your day",
-      "body": "Once the rows make sense, filling a whole day is a step-by-step walk-through. You can do it on paper — or do your time blocking online in the free [daily time blocking planner](/), which places the blocks for you once the tasks and fixed times are in.",
-      "steps": [
-        {
-          "title": "List the day's tasks with rough minute estimates",
-          "body": "Write down everything you want the day to hold, and give each task a rough estimate in minutes. Honest estimates, not hopeful ones, decide what fits."
-        },
-        {
-          "title": "Mark fixed appointments and breaks first",
-          "body": "Put meetings, appointments and breaks into their exact time ranges before anything flexible. These are the walls the rest of the day fits around."
-        },
-        {
-          "title": "Place flexible tasks into the remaining free blocks",
-          "body": "Give each flexible task a start and an end time inside the gaps the fixed rows leave open, largest or highest-priority task first, so every task gets a whole block it fits in."
-        },
-        {
-          "title": "Leave short buffers between blocks",
-          "body": "Keep a few spare minutes between blocks so one overrun does not push the rest of the day off its times."
-        },
-        {
-          "title": "Keep overflow visibly unscheduled",
-          "text": "When a task does not fit a whole block, leave it on the visible Unscheduled line with its estimate and priority instead of squeezing it into lunch or letting it swallow the next block. What does not fit stays in sight, so you decide it on purpose — move it to another day, trim the scope, or rethink an estimate."
-        },
-        {
-          "title": "Review planned vs actual minutes at day's end",
-          "body": "In the notes column, compare what you planned with what actually happened. Tomorrow's estimates come straight from today's actuals."
-        }
-      ]
+      "title": "How to time block: step by step",
+      "body": "Once the rows make sense, filling a whole day is a step-by-step walk-through. You can draw it on paper — or try a sample day in the free [time blocking planner](/) on the homepage, which places the blocks for you once your tasks and fixed times are in. If the practice itself is new to you, start with [what time blocking is](/what-is-time-blocking/), then come back to this table.\n\n- **List your tasks and estimate each.** Write down everything you want the day to hold, and give each task a rough estimate in minutes. Honest estimates, not hopeful ones, decide what fits.\n- **Block fixed appointments and breaks first.** Put meetings, appointments and breaks into their exact time ranges before anything flexible. These are the walls the rest of the day fits around.\n- **Place high-priority tasks in your best focus hours.** Give each flexible task a start and an end time inside the gaps the fixed rows leave open, hardest or highest-priority task in the stretch where you focus best, so every task gets a whole block it fits in.\n- **Leave buffer space between blocks.** Keep a few spare minutes between blocks so one overrun does not push the rest of the day off its times.\n- **Review at day's end what got done versus planned.** In the notes column, compare what you planned with what actually happened. Tomorrow's estimates come straight from today's actuals.\n\nWhen a task does not fit a whole block, leave it on the visible Unscheduled line with its estimate and priority instead of squeezing it into lunch or letting it swallow the next block. What does not fit stays in sight, so you decide it on purpose — move it to another day, trim the scope, or rethink an estimate.\n\nTo follow the steps without drawing, try a sample day with the [homepage planner](/) and read how each estimate becomes a reserved time range; to fill the rows by hand, copy them onto the [printable template](/printable-template/)."
     },
     {
       "id": "copyable-example-day",
@@ -97,7 +71,7 @@
     {
       "id": "blank-template-rows",
       "title": "Blank rows you can copy now",
-      "body": "Copy this header once, then copy as many blank rows as your day needs. On paper, draw five columns: Time, Block or task and type, Estimate, Priority, and Planned vs actual notes. If the last heading is too wide, label the column simply **Notes** and use it for the comparison.\n\nOne blank row looks like this — copy it once per block of your day:\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\nAdd one final line below the table:\n\n**Unscheduled today:** task ____________________ | estimate ____ | priority ____ | next step ____________________\n\nIn a spreadsheet, use one row for each line and put the five labels in the first row as headers. Keep Time as written text such as 13:00–14:00 for a simple printable table, or use separate Start and End columns when you prefer editing times independently. A paper notebook works best with a full page turned sideways so the notes do not become a narrow margin. Do not pre-fill estimates with the example’s numbers; each estimate belongs to your own task.\n\nWhen you copy the template, begin with more blank rows than you expect to use. Unused rows are not wasted space, and you do not have to fill the last line. A table that ends early is a more honest plan than one padded with vague tasks."
+      "body": "Copy this header once, then copy as many blank rows as your day needs. On paper, draw the five columns described in the first section, in the same order. If the last heading is too wide, label the column simply **Notes** and use it for the comparison.\n\nOne blank row looks like this — copy it once per block of your day:\n\n**Time:** ____–____ | **Block or task and type:** ____________________ | **Estimate:** ____ | **Priority:** ____ | **Planned vs actual notes:** ____________________\n\nAdd one final line below the table:\n\n**Unscheduled today:** task ____________________ | estimate ____ | priority ____ | next step ____________________\n\nIn a spreadsheet, use one row for each line and put the five labels in the first row as headers. Keep Time as written text such as 13:00–14:00 for a simple printable table, or use separate Start and End columns when you prefer editing times independently. A paper notebook works best with a full page turned sideways so the notes do not become a narrow margin. Do not pre-fill estimates with the example’s numbers; each estimate belongs to your own task.\n\nWhen you copy the template, begin with more blank rows than you expect to use. Unused rows are not wasted space, and you do not have to fill the last line. A table that ends early is a more honest plan than one padded with vague tasks."
     },
     {
       "id": "adapt-around-fixed-appointments",
@@ -123,6 +97,10 @@
     {
       "question": "What do I do when a task overruns its block?",
       "answer": "Finish the thought if you are a few minutes over, then update that row's end time and push the affected rows down together, checking each against the next fixed commitment. Anything that no longer fits stays visibly unscheduled rather than being squeezed in — that is what tells you, at a glance, what has to wait until tomorrow."
+    },
+    {
+      "question": "How do I start time blocking my day?",
+      "answer": "List your tasks and give each an estimate in minutes, then write fixed appointments and breaks into their exact time ranges before anything flexible. Place your highest-priority tasks in your best focus hours, leave a few buffer minutes between blocks, and at day's end compare planned with actual in the notes column. The [step-by-step section](#how-to-time-block-your-day) above walks through it, and the [homepage planner](/) can place the blocks for you from a sample day."
     },
     {
       "question": "Does this template cost anything or need an account?",
