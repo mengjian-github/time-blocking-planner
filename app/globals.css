@@ -602,7 +602,7 @@ body .ss-hero-head h1,body .ss-page-head h1 { font-weight:780; line-height:1.07;
 body .ss-hero-tool { grid-column:feature; margin-inline:auto; width:100%; min-width:0 }
 body .ss-hero-intro { grid-column:feature; margin:0 auto; text-align:center; width:min(100%,65ch); color:var(--text-muted) }
 body .ss-hero-intro p { margin:0 auto; text-wrap:pretty; font-size:1.06rem; line-height:1.6 }
-body .ss-section.ss-lines { padding-block:clamp(36px,5vw,72px) }
+body .ss-section.ss-lines { padding-block:var(--ss-section) }
 body .ss-section.ss-lines>.ss-container { margin-inline:auto; width:100%; min-width:0 }
 body .ss-section .ss-head { gap:12px }
 body .ss-section h2,body .ss-closing h2 { font-weight:730; font-size:clamp(1.5rem,2.8vw,2.25rem); line-height:1.17; letter-spacing:-.035em; text-wrap:balance }
