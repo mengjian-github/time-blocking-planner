@@ -206,38 +206,27 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     // The site's own API answers before the assets layer; API responses are
     // never slash-redirected and never cached.
-    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: "prj_71f03dbc-26e" });
-    if (shipsiteAuthResponse) return shipsiteAuthResponse;
+    const authUrl = new URL(request.url);
+    const requestPath = authUrl.pathname.replace(/\/+$/, "");
+    let authRequest = request;
+    if (requestPath === "/api/auth/signout" && request.method === "POST") {
+      authUrl.pathname = "/api/auth/logout";
+      authRequest = new Request(authUrl,{method:"POST",headers:request.headers});
+    }
+    const shipsiteAuthResponse = await handleShipsiteAuth(authRequest, env, {
+      projectId: "prj_71f03dbc-26e",
+      resolveUserSub: identity => identity.sub,
+      onUser: async (identity, e) => (await import("./backend/api.mjs")).rememberUser(identity,e),
+    });
+    if (shipsiteAuthResponse) {
+      if (["/api/auth/me","/api/auth/signout","/api/auth/logout","/api/auth/google/callback"].includes(requestPath))
+        return (await import("./backend/api.mjs")).accountView(request,env,shipsiteAuthResponse);
+      return shipsiteAuthResponse;
+    }
     const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_71f03dbc-26e", fulfill: async (event, e) => {
       if (!e.DB) return false;
-      const nowIso = new Date().toISOString();
-      if (event.type === "checkout.session.completed") {
-        const session = event.data?.object || {};
-        const userId = session.metadata?.user_id || session.client_reference_id || null;
-        const m = session.metadata || {};
-        const tier = (m.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
-        const period = (m.price_key || "").endsWith("annual") ? "year" : "month";
-        const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
-        const local = await e.DB.prepare("SELECT * FROM orders WHERE provider_session_id = ?1").bind(session.id).first();
-        const amountCents = typeof session.amount_total === "number" ? session.amount_total : null;
-        const verified = !!local
-          && local.status === "pending"
-          && session.payment_status === "paid"
-          && local.price_key === (m.price_key || null)
-          && (local.currency || null) === (session.currency || null)
-          && local.amount_total === amountCents;
-        if (userId && verified) {
-          const marked = await e.DB.prepare("UPDATE orders SET status = 'paid', period_end = ?2, updated_at = ?3 WHERE id = ?1 AND status = 'pending'")
-            .bind(local.id, end, nowIso).run();
-          if (marked.meta?.changes) {
-            await e.DB.prepare("INSERT INTO plans (user_id, tier, status, period_end, source_order_id, stripe_subscription_id, updated_at) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier = excluded.tier, status = 'active', period_end = excluded.period_end, source_order_id = excluded.source_order_id, stripe_subscription_id = excluded.stripe_subscription_id, updated_at = excluded.updated_at").bind(userId, tier, end, local.id, session.subscription || null, nowIso).run();
-          }
-        }
-      } else if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
-        const sub = event.data?.object || {};
-        await e.DB.prepare("UPDATE plans SET status = ?2 WHERE stripe_subscription_id = ?1").bind(sub.id, event.type === "customer.subscription.deleted" ? "cancelled" : sub.status || "active").run();
-      }
-      return true;
+      const { settlePayment } = await import("./backend/api.mjs");
+      return await settlePayment(event,e);
     } });
     if (shipsiteRelayResponse) return shipsiteRelayResponse;
 

@@ -1,3 +1,4 @@
+import { unifiedBrokerConfig } from "../lib/shipsite-auth.mjs";
 // Time Blocking Planner — Worker API.
 // Implements the approved backend contract: contact, site events, auth,
 // payments and encrypted sync. Secrets follow the environment: the preview
@@ -67,26 +68,98 @@ function rateLimitResponse(retryAfter) {
 }
 
 // --- sessions ------------------------------------------------------------
-async function currentUser(request, env) {
-  const token = cookieValue(request, SESSION_COOKIE);
-  if (!token || !env.DB) return null;
-  const tokenHash = await sha256Hex(token);
+function authTokens(request, name) {
+  return (request.headers.get("cookie") || "").split(";").flatMap(piece => {
+    const pos = piece.indexOf("=");
+    return pos > 0 && piece.slice(0,pos).trim() === name ? [piece.slice(pos+1).trim()] : [];
+  });
+}
+async function accountForSubject(env, sub, email, enroll) {
+  if (!sub || !email || sub.length > 255 || email.length > 300) return null;
+  const account = () => env.DB.prepare(
+    "SELECT id,email,google_sub FROM users WHERE google_sub=?"
+  ).bind(sub).first();
+  let row = await account();
+  if (!row && enroll) {
+    const id = await sha256Hex("google:" + sub);
+    await env.DB.prepare("INSERT INTO users(id,email,google_sub,created_at) VALUES(?,?,?,?) ON CONFLICT(google_sub) DO NOTHING")
+      .bind(id,email,sub,nowIso()).run();
+    row = await account();
+  }
+  // A matching email or session id never transfers an existing user's data.
+  return row?.id && row.google_sub === sub && row.email.toLowerCase() === email.toLowerCase() ? row : null;
+}
+export async function rememberUser(identity, env) {
+  if (identity?.sub === identity?.userSub) await accountForSubject(env,identity.sub,identity.email,true);
+}
+async function currentUser(request, env, enroll = false) {
+  if (!env.DB) return null;
+  const native = authTokens(request,SESSION_COOKIE);
+  const bridge = authTokens(request,"shipsite_session");
+  if (bridge.length + native.length !== 1) return null;
+  if (bridge.length) {
+    if (!unifiedBrokerConfig(env) || !/^[A-Za-z0-9_-]{16,128}$/.test(bridge[0])) return null;
+    const sessions = await env.DB.prepare(
+      "SELECT user_sub,user_email,expires_at FROM shipsite_sessions WHERE token_hash=? LIMIT 2"
+    ).bind(await sha256Hex(bridge[0])).all();
+    const session = sessions.results?.[0];
+    if (sessions.results?.length !== 1 || !session?.user_sub || !session.user_email ||
+        !(Date.parse(session.expires_at)>Date.now())) return null;
+    const identities = await env.DB.prepare(
+      "SELECT sub,user_sub,email FROM shipsite_auth_identities WHERE user_sub=? LIMIT 2"
+    ).bind(session.user_sub).all();
+    const identity = identities.results?.[0];
+    if (identities.results?.length !== 1 || identity?.sub !== session.user_sub ||
+        identity.email?.toLowerCase() !== session.user_email.toLowerCase()) return null;
+    return accountForSubject(env,identity.sub,identity.email,enroll);
+  }
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(native[0])) return null;
+  const tokenHash = await sha256Hex(native[0]);
   const row = await env.DB.prepare(
     "SELECT u.id, u.email, u.google_sub FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2"
   ).bind(tokenHash, nowIso()).first();
   return row ? { id: row.id, email: row.email, google_sub: row.google_sub } : null;
 }
 
+export async function accountView(request,env,response) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, "");
+  try {
+    if (path === "/api/auth/me") {
+      const broker = authTokens(request,"shipsite_session").length;
+      if (broker && response.status !== 200) return response;
+      const user = await currentUser(request,env);
+      if (!user) return err(401,"signed_out",{signedIn:false});
+      const data = broker ? await response.json() : {signedIn:true,user:{email:user.email}};
+      if (!data?.signedIn || data.user?.email?.toLowerCase() !== user.email.toLowerCase())
+        return err(401,"signed_out",{signedIn:false});
+      const plan = await activePlan(env,user.id);
+      return json({...data,plan:plan?.tier || "free",subscription:!!plan});
+    }
+    if (path === "/api/auth/logout" || path === "/api/auth/signout" ||
+        (path === "/api/auth/google/callback" && response.status === 302 &&
+         (response.headers.get("set-cookie") || "").includes("shipsite_session="))) {
+      const vals = authTokens(request,SESSION_COOKIE);
+      if (vals.length > 4) return err(400,"ambiguous_session");
+      for (const t of vals) if (t && env.DB)
+        await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha256Hex(t)).run();
+      const headers = new Headers(response.headers);
+      headers.append("Set-Cookie", SESSION_COOKIE+"=; Path=/; Secure; SameSite=Lax; HttpOnly; Max-Age=0");
+      return new Response(response.body,{headers,status:response.status});
+    }
+    return response;
+  } catch { return err(503,"session_unavailable"); }
+}
+
 async function activePlan(env, userId) {
   if (!userId) return null;
   const row = await env.DB.prepare(
-    "SELECT tier, period_end FROM plans WHERE user_id = ?1 AND status IN ('active','trialing') ORDER BY period_end DESC LIMIT 1"
+    "SELECT tier, period_end,source_order_id FROM plans WHERE user_id = ?1 AND status IN ('active','trialing') ORDER BY period_end DESC LIMIT 1"
   ).bind(userId).first();
   return row && row.period_end > nowIso() ? row : null;
 }
 
 function signInReady(env) {
-  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  return Boolean(unifiedBrokerConfig(env) || (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET));
 }
 
 function paymentKey(env) {
@@ -111,43 +184,20 @@ const PRICE_SPECS = {
 };
 
 async function priceForKey(env, key, priceKey) {
-  const projectId = env.SHIPSITE_PROJECT_ID || "";
-  const query = `active:'true' AND metadata['shipsite_project_id':'${projectId}'] AND metadata['shipsite_tier_id':'${priceKey}']`;
-  const { data } = await stripeRequest(key, `/prices/search?query=${encodeURIComponent(query)}&limit=1`);
-  let price = data?.data?.[0];
-  if (!price) {
-    // The search index can lag behind metadata writes; fall back to listing.
-    const listed = await stripeRequest(key, "/prices?active=true&limit=100");
-    price = (listed?.data?.data || []).find(
-      (p) => p?.metadata?.shipsite_project_id === projectId && p?.metadata?.shipsite_tier_id === priceKey
-    );
-  }
-  if (!price) {
-    // No active price exists yet for this tier: create the product and the
-    // recurring price so checkout works on test and live keys alike.
-    const spec = PRICE_SPECS[priceKey];
-    if (!spec) throw { status: 400, error: "unknown_plan" };
-    const product = await stripeRequest(key, "/products", "POST", {
-      name: spec.name,
-      "metadata[shipsite_project_id]": projectId,
-      "metadata[shipsite_tier_id]": priceKey,
-    });
-    if (product.status !== 200 || !product.data?.id) throw { status: 502, error: "price_not_found" };
-    const created = await stripeRequest(key, "/prices", "POST", {
-      currency: "usd",
-      unit_amount: String(spec.unit_amount),
-      product: product.data.id,
-      "recurring[interval]": spec.interval,
-      "metadata[shipsite_project_id]": projectId,
-      "metadata[shipsite_tier_id]": priceKey,
-    });
-    if (created.status !== 200 || !created.data?.id) throw { status: 502, error: "price_not_found" };
-    price = created.data;
-  }
-  const expected = priceKey.endsWith("annual") ? "year" : "month";
-  if ((price?.recurring?.interval || "month") !== expected) {
-    throw { status: 400, error: "wrong_interval" };
-  }
+  const id = env.SHIPSITE_PROJECT_ID;
+  const spec = PRICE_SPECS[priceKey];
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  if (!id || !spec || !key || !(live ? /^(sk|rk)_live_/ : /^(sk|rk)_test_/).test(key))
+    throw {status:503,error:"payment_configuration_pending"};
+  const query = "active:'true' AND metadata['shipsite_project_id']:'" + id + "' AND metadata['shipsite_tier_id']:'" + priceKey + "'";
+  const result = await stripeRequest(key, "/prices/search?query=" + encodeURIComponent(query) + "&limit=2");
+  const prices = result.data;
+  const price = prices?.data?.[0];
+  if (result.status !== 200 || prices?.has_more !== false || prices.data?.length !== 1 ||
+      !price?.id || !price.active || price.livemode !== live || price.currency !== "usd" ||
+      price.metadata?.shipsite_project_id !== id || price.metadata?.shipsite_tier_id !== priceKey ||
+      price.unit_amount !== spec.unit_amount || price.recurring?.interval !== spec.interval ||
+      price.recurring.interval_count !== 1) throw {status:503,error:"catalog_not_verified"};
   return price;
 }
 
@@ -199,14 +249,203 @@ async function findWebhookEvent(env, eventId) {
 }
 
 async function verifyStripeSignature(request, body, secret) {
-  const header = request.headers.get("Stripe-Signature") || "";
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
-  if (!parts.t || !parts.v1) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const expected = await crypto.subtle.sign("HMAC", key,
-    new TextEncoder().encode(`${parts.t}.${body}`));
-  const hex = [...new Uint8Array(expected)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return hex === parts.v1;
+  const fields = (request.headers.get("Stripe-Signature") || "").split(",").map(s=>s.trim());
+  const t = fields.find(s=>/^t=[0-9]+$/.test(s))?.slice(2);
+  if (!t || Math.abs(Date.now()/1000 - Number(t)) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {name:"HMAC",hash:"SHA-256"}, false, ["verify"]);
+  for (const signature of fields.filter(s=>/^v1=[a-fA-F0-9]{64}$/.test(s))) {
+    const bytes = Uint8Array.from(signature.slice(3).match(/../g),s=>parseInt(s,16));
+    if (await crypto.subtle.verify("HMAC",key,bytes,new TextEncoder().encode(t + "." + body))) return true;
+  }
+  return false;
+}
+
+// Direct and relay callers authenticate separately. Only the trusted site
+// context selects the database and provider. Never grant from a return URL.
+const stripeId = value => typeof value === "string" ? value : value?.id || null;
+
+// Do not assume a copy of migration 0004 means its ALTER statements ran.
+// Keep the original two-column dedupe table and six-column plans usable.
+// Receipt details are site-local and bounded. No raw provider payloads.
+async function receiptTable(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS sync_delivery_proofs (event_id TEXT PRIMARY KEY,type TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+}
+function recordId(env,event) {
+  return env.DB.prepare("INSERT OR IGNORE INTO webhook_events (event_id,created_at) VALUES (?,?)").bind(event.id,nowIso());
+}
+function eventRow(env, event, payload) {
+  return env.DB.prepare("INSERT OR IGNORE INTO sync_delivery_proofs (event_id,type,payload,created_at) VALUES (?,?,?,?)")
+    .bind(event.id,event.type,JSON.stringify(payload),nowIso());
+}
+
+async function entitlementReceipt(env, field, value) {
+  if (!value || !["pi","subscription","order"].includes(field)) return null;
+  const rows = await env.DB.prepare(
+    "SELECT payload FROM sync_delivery_proofs WHERE type IN ('checkout.session.completed','checkout.session.async_payment_succeeded','invoice.paid') AND CASE WHEN json_valid(payload) THEN json_extract(payload,?) END = ? ORDER BY created_at DESC LIMIT 2"
+  ).bind("$."+field,value).all();
+  const group = rows.results.map(x=>JSON.parse(x.payload));
+  if (!group.length || group.some(x=>x.order!==group[0].order || x.customer!==group[0].customer)) return null;
+  const r = group[0];
+  return r.project === env.SHIPSITE_PROJECT_ID && r.live === (env.SHIPSITE_ENVIRONMENT === "production") ? r : null;
+}
+
+function invoiceIntent(invoice) {
+  const lined = invoice.payments;
+  if (lined == null) return stripeId(invoice.payment_intent);
+  if (lined.has_more || lined.data?.length !== 1) return null;
+  const entry = lined.data[0];
+  if (entry?.status !== "paid" || entry.amount_paid !== invoice.amount_paid || entry.payment?.type !== "payment_intent") return null;
+  const id=stripeId(entry.payment.payment_intent);
+  return !invoice.payment_intent || stripeId(invoice.payment_intent) === id ? id : null;
+}
+
+function paidPeriod(invoice, row, ref, isFirst) {
+  const item = invoice?.lines?.data?.[0];
+  const stop = item?.period?.end;
+  const expected = PRICE_SPECS[row.price_key];
+  if (!invoice?.id || !invoiceIntent(invoice) || !expected || invoice.status !== "paid" || invoice.livemode !== ref.live ||
+      stripeId(invoice.customer) !== ref.customer || !ref.customer ||
+      (stripeId(invoice.subscription) || stripeId(invoice.parent?.subscription_details?.subscription)) !== ref.subscription ||
+      invoice.currency !== row.currency || invoice.amount_paid !== expected.unit_amount ||
+      invoice.billing_reason !== (isFirst ? "subscription_create" : "subscription_cycle") ||
+      invoice.lines?.has_more !== false || invoice.lines.data?.length !== 1 || item?.quantity !== 1 ||
+      (stripeId(item.price) || stripeId(item.pricing?.price_details?.price)) !== ref.price ||
+      !Number.isSafeInteger(stop) || stop <= Date.now()/1000 || stop <= item.period.start) return null;
+  return new Date(stop*1000).toISOString();
+}
+
+async function firstDelivery(env,event,session) {
+  if (session.payment_status !== "paid") return true;
+  const m = session.metadata || {};
+  if (!session.id || m.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return false;
+  const order = await env.DB.prepare("SELECT * FROM orders WHERE provider_session_id = ?").bind(session.id).first();
+  if (!order || !order.user_id || order.id !== await orderDigest(session.id) ||
+      order.user_id !== m.user_id || order.user_id !== session.client_reference_id ||
+      !PRICE_KEYS.includes(order.price_key) || order.price_key !== m.price_key ||
+      order.currency !== "usd" || order.currency !== session.currency ||
+      order.amount_total !== PRICE_SPECS[order.price_key].unit_amount || order.amount_total !== session.amount_total ||
+      session.amount_subtotal !== order.amount_total || session.mode !== "subscription" ||
+      session.status !== "complete" || !m.issued_price || m.channel !== (event.livemode?"live":"test")) return false;
+  const issue=await env.DB.prepare("SELECT payload FROM sync_delivery_proofs WHERE event_id=? AND type='issued'").bind("issue:"+order.id).first();
+  const issued = issue && JSON.parse(issue.payload);
+  if (!env.SYNC_BUCKET || issued?.price !== m.issued_price || issued.project !== env.SHIPSITE_PROJECT_ID || issued.live !== event.livemode) return false;
+  if (["refunded","cancelled"].includes(order.status)) return true;
+  const ref = {order:order.id,project:m.shipsite_project_id,live:event.livemode,price:m.issued_price,
+    subscription:stripeId(session.subscription),customer:stripeId(session.customer)};
+  if (!ref.subscription || !ref.customer || !stripeId(session.invoice)) return false;
+  if (order.status === "paid") {
+    const existing = await entitlementReceipt(env,"order",ref.order);
+    return existing?.customer === ref.customer && existing.subscription === ref.subscription;
+  }
+  if (order.status !== "pending") return false;
+  const key = paymentKey(env);
+  if (!key || !await env.DB.prepare("SELECT 1 AS ok FROM users WHERE id = ?").bind(order.user_id).first()) return false;
+  const res = await stripeRequest(key, "/invoices/" + encodeURIComponent(stripeId(session.invoice)) + "?expand[]=payments");
+  const invoice = res.data;
+  const end = paidPeriod(invoice,order,ref,true);
+  if (res.status !== 200 || !end || invoice.id !== stripeId(session.invoice)) return false;
+  const evidence = {...ref,invoice:invoice.id,pi:invoiceIntent(invoice),end};
+  const tier = order.price_key.startsWith("sync-plus") ? "sync-plus" : "sync";
+  const now = nowIso();
+  const args = [order.id,session.id,order.user_id,order.price_key];
+  // A transaction is also the dedupe boundary. No receipt can survive a
+  // failed plan write, even across direct/relay delivery of the same event.
+  const props = {plan_id:order.price_key,order_id:order.id,amount_usd:order.amount_total/100,
+    provider:"stripe",test:event.livemode?undefined:true,site_version_id:env.SHIPSITE_EVENT_VERSION||undefined,
+    offer_id:m.shipsite_offer,variant:m.shipsite_variant,moment:m.shipsite_moment,ref:m.shipsite_ref};
+  const metrics = await Promise.all(["checkout_completed","purchase"].map(async name => {
+    const id="evs_"+(await sha256Hex(name+":stripe:"+session.id)).slice(0,16);
+    return env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id,name,path,props,sid,created_at) SELECT ?,?,'/api/pay/webhook',?,NULL,? WHERE EXISTS (SELECT 1 FROM sync_delivery_proofs WHERE event_id=? AND type=?)")
+      .bind(id,name,JSON.stringify(props),now,event.id,event.type);
+  }));
+  const claim = "id=? AND provider_session_id=? AND user_id=? AND price_key=? AND status='pending'";
+  await receiptTable(env);
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO plans (user_id,tier,status,period_end,source_order_id,updated_at) SELECT ?,?,'active',?,?,? WHERE EXISTS (SELECT 1 FROM orders WHERE "+claim+") AND EXISTS (SELECT 1 FROM users WHERE id=?) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier,status='active',period_end=excluded.period_end,source_order_id=excluded.source_order_id,updated_at=excluded.updated_at WHERE plans.source_order_id=excluded.source_order_id OR plans.status NOT IN ('active','trialing') OR plans.period_end<=?")
+      .bind(order.user_id,tier,end,order.id,now,...args,order.user_id,now),
+    env.DB.prepare("UPDATE orders SET status='paid',period_end=?,updated_at=? WHERE "+claim+" AND EXISTS (SELECT 1 FROM plans WHERE user_id=? AND source_order_id=? AND status='active')")
+      .bind(end,now,...args,order.user_id,order.id),
+    env.DB.prepare("INSERT OR IGNORE INTO sync_delivery_proofs(event_id,type,payload,created_at) SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM orders WHERE id=? AND status='paid' AND user_id=? AND period_end=?)")
+      .bind(event.id,event.type,JSON.stringify(evidence),now,order.id,order.user_id,end),
+    env.DB.prepare("INSERT OR IGNORE INTO webhook_events(event_id,created_at) SELECT event_id,created_at FROM sync_delivery_proofs WHERE event_id=?")
+      .bind(event.id),
+    ...metrics,
+  ]);
+  if (!(await findWebhookEvent(env,event.id))) return false;
+  return true;
+}
+async function followSubscription(env,event,obj) {
+  const refund = event.type === "charge.refunded";
+  const renewal = event.type === "invoice.paid";
+  if (renewal && obj.billing_reason !== "subscription_cycle") return true;
+  const link = refund ? stripeId(obj.payment_intent) : renewal ?
+    stripeId(obj.subscription) || stripeId(obj.parent?.subscription_details?.subscription) : obj.id;
+  const r = await entitlementReceipt(env,refund ? "pi" : "subscription",link);
+  if (!r) return !obj.metadata?.shipsite_project_id;
+  if (r.customer !== stripeId(obj.customer) || !obj.id) return false;
+  const order = await env.DB.prepare("SELECT * FROM orders WHERE id=?").bind(r.order).first();
+  if (!order) return false;
+  if (order.status !== "paid") return ["refunded","cancelled"].includes(order.status);
+  const belongs = "user_id=? AND source_order_id=? ";
+  const user = [order.user_id,order.id];
+  const now=nowIso();
+  const group=[];
+  let summary={...r};
+  if (refund) {
+    if (!r.pi || obj.currency !== "usd" || obj.amount !== order.amount_total ||
+        !Number.isSafeInteger(obj.amount_refunded) || obj.amount_refunded<=0 || obj.amount_refunded>obj.amount) return false;
+    summary={order:order.id,charge:obj.id,total:obj.amount_refunded};
+    const id = "evs_" + (await sha256Hex("refund:stripe:"+obj.id)).slice(0,16);
+    group.push(env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,sid,created_at) VALUES (?,'refund','/api/pay/webhook',?,NULL,?) ON CONFLICT(id) DO UPDATE SET props=excluded.props WHERE shipsite_events.name='refund' AND json_extract(shipsite_events.props,'$.amount_usd')<json_extract(excluded.props,'$.amount_usd')")
+      .bind(id,JSON.stringify({amount_usd:obj.amount_refunded/100,provider:"stripe",test:!event.livemode,order_id:order.id}),now));
+    if (obj.amount_refunded===obj.amount) {
+      if (!obj.refunded) return false;
+      // A refund for a different cycle must not revoke a newer renewal.
+      if (r.end === order.period_end) {
+        group.push(env.DB.prepare("UPDATE plans SET status='refunded',updated_at=? WHERE "+belongs+" AND period_end=?").bind(now,...user,r.end));
+        group.push(env.DB.prepare("UPDATE orders SET status='refunded',updated_at=? WHERE id=? AND period_end=? AND status='paid'").bind(now,r.order,r.end));
+      }
+    }
+  } else if (renewal) {
+    const end=paidPeriod(obj,order,r,false);
+    if (!end) return false;
+    if (end<=order.period_end) return true;
+    summary={...r,end,invoice:obj.id,pi:invoiceIntent(obj)};
+    group.push(env.DB.prepare("UPDATE plans SET period_end=?,updated_at=? WHERE "+belongs+" AND period_end<? AND status='active'").bind(end,now,...user,end));
+    group.push(env.DB.prepare("UPDATE orders SET period_end=?,updated_at=? WHERE id=? AND status='paid' AND period_end<?").bind(end,now,r.order,end));
+  } else if (event.type === "customer.subscription.deleted" && obj.status === "canceled") {
+    group.push(env.DB.prepare("UPDATE plans SET status='cancelled',updated_at=? WHERE "+belongs).bind(now,...user));
+    group.push(env.DB.prepare("UPDATE orders SET status='cancelled',updated_at=? WHERE id=? AND status='paid'").bind(now,r.order));
+  } else return true;
+  group.push(eventRow(env,event,summary),recordId(env,event));
+  await env.DB.batch(group);
+  return true;
+}
+
+export async function settlePayment(event, env) {
+  if (!env.DB || !env.SHIPSITE_PROJECT_ID || !/^evt_[a-zA-Z0-9]+$/.test(event?.id||"")) return false;
+  const obj = event?.data?.object;
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  if (!obj || obj.livemode !== live || event.livemode !== live) return false;
+  if (obj.metadata?.shipsite_project_id && obj.metadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return true;
+  if (await findWebhookEvent(env,event.id)) {
+    // A legacy marker alone does not prove delivery.
+    const receipt = await env.DB.prepare("SELECT 1 AS ok FROM sync_delivery_proofs WHERE event_id=? AND type=?").bind(event.id,event.type).first();
+    return !!receipt;
+  }
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded")
+    return firstDelivery(env,event,obj);
+  if (["invoice.paid","customer.subscription.deleted","charge.refunded"].includes(event.type))
+    return followSubscription(env,event,obj);
+  if (event.type === "checkout.session.expired" && obj.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID) {
+    await recordEvent(env,"checkout_expired",{provider:"stripe",test:!live,order_id:await orderDigest(obj.id)},
+      {path:"/api/pay/webhook",idSeed:"checkout_expired:stripe:"+obj.id});
+  }
+  if (event.type === "invoice.payment_failed" && await entitlementReceipt(env,"subscription",stripeId(obj.subscription))) {
+    await recordEvent(env,"payment_failed",{reason:"card_declined",provider:"stripe",test:!live},
+      {path:"/api/pay/webhook",idSeed:"payment_failed:stripe:"+obj.id});
+  }
+  return true;
 }
 
 // --- sync helpers --------------------------------------------------------
@@ -402,8 +641,12 @@ async function route(request, env, ctx, { url, path, method }) {
     if (!key) return { ok: false, response: err(503, "stripe_not_connected") };
     const probe = request.headers.get("x-shipsite-probe") ? true : undefined;
     const test = /^(sk|rk)_live_/.test(key) ? undefined : true;
-    const price = await priceForKey(env, key, priceKey);
-    const user = await currentUser(request, env);
+    const user = await currentUser(request,env,true);
+    if (!user) return {ok:false,response:err(401,"auth_required")};
+    if (await activePlan(env,user.id)) return {ok:false,response:err(409,"manage_existing_subscription")};
+    if (!env.SYNC_BUCKET) return {ok:false,response:err(503,"sync_unavailable")};
+    await receiptTable(env);
+    const price = await priceForKey(env,key,priceKey);
     const origin = siteOrigin(env, request);
     const sid = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_sid=([A-Za-z0-9_-]{1,64})/)?.[1] || null;
     const session = await stripeRequest(key, "/checkout/sessions", "POST", {
@@ -415,6 +658,10 @@ async function route(request, env, ctx, { url, path, method }) {
       client_reference_id: user?.id || "",
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
       "metadata[price_key]": priceKey,
+      "metadata[issued_price]": price.id,
+      "metadata[channel]": test ? "test" : "live",
+      "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "subscription_data[metadata][shipsite_tier_id]": priceKey,
       "metadata[user_id]": user?.id || "",
       ...(funnel.ref ? { "metadata[shipsite_ref]": funnel.ref } : {}),
       ...(funnel.offer ? { "metadata[shipsite_offer]": funnel.offer } : {}),
@@ -428,25 +675,14 @@ async function route(request, env, ctx, { url, path, method }) {
       }, { path: "/api/pay/checkout" });
       return { ok: false, response: err(502, "checkout_failed") };
     }
-    // Persist the opaque order the webhook later verifies against: this exact
-    // checkout session with its price key, amount and currency, still pending.
-    if (env.DB) {
-      try {
-        await env.DB.prepare(
-          "INSERT INTO orders (id, user_id, provider_session_id, price_key, status, amount_total, currency, buyer_token_hash, created_at, updated_at) VALUES (?1,?2,?3,?4,'pending',?5,?6,?7,?8,?8) ON CONFLICT(provider_session_id) DO NOTHING"
-        ).bind(
-          await orderDigest(session.data.id),
-          user?.id || `guest:${sid || "anon"}`,
-          session.data.id,
-          priceKey,
-          typeof session.data.amount_total === "number" ? session.data.amount_total : null,
-          session.data.currency || null,
-          sid || "",
-          nowIso()
-        ).run();
-      } catch {}
-    }
-    // The checkout started: the server's own funnel row, never a browser post.
+    if (!session.data.id || session.data.livemode !== !test) return {ok:false,response:err(503,"session_missing")};
+    const orderId = await orderDigest(session.data.id);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO orders (id,user_id,provider_session_id,price_key,status,amount_total,currency,created_at,updated_at) VALUES (?,?,?,?,'pending',?,'usd',?,?)")
+        .bind(orderId,user.id,session.data.id,priceKey,price.unit_amount,nowIso(),nowIso()),
+      env.DB.prepare("INSERT INTO sync_delivery_proofs(event_id,type,payload,created_at) VALUES (?,'issued',?,?)")
+        .bind("issue:"+orderId,JSON.stringify({price:price.id,project:env.SHIPSITE_PROJECT_ID,live:!test}),nowIso())
+    ]);
     await recordEvent(env, "checkout_started", {
       plan_id: priceKey,
       ...(funnel.offer ? { offer_id: funnel.offer } : {}),
@@ -489,8 +725,10 @@ async function route(request, env, ctx, { url, path, method }) {
     if (method === "POST") {
       let body;
       try { body = await request.json(); } catch { return err(400, "bad_request"); }
+      if (body?.plan && body.price_key && body.plan !== body.price_key) return err(400,"ambiguous_plan");
       priceKey = String(body?.price_key || body?.plan || "");
     } else {
+      if (new Set([...url.searchParams.getAll("price_key"),...url.searchParams.getAll("plan")]).size !== 1) return err(400,"ambiguous_plan");
       priceKey = url.searchParams.get("price_key") || url.searchParams.get("plan") || "";
     }
     if (method === "GET" && !request.headers.get("x-shipsite-checkout")) {
@@ -498,7 +736,7 @@ async function route(request, env, ctx, { url, path, method }) {
         (request.headers.get("Sec-Fetch-Mode") || "") === "navigate";
       // A signed-out buyer's navigation goes through sign-in first, and sign-in
       // returns straight to this checkout so the purchase is not lost.
-      if (isNav && PRICE_KEYS.includes(priceKey) && signInReady(env) && !(await currentUser(request, env))) {
+      if (isNav && PRICE_KEYS.includes(priceKey) && signInReady(env) && !(await currentUser(request, env,true))) {
         const checkoutUrl = new URL("/api/pay/checkout", siteOrigin(env, request));
         checkoutUrl.searchParams.set("plan", priceKey);
         const start = new URL("/api/auth/google/start", siteOrigin(env, request));
@@ -529,7 +767,8 @@ async function route(request, env, ctx, { url, path, method }) {
         (request.headers.get("Sec-Fetch-Mode") || "") === "navigate");
     const user = await currentUser(request, env);
     const plan = await activePlan(env, user?.id);
-    if (!plan?.stripe_customer_id) {
+    const proof = plan?.source_order_id && await entitlementReceipt(env,"order",plan.source_order_id);
+    if (!proof?.customer || !proof.subscription) {
       // A browser navigation always lands on a page, never on raw JSON.
       if (isNavGet) {
         return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=signin`, 302);
@@ -544,7 +783,7 @@ async function route(request, env, ctx, { url, path, method }) {
       return err(503, "stripe_not_connected");
     }
     const portal = await stripeRequest(key, "/billing_portal/sessions", "POST", {
-      customer: plan.stripe_customer_id,
+      customer: proof.customer,
       return_url: `${siteOrigin(env, request)}/pricing/`,
     });
     if (portal.status !== 200 || !portal.data.url) {
@@ -558,122 +797,13 @@ async function route(request, env, ctx, { url, path, method }) {
   }
 
   if (path === "/api/pay/webhook" && method === "POST") {
-    const secret = env.STRIPE_WEBHOOK_SECRET;
+    const secret = env.SHIPSITE_ENVIRONMENT === "production" ? env.STRIPE_WEBHOOK_SECRET : env.STRIPE_TEST_WEBHOOK_SECRET;
     const raw = await request.text();
-    // The signature is checked first: a bad or missing signature is always
-    // 400 invalid_signature, never 503 and never a config answer.
-    if (!secret || !(await verifyStripeSignature(request, raw, secret))) return err(400, "invalid_signature");
-    const event = JSON.parse(raw);
-    if (env.DB && event.id) {
-      const seen = await findWebhookEvent(env, event.id);
-      if (seen) return json({ received: true, duplicate: true });
-      await env.DB.prepare("INSERT INTO webhook_events (event_id, type, payload, created_at) VALUES (?1,?2,?3,?4)")
-        .bind(event.id, event.type || "", raw.slice(0, 20000), nowIso()).run();
-    }
-    if (env.DB && event.type === "checkout.session.completed") {
-      const session = event.data?.object || {};
-      const userId = session.metadata?.user_id || session.client_reference_id || null;
-      // Funnel settlement: checkout_completed once per checkout, purchase when
-      // the plan is actually granted, both with the same order_id digest as
-      // checkout_started and both stable under a replayed webhook.
-      const m = session.metadata || {};
-      const orderId = await orderDigest(session.id);
-      const amountUsd = typeof session.amount_total === "number" ? session.amount_total / 100 : null;
-      const funProps = {
-        plan_id: m.price_key || null,
-        offer_id: m.offer || undefined,
-        variant: m.variant || undefined,
-        moment: m.moment || undefined,
-        ref: m.sfr || undefined,
-        order_id: orderId,
-        amount_usd: amountUsd,
-        provider: "stripe",
-        test: session.livemode === false ? true : undefined,
-        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
-      };
-      await recordEvent(env, "checkout_completed", funProps, { path: "/api/pay/webhook", idSeed: `checkout_completed:stripe:${session.id}` });
-      // Grant only from a verified local order: paid at Stripe, matching this
-      // exact checkout (tier, currency, amount) and still pending locally — so
-      // duplicates, replays, unpaid or foreign sessions grant nothing.
-      const local = env.DB
-        ? await env.DB.prepare("SELECT * FROM orders WHERE provider_session_id = ?1").bind(session.id).first()
-        : null;
-      const amountCents = typeof session.amount_total === "number" ? session.amount_total : null;
-      const verified = !!local
-        && local.status === "pending"
-        && session.payment_status === "paid"
-        && local.price_key === (m.price_key || null)
-        && (local.currency || null) === (session.currency || null)
-        && local.amount_total === amountCents;
-      const tier = (session.metadata?.price_key || "").startsWith("sync-plus") ? "sync-plus" : "sync";
-      const period = (session.metadata?.price_key || "").endsWith("annual") ? "year" : "month";
-      const end = new Date(period === "year" ? Date.now() + 365 * 86400e3 : Date.now() + 31 * 86400e3).toISOString();
-      let granted = false;
-      if (userId && verified) {
-        const marked = await env.DB.prepare(
-          "UPDATE orders SET status = 'paid', period_end = ?2, updated_at = ?3 WHERE id = ?1 AND status = 'pending'"
-        ).bind(orderId, end, nowIso()).run();
-        if (marked.meta?.changes) {
-          await env.DB.prepare(
-            "INSERT INTO plans (user_id, tier, status, period_end, source_order_id, updated_at, stripe_subscription_id) VALUES (?1,?2,'active',?3,?4,?5,?6) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier, status='active', period_end=excluded.period_end, source_order_id=excluded.source_order_id, updated_at=excluded.updated_at, stripe_subscription_id=excluded.stripe_subscription_id"
-          ).bind(userId, tier, end, orderId, nowIso(), session.subscription || null).run();
-          granted = true;
-        }
-      }
-      if (granted) await recordEvent(env, "purchase", {
-        plan: tier,
-        amount_usd: amountUsd,
-        provider: "stripe",
-        order_id: funProps.order_id,
-        offer_id: funProps.offer_id,
-        variant: funProps.variant,
-        moment: funProps.moment,
-        ref: funProps.ref,
-        test: session.livemode === false ? true : undefined,
-        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
-      }, { path: "/api/pay/webhook", idSeed: `purchase:stripe:${session.id}` });
-    }
-    if (env.DB && event.type === "charge.refunded") {
-      const ch = event.data?.object || {};
-      let orderId = await orderDigest(ch.payment_intent || ch.charge || ch.id);
-      try {
-        const row = await env.DB.prepare("SELECT payload FROM webhook_events WHERE type='checkout.session.completed' AND payload LIKE ?1 ORDER BY created_at DESC LIMIT 1")
-          .bind(`%${ch.payment_intent}%`).first();
-        const prev = row && typeof row.payload === "string" ? JSON.parse(row.payload) : row?.payload;
-        if (prev && typeof prev.id === "string" && prev.id.startsWith("cs_")) orderId = await orderDigest(prev.id);
-      } catch {}
-      await recordEvent(env, "refund", {
-        amount_usd: typeof ch.amount_refunded === "number" ? ch.amount_refunded / 100 : null,
-        provider: "stripe",
-        order_id: orderId,
-        test: ch.livemode === false ? true : undefined,
-        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
-      }, { path: "/api/pay/webhook", idSeed: `refund:stripe:${ch.id}` });
-    }
-    if (env.DB && event.type === "checkout.session.expired") {
-      const session = event.data?.object || {};
-      await recordEvent(env, "checkout_expired", {
-        provider: "stripe",
-        order_id: await orderDigest(session.id),
-        test: session.livemode === false ? true : undefined,
-        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
-      }, { path: "/api/pay/webhook", idSeed: `checkout_expired:stripe:${session.id}` });
-    }
-    if (env.DB && event.type === "invoice.payment_failed") {
-      const inv = event.data?.object || {};
-      await recordEvent(env, "payment_failed", {
-        reason: "card_declined",
-        provider: "stripe",
-        test: inv.livemode === false ? true : undefined,
-        site_version_id: env.SHIPSITE_EVENT_VERSION || undefined,
-      }, { path: "/api/pay/webhook", idSeed: `payment_failed:stripe:${inv.id}` });
-    }
-    if (env.DB && (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated")) {
-      const sub = event.data?.object || {};
-      await env.DB.prepare("UPDATE plans SET status = ?2 WHERE stripe_subscription_id = ?1")
-        .bind(sub.id, event.type === "customer.subscription.deleted" ? "cancelled" : sub.status || "active").run();
-    }
-    return json({ received: true });
+    if (!secret || !(await verifyStripeSignature(request,raw,secret))) return err(400,"invalid_signature");
+    let event;
+    try { event=JSON.parse(raw); } catch { return err(400,"invalid_request"); }
+    try { return await settlePayment(event,env) ? json({received:true}) : err(503,"delivery_pending"); }
+    catch { return err(503,"delivery_pending"); }
   }
 
   // --- sync (encrypted snapshots; auth + paid plan required) ----------------
@@ -714,7 +844,8 @@ async function route(request, env, ctx, { url, path, method }) {
         const version = (cur?.version || 0) + 1;
         const r2Key = `snapshots/${user.id}/${snapshotId}/v${version}`;
         const bodyHash = await sha256Hex(envelope.ciphertext);
-        if (bucket) {
+        if (!bucket) return err(503,"sync_unavailable");
+        {
           await bucket.put(r2Key, JSON.stringify(envelope));
         }
         await env.DB.prepare("INSERT INTO sync_snapshots (user_id, snapshot_id, r2_key, version, bytes, body_hash, created_at, expires_at) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)")
