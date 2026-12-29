@@ -80,6 +80,16 @@ const primary = {
   sampleLabel: "Try a sample day",
   sampleCredit: "Sample day: a dentist appointment plus one report task, invented for this demo.",
   sampleDone: "Sample loaded — edit any block or add your own tasks.",
+  // Upgrade cards (Paywall): words only; the button, terms and link come from the pricing contract.
+  paywallButton: "Turn on Sync",
+  paywallResultTitle: "Your day is planned. Keep every day of it.",
+  paywallBullets: "Your day is ready on every device you use|Automatic backup protects your plans if this device fails|Sync across up to 3 devices with 90 days of history",
+  paywallExportTitle: "Take this plan with you — and keep its history",
+  paywallResultWorkaround: "Planning, editing and printing stay free either way.",
+  paywallLimitTitle: "Some tasks didn't fit today — Sync keeps every plan on every device",
+  paywallLimitFreeLabel: "This device (local)",
+  paywallLimitPaidLabel: "3 synced devices",
+  paywallLimitWorkaround: "Without sync, plans still save in this browser.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

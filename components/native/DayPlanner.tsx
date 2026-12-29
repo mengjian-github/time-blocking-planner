@@ -18,6 +18,7 @@ import {
   type Task,
 } from "@/lib/planner";
 import type { UiStrings } from "@/lib/ui-strings";
+import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 // The planner: one workbench for the whole job. Left, what the visitor
 // gives (the day window, fixed blocks, the task inbox); right, the timeline
@@ -58,6 +59,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
   const [fixedKind, setFixedKind] = useState<FixedKind>("Appointment");
   const [fixedStart, setFixedStart] = useState("");
   const [fixedEnd, setFixedEnd] = useState("");
+  const syncOffer: PaywallOffer = { id: "sync", tierId: "sync", button: t.paywallButton, terms: null, href: "/api/pay/checkout?plan=sync" };
   const [moreOpen, setMoreOpen] = useState(true);
   const sampleBackup = useRef<(Persisted & { plan: DayPlan | null; title: string; duration: string; priority: string }) | null>(null);
   const [demo, setDemo] = useState(false);
@@ -687,6 +689,7 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
             <div className="tbp-print-actions">
               <button type="button" className="tbp-quiet" data-shipsite-export onClick={printBlank}>{t.printBlank}</button>
               {hasPlan && <button type="button" className="tbp-quiet" data-shipsite-export onClick={printPlan}>{t.printPlan}</button>}
+              {hasPlan && <OfferCard moment="export" offer={syncOffer} title={t.paywallExportTitle} bullets={t.paywallBullets.split("|")} workaround={t.paywallResultWorkaround} />}
             </div>
             <p ref={printSummaryRef} className="tbp-hint tbp-print-summary" role="status" />
             <div ref={printSheetRef} className="tbp-print-sheet" data-print-sheet="" data-tool-output={sheetReady ? "" : undefined} />
@@ -763,8 +766,10 @@ export default function DayPlanner({ ui: t }: { ui: UiStrings }) {
                       </li>
                     ))}
                   </ul>
+                  <LimitCard offer={syncOffer} title={t.paywallLimitTitle} limit={{ free: 1, paid: 3, unit: "device" }} freeLabel={t.paywallLimitFreeLabel} paidLabel={t.paywallLimitPaidLabel} formatValue={(v) => (v === 1 ? "1 device" : `${v} devices`)} workaround={t.paywallLimitWorkaround} lang="en" />
               </div>}
               <p className="tbp-note">{t.keyboardHint}</p>
+              <OfferCard moment="result" offer={syncOffer} title={t.paywallResultTitle} bullets={t.paywallBullets.split("|")} workaround={t.paywallResultWorkaround} />
             </div>
           </div>
         ) : null}
