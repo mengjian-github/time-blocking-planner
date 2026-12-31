@@ -20,7 +20,7 @@
     {
       "id": "planning-your-day-step-by-step",
       "title": "Planning your day, step by step",
-      "body": "Everything below happens on the homepage planner, which you can open alongside this page and follow along. No account is needed; the steps are the planner's real controls in the order you will use them."
+      "body": "Open the [time block planner](/) in a separate tab so you can follow along. Use a day with no other entries for the exercise. Leave a working schedule intact by testing in a separate browser profile if needed. The task name, estimate and priority describe flexible work. Hours & fixed blocks holds the commitments that have to happen at a particular time."
     },
     {
       "id": "step-1-write-tasks",
@@ -30,22 +30,22 @@
     {
       "id": "step-2-set-hours",
       "title": "Step 2: Set the workday and fixed appointments under Hours & fixed blocks",
-      "body": "Under **Hours & fixed blocks** you define the container of the day and the commitments that already own parts of it. Set the start and end of your workday — say 9:00 to 17:00. Then add each fixed appointment with its own start and end: the 10:00–10:30 team meeting, 13:00–14:00 for lunch, any call with a set hour.\n\nThese blocks are immovable in the plan. That is their whole job. When the planner fits tasks, it treats the meeting and lunch as walls, and schedules work in the stretches between them. A short walk or a reset break belongs here too, if you want it protected the same way — it is a commitment to yourself with exactly the same standing as a meeting with someone else."
+      "body": "Set the workday before deciding how much work to accept. Under Hours & fixed blocks in the time block planner, check the date and enter the earliest time you can start and the latest time you can leave. If a school pickup requires leaving at four, use four as the boundary even when the pickup itself is at half past.\n\nEnter the name of each meeting, choose Appointment and give it both a start and an end. Select Add fixed block. Choose Break for lunch and repeat the process. Read the saved entries before adding your estimates. A lunch entered as a task can land in the first available hour. A lunch entered as a break stays where you placed it."
     },
     {
       "id": "step-3-plan-and-arrange",
       "title": "Step 3: Let it fit the day, then drag what you want moved",
-      "body": "Press **Plan my day**. The planner takes the free stretches of your workday, walks your tasks in priority order, and places each into the first stretch that can hold its estimate, starting new blocks where gaps allow. What comes out is a timed day: every task with a start and an end, fixed appointments untouched.\n\nThe result is a starting point, not a verdict. Blocks on the timeline are draggable — pull a task later in the morning because you do your best writing after coffee, or swap the order of two blocks to batch similar work. When you drag, the planner keeps blocks from overlapping and keeps them inside the day you defined, so rearranging cannot quietly destroy the boundaries you set.\n\nIf a task lands in the unscheduled list instead of on the timeline, resist the urge to shorten its estimate just to force it in. The list is telling you something true: today, as drawn, cannot hold this work. Shorten the task, move it to a day that can, or accept a visible gap in today's plan. Those are the three honest answers; squeezing it in and running late is the dishonest one."
+      "body": "Choose Add task after entering the first estimate. A timeline appears as you add work. Wait until you see the task name and duration in the inbox before starting the next entry. A blank task name can leave the button labelled Plan my day. Type the next task name and check that Add task appears again.\n\nLook at the start displayed beside each scheduled task in the time block planner. The most important item may start later than a small administrative job. A ninety-minute report needs a long enough opening. A short reply can occupy an earlier gap without delaying that report. Compare the length of the opening with the estimate before changing a priority.\n\nIf you see Unscheduled, write down the longest open interval between appointments. Ask which part of the work you could actually finish inside that interval. A complete outline you can hand to a colleague makes a useful first task. A shortened estimate for the entire report simply hides the unfinished work."
     },
     {
       "id": "worked-example",
       "title": "A worked example day, reproducible in the planner",
-      "body": "This example uses only real planner input, and you can reproduce it exactly: open the [planner](/), enter the five tasks with these estimates and priorities, set the workday to **9:00–17:00**, and add the two fixed blocks — **10:00–10:30 team meeting** and **13:00–14:00 lunch** — before pressing Plan my day. If your browser already holds a plan, adjust or clear those entries first so they do not compete for the same space."
+      "body": "To reproduce this day in the [time block planner](/), set the workday to 09:00–17:00. Add Team meeting as an appointment from 10:00 to 10:30 and Lunch as a break from 13:00 to 14:00. Enter each of the five tasks below in order. Leave their suggested start times alone for the first comparison. This is a manual exercise. Try a sample day opens a shorter example with a dentist visit."
     },
     {
       "id": "example-input",
       "title": "The input",
-      "body": "Five tasks, each with an estimate and a priority:",
+      "body": "Enter the duration in minutes. Check the selected priority on each new row, especially when moving from the report to the emails. The five estimates add up to 245 minutes.",
       "items": [
         {
           "title": "Draft quarterly report outline — 90 min — High",
@@ -65,49 +65,49 @@
         },
         {
           "title": "Reorganise shared drive folders — 60 min — Low",
-          "body": "A genuinely worthwhile task that today simply cannot hold. It stays visible as overflow rather than vanishing."
+          "body": "Set aside one uninterrupted hour to check names, move files and leave a note about the new structure."
         }
       ]
     },
     {
       "id": "example-output",
       "title": "The output",
-      "body": "With 9:00–17:00 set and the two fixed blocks in place, the free stretches are 9:00–10:00, 10:30–13:00 and 14:00–17:00. The planner fits the tasks in priority order and produces this day:",
+      "body": "The time block planner fits all five tasks. The report has first claim on a long opening, so the shorter email and notes tasks occupy the space before the meeting. Read the results in clock order.",
       "items": [
         {
-          "title": "9:00–10:00 · Draft quarterly report outline",
-          "body": "The high-priority task opens the day in the first free stretch. The stretch holds sixty minutes and the estimate is ninety, so the task continues after the meeting — an honest continuation, not a squeezed block."
+          "title": "09:00–09:30 · Reply to client emails",
+          "body": "Send the replies that need an answer before the team meeting. A half hour is enough for this batch."
         },
         {
-          "title": "10:00–10:30 · Team meeting (fixed)",
-          "body": "The appointment keeps its exact hours. Note that it splits the report neatly into two working stretches, which for drafting work is often a benefit rather than an interruption."
+          "title": "09:30–09:50 · Prepare tomorrow’s standup notes",
+          "body": "The twenty-minute task fits before the meeting and leaves ten minutes to collect the agenda."
         },
         {
-          "title": "10:30–12:00 · Draft quarterly report outline (continued)",
-          "body": "The remaining thirty minutes of the estimate are placed at the start of the second free stretch. Together with the morning hour, the task has its full ninety minutes around the meeting."
+          "title": "10:00–10:30 · Team meeting",
+          "body": "This appointment keeps its original start and end. No part of the report runs through it."
         },
         {
-          "title": "12:00–13:00 · Reply to client emails, then Prepare standup notes",
-          "body": "The thirty-minute inbox block runs 12:00–12:30, and the twenty-minute standup notes fill 12:30–12:50. Ten minutes remain before lunch — a real margin for transition, not a gap to be filled artificially."
+          "title": "10:30–12:00 · Draft quarterly report outline",
+          "body": "The full ninety minutes fit here in one sitting. The first hour of the morning could not hold this task."
         },
         {
-          "title": "13:00–14:00 · Lunch (fixed)",
-          "body": "Lunch keeps the full hour you set. The plan works around it without ever borrowing from it."
+          "title": "12:00–12:45 · Review teammate’s design spec",
+          "body": "The review follows the report. Fifteen minutes remain before lunch for sending comments or closing files."
         },
         {
-          "title": "14:00–14:45 · Review teammate's design spec",
-          "body": "The forty-five-minute review opens the afternoon stretch, and the remaining space up to 17:00 holds 135 minutes of open margin — time for the overruns that estimates rarely predict."
+          "title": "13:00–14:00 · Lunch",
+          "body": "The break stays fixed even though there is still a full hour of flexible work left."
         },
         {
-          "title": "Unscheduled · Reorganise shared drive folders",
-          "body": "The lowest-priority task does not fit: after the four placed tasks, no remaining stretch can hold sixty continuous minutes comfortably ahead of the day's end. It stays in the unscheduled list, visible and named, instead of being pressed into the afternoon and abandoned mid-way."
+          "title": "14:00–15:00 · Reorganise shared drive folders",
+          "body": "The last task fits in the afternoon with two hours to spare. All five tasks now have a place."
         }
       ]
     },
     {
       "id": "verifying-the-example",
       "title": "Verifying the result, and what to do if yours differs",
-      "body": "Run the input above and check the output against three things. First, the fixed blocks: the team meeting must read exactly 10:00–10:30 and lunch exactly 13:00–14:00; if either moved, it was entered as a task rather than a fixed block. Second, the estimates: every scheduled block should span its estimate, with the report correctly split into two parts around the meeting. Third, the overflow: the drive reorganisation should appear under the unscheduled list, not on the timeline.\n\nTwo differences from the schedule above are normal. If you entered a different priority for any task, the fitting order changes and blocks land in a different sequence — the planner honours your ordering, not the example's. If a previous plan still exists in your browser, its tasks compete for the same stretches and push the example's blocks later; clear the extra entries and plan again.\n\nIf a task you expected on the timeline appears unscheduled, check its estimate against the free stretches it would need. The planner will not slice an estimate to colour in a small gap, and that restraint is the point: a block that lies about its length is worse than an honest gap."
+      "body": "Check the fixed appointments first. Together the meeting and lunch take 90 minutes out of a 480-minute day. That leaves 390 minutes of possible work. The estimates use 245 minutes, leaving 145. You can find those minutes on the timeline as ten before the meeting, fifteen before lunch and two hours after the folders are done.\n\nNext, find the report. It should appear once, from 10:30 to 12:00. The first hour of the morning is too short for the entire estimate. If the task begins at nine, check its duration and the meeting entry. If the review starts later than noon, look for another task already saved on that date. Check the inbox for duplicate entries before removing anything.\n\nFinally, look for the folder task at 14:00. This example has plenty of room after lunch. To see a genuine capacity problem, try the shorter morning below in a separate session. The key question for a time block planner is whether each job can fit between commitments. Total time alone cannot establish that."
     },
     {
       "id": "paper-vs-online",
@@ -117,12 +117,17 @@
     {
       "id": "weekly-review",
       "title": "The weekly review: turn this week's slippage into next week's accuracy",
-      "body": "Estimates improve only through comparison, and the comparison happens once a week. At the end of the week, open the review and compare planned versus actual minutes task by task. The planner records what you reserved for each block; the focus timer records how the time was really spent. The gap between the two is the lesson. For the whole week-level loop — carrying over what did not fit and planning next Monday from the review — follow the [weekly time block planning workflow](/time-block-planning/).\n\nRead the gaps for patterns rather than verdicts. If reply-to-emails blocks ran long three days out of five, the estimate for that recurring task is wrong and should be raised before the next daily plan. If every deep-work block ran short, you are over-padding and paying for it in avoided work. If a particular task ran long only once, that is a day, not a pattern — leave its estimate alone.\n\nThen carry the sharpened estimates forward. Update the numbers for recurring tasks in your inbox, plan Monday morning with the corrected figures, and the week's schedule stops inheriting last week's optimism. Past days stay in the planner's local history on your device, so you can check any day of the week — or an earlier week — without reconstructing anything from memory.\n\nFifteen minutes on a Friday afternoon is enough for the whole loop: scan the week's blocks, adjust the recurring estimates that consistently missed, and note one habit to change. The payoff compounds quietly — a planner whose estimates are trustworthy produces days that actually finish."
+      "body": "For a simple weekly review, make a small record at the end of each day. Write down the task, its original estimate, the time spent and the reason for any difference. A line such as “proposal, 45 planned, 65 spent, waited 20 for a quote” gives you two choices next time. You can ask for the quote a day earlier or schedule the writing after the supplier usually replies.\n\nWhen the same task appears three times, compare the three durations. Suppose the last three outlines took 35, 40 and 70 minutes. Read the reason for the long one. If a new reviewer asked for a second version, allow a separate revision block on days that involve that reviewer. A blanket increase to every estimate would reserve time you may need elsewhere.\n\nTake the revised estimate back to the time block planner and try it against next Monday’s fixed meetings. If it leaves no time to send the document before the review, move the drafting session to Friday. The [planning guide](/time-block-planning/) helps you decide which commitments to enter first."
     },
     {
       "id": "scope",
       "title": "What this planner is, plainly",
-      "body": "One honest statement of scope, stated here and nowhere else on this page. This is an offline planner that schedules a single day on a draggable timeline. It needs no account, and the plan never leaves your device: everything is stored locally, and you can export or clear your data from the planner itself. It is not a team scheduling tool, it does not sync with external calendars in both directions, and there is nothing to subscribe to on this page — no prices, no plans, no coming-soon promises. You open it, plan a day, review the week, and your data stays where you put it."
+      "body": "The time block planner builds a day in your browser. Our test used the local option without signing in. Reloading that browser kept the entries. Optional device sync is offered separately. If you need a record outside the browser, use Print day plan / PDF and check the selected date on the output. For a shared meeting, keep the invitation in the calendar your colleagues use."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "When a call takes the longest opening",
+      "body": "Try a shorter day in the [time block planner](/). Set the hours to 09:00–13:00. Add a design review from 09:30 to 10:00 and a team meeting from 11:30 to 12:00. Add a 90-minute proposal. The only opening that can hold it runs from 10:00 to 11:30.\n\nAdd an unexpected client call from 10:30 to 10:50. The proposal drops into Unscheduled. The free intervals are now 30, 30, 40 and 60 minutes long. There is time to do ninety minutes of work if the work can be separated, but the planner keeps the original estimate intact.\n\nIf you can prepare before the review, remove the proposal task and enter Outline for 30 minutes. Check that it appears in the list, then enter Write proposal for 60 minutes. On both a phone and a desktop layout we saw the outline start at 09:00 and the writing start at noon. The meetings and call kept their times. Reloading the same browser preserved the two new entries.\n\nIf you need the whole ninety minutes in one sitting, leave the overflow visible until you can agree on a wider opening. You have found a scheduling conflict early enough to tell the client when a complete proposal is realistic."
     }
   ],
   "faq": [
@@ -136,7 +141,7 @@
     },
     {
       "question": "Do I have to use priorities?",
-      "answer": "No. Without priorities the planner still fits your tasks into the free stretches of the day; priorities only decide the order tasks are considered when space is tight, as in the worked example's overflow."
+      "answer": "You can leave tasks at the same priority. For the five-task example, choose the priorities shown so you can compare the order. A higher priority cannot make a ninety-minute task fit in an hour."
     }
   ]
 }

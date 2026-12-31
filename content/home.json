@@ -3,7 +3,7 @@
   "description": "Plan today in focused blocks around fixed appointments and breaks. Free, offline, no sign-up — your daily plan stays on your device.",
   "dateModified": "2026-12-15",
   "h1": "Time Blocking Planner",
-  "heroText": "List today's tasks with rough time estimates, mark your meetings and breaks, and the planner fits everything into free blocks of the day on a draggable timeline. Work that does not fit stays visibly unscheduled, so you can cut scope instead of hoping. This time blocking planner runs in your browser: free, no sign-up, and it works offline once it has loaded.",
+  "heroText": "What can you finish before lunch? Give this time blocking planner a task, its length and the hours you have today. Add a meeting or a break where it belongs. You’ll get a timeline you can change, with a separate list for anything that needs another day.",
   "ctas": [
     {
       "label": "Add task",
@@ -19,145 +19,236 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps take you from a loose task list to a day you can actually follow.",
+      "title": "Make a day you can actually follow",
+      "body": "You can test the time blocking planner with a single real task. Leave the default workday in place for a quick trial. Enter “Outline a memo”, give it 45 minutes and select **Add task**. With nothing else booked, you should see the memo from 09:00 to 09:45. If you normally start later, change the day before you add more work.",
       "steps": [
         {
-          "title": "Add your tasks",
-          "body": "Write the day's tasks into the inbox, one line each, with a time estimate. A rough guess at how long each task takes is enough — you can adjust it later."
+          "title": "Decide when you can work",
+          "body": "Open **Hours & fixed blocks**. Check the date and set both ends of your day. Include the time it takes to leave for school pickup or a train. If you need to walk out at 16:40, that is the end of the workday even if your calendar says the appointment starts at 17:00."
         },
         {
-          "title": "Mark fixed appointments and breaks",
-          "body": "Give meetings, meals and short breaks their own fixed times. The planner treats them as walls it schedules around, never over."
+          "title": "Protect commitments with an actual start",
+          "body": "For a meeting, enter the name and its start and end times, choose Appointment and select **Add fixed block**. Choose Break for a meal or a rest. For a video call with a five-minute setup, reserve the setup as well. This distinction tells the time blocking planner which parts of your schedule can move."
         },
         {
-          "title": "Let it fit the day",
-          "body": "The planner fills the free blocks with your tasks in priority order. Anything that does not fit stays in the unscheduled list where you can see it, and you drag tasks to reshape the day by hand."
+          "title": "Give one task a finish line",
+          "body": "Enter a verb and something you can check. “Send the edited first page to Jo” is easier to estimate than “Work on report”. Use minutes for the entire job, including opening files and sending the result. Choose a priority, then add the task. Watch where it lands before you put the rest of your list on the timeline."
         },
         {
-          "title": "Run the day, then review the week",
-          "body": "Start the focus timer when a block begins. At the end of the week, the review compares your planned versus actual minutes task by task, so next week's estimates get sharper."
+          "title": "Read back your first two blocks",
+          "body": "Try saying what you will do at the handoff. At 09:45, will you have a memo ready to send, an outline to discuss, or notes for yourself? If the first block ends with a decision from another person, find some independent work for the next one. The time blocking planner knows about duration and priority. Only you know which tasks depend on a reply."
         }
       ]
     },
     {
       "id": "lunch-example",
       "title": "See how three tasks fit around lunch",
-      "body": "Give the time block planner a 10:00–15:00 workday with lunch fixed from 12:00 to 13:00. After the proposal, only 30 minutes remain before lunch. The budget review needs a full hour, so the planner saves it for 13:00 and fits the receipts into the morning gap.",
+      "body": "Here is a five-hour example you can reproduce in the time blocking planner. Set the day to 10:00–15:00 with lunch fixed at 12:00–13:00. Add Draft proposal for 90 minutes at High, Review budget for 60 minutes at Medium and File receipts for 30 minutes at Low. Compare your screen with the table. The order of the rows is also the order in which you can do the work.",
       "table": {
-        "columns": ["Before: task", "Estimate", "Priority", "After: scheduled time"],
+        "columns": [
+          "Before: task",
+          "Estimate",
+          "Priority",
+          "After: scheduled time"
+        ],
         "rows": [
-          { "cells": ["Draft proposal", "90 min", "High", "10:00–11:30"] },
-          { "cells": ["File receipts", "30 min", "Low", "11:30–12:00"] },
-          { "cells": ["Lunch", "60 min", "Fixed", "12:00–13:00"] },
-          { "cells": ["Review budget", "60 min", "Medium", "13:00–14:00"] }
+          {
+            "cells": [
+              "Draft proposal",
+              "90 min",
+              "High",
+              "10:00–11:30"
+            ]
+          },
+          {
+            "cells": [
+              "File receipts",
+              "30 min",
+              "Low",
+              "11:30–12:00"
+            ]
+          },
+          {
+            "cells": [
+              "Lunch",
+              "60 min",
+              "Fixed",
+              "12:00–13:00"
+            ]
+          },
+          {
+            "cells": [
+              "Review budget",
+              "60 min",
+              "Medium",
+              "13:00–14:00"
+            ]
+          }
         ]
       }
     },
     {
       "id": "try-your-tasks",
-      "title": "Try it with your own tasks",
-      "body": "[Return to the daily time blocking planner](#plan) and add your tasks with estimates and priorities. Set your workday and lunch under **Hours & fixed blocks**, then choose **Plan my day**. When you use this time blocking planner online, you can still adjust the schedule by hand. For example, to take a longer break, change the budget review’s **Start** to 14:00 and press Enter. The review ends at 15:00 and lunch stays put."
+      "title": "Why the low-priority job goes second",
+      "body": "The proposal ends at 11:30. A 60-minute budget review would run through the first half of lunch. The time blocking planner looks for the earliest uninterrupted hour and finds one at 13:00. Filing receipts takes exactly the half hour before noon, so it gets an earlier start despite its lower priority. [Return to the daily time blocking planner](#plan) and change the budget review to 30 minutes. Which task now gets the slot before lunch?",
+      "items": [
+        {
+          "title": "Check the arithmetic",
+          "body": "The day spans 300 minutes. Lunch takes 60. The three tasks take 180 altogether. That leaves 60 minutes free. You should be able to point to those minutes, from 14:00 to 15:00. If the gap is missing, check the day’s end and whether you accidentally added one of the tasks twice."
+        },
+        {
+          "title": "Test an extra request",
+          "body": "Add Review contract, 75 minutes, Low. It should appear under **Unscheduled**. The last hour is 15 minutes too short. Changing its priority might displace something else, but it cannot create another quarter hour. You now have a concrete reason to ask which piece can wait."
+        },
+        {
+          "title": "Make a later start work",
+          "body": "Suppose the budget numbers will arrive at 14:00. Set the budget review’s Start field to 14:00 and leave the field. The block now ends at 15:00. Lunch stays at noon and the empty hour moves next to it. Check the new position on the timeline before you print."
+        }
+      ]
     },
     {
       "id": "time-blocking-online",
-      "title": "Time blocking online, right in your browser",
-      "body": "You can start time blocking online on this page, right now. Nothing to install and nothing to sign up for — the planner above is free, no sign-up, and it opens straight into a day you can fill in. Write your tasks, set the hours, and your schedule is on screen in seconds.",
+      "title": "Use your browser for a quick planning session",
+      "body": "An online time blocking planner is handy when the order of events is still changing. Try two versions of the same afternoon before promising a delivery time. Keep the fixed commitments identical in both. Change one thing you control, such as the size of the draft you intend to send.",
       "items": [
-        "Time blocking online with no account: type a task and drag it into the day — the planner runs entirely in your browser.",
-        "Works offline after your first visit, so your plan is there on a plane, a train or anywhere the connection drops.",
-        "Your data stays on your device: plans are saved in your browser's local storage and never uploaded to a server."
+        "First pass. Give yourself the whole assignment, including review, formatting and sending. Look at the end of the block. A finish after the person who needs it leaves for the day is a useful warning even if every task fits.",
+        "Second pass. Decide what the recipient could use sooner. A list of open questions by noon may unblock a meeting while the full draft can wait until tomorrow. Put the smaller, named deliverable in your plan and reserve a separate place for the rest.",
+        "Compare the promises. If the shorter version only works by dropping a necessary check, keep the longer estimate and agree on a different delivery time. It is much easier to change an expectation now than at the last minute."
       ],
       "paragraphs": [
-        "Because the planner runs locally on your device, it is also private by default. No server holds your day, and no account ties your schedule to anyone's records — close the tab and the plan is still waiting on your machine the next time you open this page. When you are ready, head back to the planner above and block out the rest of your day."
+        "Once the time blocking planner is loaded, the scheduling calculation runs in your browser. If you expect to lose your connection, open it while you are online and print the current plan before you travel. A printed copy is also useful when you want to keep the computer closed during a conversation."
       ]
     },
     {
       "id": "tool-support",
-      "title": "What the planner does all day",
-      "body": "Everything below is part of the same page — no separate app to install, nothing to configure before your first plan.",
+      "title": "How the time blocking planner handles awkward days",
+      "body": "A day can have enough minutes in total and still lack a long enough opening. The fastest way to diagnose a surprising result is to look at the gaps between fixed events first, then at how you described the work.",
       "items": [
         {
-          "title": "A task inbox that holds estimates",
-          "body": "Park tomorrow's tasks in the inbox with their time estimates, then pull today's onto the timeline when you plan."
+          "title": "Two short openings",
+          "body": "From 09:00 to 11:00, put a meeting at 09:30–10:00. You have 90 minutes available in total. The longest opening is one hour. A single 75-minute recording will have to wait. If quiet setup and recording are separate jobs, a 15-minute equipment check can fit before the meeting and a 60-minute take can follow it."
         },
         {
-          "title": "Fixed appointments stay put",
-          "body": "Once a meeting has a fixed time, the planner builds the rest of the daily plan around it."
+          "title": "Two tasks with the same priority",
+          "body": "The time blocking planner considers tasks of the same priority in the order you entered them. Try two 30-minute tasks in a single free half hour. The earlier entry gets first chance at the gap. Give the other task a higher priority if it is the one with a firm deadline."
         },
         {
-          "title": "Auto-fit with honest limits",
-          "body": "Tasks are scheduled into real free time, and the ones that do not fit remain visible instead of being squeezed in silently."
+          "title": "An estimate that includes waiting",
+          "body": "A file transfer might take 40 minutes while your part takes only five. Add a short task to start it and another to check it later. Keep the full period clear only if you really have to watch the progress. Leave yourself a reminder of what a successful transfer looks like."
         },
         {
-          "title": "Drag and drop timeline",
-          "body": "Move a block by dragging it, or edit times and tasks from the keyboard when you prefer not to reach for the mouse."
+          "title": "A meeting runs over",
+          "body": "Start with the parts of the day that are still yours to move. Account for the later finish and check the remaining tasks again. If moving a block puts it across a fixed event, the time blocking planner can place it in a different opening. Read the displayed start after the edit, especially on a small phone screen."
         },
         {
-          "title": "Focus timer",
-          "body": "One timer per time block keeps the block honest — when it ends, the block is done."
+          "title": "A day of short interruptions",
+          "body": "Reserve a few minutes for the calls you know will come. A named break is useful if you need that window kept clear. An unmarked gap can fill as you add tasks. For a morning on call, give yourself a small independent deliverable that can survive an interruption, such as checking three references."
         },
         {
-          "title": "Weekly planned vs actual review",
-          "body": "See where your estimates were off, which tasks never got time, and what to change next week."
+          "title": "A task with no clear end",
+          "body": "Decide what you want in your hands when the time is up. For research, try writing one question and setting aside a block to collect three candidate sources. The next decision is whether you have enough to begin. That decision belongs on the plan even when you cannot predict how much research the project will take."
         }
       ]
     },
     {
       "id": "free-versus-paid",
-      "title": "Free, with one paid extra",
-      "body": "The complete planner on this page is free: every task, estimate, timer, review and printed sheet, with no account and no usage cap. Subscription planners charge monthly for the same job — Sunsama's Pro plan is $20 a month [as priced on sunsama.com](https://sunsama.com/pricing), read 15 December 2026 — while this site makes its money only from an optional sync add-on you would switch on yourself.",
+      "title": "What you can finish on the free planner",
+      "body": "The basic day plan works here without an account. You can use the free time blocking planner to explore different schedules, see what spills over and take a copy away. If a feature matters to you, try the exact step you need before building a routine around it.",
       "items": [
         {
-          "title": "What free includes",
-          "body": "Everything runs on one device: your plans live in this browser's storage, so free use asks for no account and works with no network after the first load. Carrying plans to a second device is what the optional sync add-on is for."
+          "title": "For one device",
+          "body": "Build the timeline, move a task and choose the print option for your plan. Read the last row in the print preview. If you left Review contract unscheduled in the lunch example, it belongs under Carry over. You can take that sheet to a meeting without inviting anyone to a calendar."
         },
         {
-          "title": "What sync adds, if you want it",
-          "body": "Optional multi-device sync with automatic backup and a longer history, for people who plan on more than one device. It is a separate, opt-in purchase — see [pricing](/pricing/)."
+          "title": "For several devices",
+          "body": "The page keeps the working day in this browser. Opening the website elsewhere will not, by itself, move that day over. Check the current [sync options](/pricing/) separately if you need a shared copy. For a one-off handoff, a PDF of the finished day may be enough."
         }
       ]
     },
     {
       "id": "your-data",
-      "title": "Your plans stay on your device",
-      "body": "Tasks, plans and reviews are saved in your browser's own storage on your device. After the first load the planner works with no network connection at all, and nothing you type is uploaded anywhere. A clear-data control removes everything in one step if you want a clean slate — the [privacy page](/privacy/) explains exactly what is and is not stored."
+      "title": "Know what will be there when you return",
+      "body": "Keep a copy of a carefully adjusted day. In a test of the lunch example, the time blocking planner remembered the tasks and the fixed break after a reload. It rebuilt the budget review at 13:00, even though it had been moved by hand to 14:00. Print or save your final arrangement before closing the tab if that hour matters.",
+      "items": [
+        {
+          "title": "On your own computer",
+          "body": "Use the same browser profile to reopen your work. Clearing site storage can erase the saved inputs. A private window may discard them as soon as you close it. Try a harmless test task and reopen the page before relying on the planner during a busy week."
+        },
+        {
+          "title": "On a shared computer",
+          "body": "Use brief labels you would be comfortable leaving on the screen. “Return call” can be enough if the contact details are already somewhere safe. Collect the paper from the printer, check the download folder for any PDF you created and clear your saved inputs before handing the computer back."
+        }
+      ]
+    },
+    {
+      "id": "close-the-day",
+      "title": "A two-minute check before you finish",
+      "body": "Circle one estimate that was off. If you planned 30 minutes to send three invoices and actually needed 45, find out where the extra time went. Looking up a missing account number is a different problem from a slow review. Have the number ready next time, or budget the extra review time if it is a regular part of the job.",
+      "items": [
+        {
+          "title": "Leave a useful first task for tomorrow",
+          "body": "Turn an unfinished block into a precise next action. “Verify the subtotal on page two” gives you a starting point. “Finish invoices” leaves you to remember where you stopped. Carry the first instruction into tomorrow’s time blocking planner along with a fresh estimate."
+        },
+        {
+          "title": "Choose your next format",
+          "body": "Use a [printable time blocking template](/printable-template/) for handwritten changes. For several days of deadlines, start with the [weekly planning guide](/time-block-planning/) and bring only the work for today back here. A broader view helps you decide which tasks deserve a place on this timeline."
+        }
+      ]
+    },
+    {
+      "id": "half-day",
+      "title": "Try a half day with a hard stop",
+      "body": "A student has a lab meeting from 10:30 to 11:30 and needs to leave campus at 14:00. The library opens at 09:00. There are two pieces of work, a 105-minute practice exam that must run without a pause and 90 minutes of reading. The exam matters more. Which job should come first on the screen?",
+      "items": [
+        {
+          "title": "Start with the constraint",
+          "body": "Enter the lab meeting as an appointment in the time blocking planner. Set the exam to High and the reading to Medium. The early gap is exactly 90 minutes. Reading fits there. The exam starts after the lab, from 11:30 to 13:15, leaving 45 minutes to pack up and eat."
+        },
+        {
+          "title": "Allow for the walk",
+          "body": "Now reserve 10:15–10:30 for the walk to the lab. The exam still fits after the meeting. The reading no longer fits in one piece, even though the day still has two hours free outside the exam and the fixed blocks. If you have a natural break between chapters, try entering 60 minutes of reading and 30 minutes of notes separately. Check that the resulting order works for you."
+        },
+        {
+          "title": "Keep the useful version",
+          "body": "Which schedule would you take to campus? The first looks tidier. The second gives you time to walk. In this example the benefit of the time blocking planner is discovering that missing quarter hour while you can still choose a different reading plan."
+        }
+      ]
     },
     {
       "id": "questions",
-      "title": "Common questions",
-      "body": "Short answers to what people ask before their first day plan. If yours is missing, [write to us](/contact/) and tell us what you were trying to do."
+      "title": "Questions about planning a day",
+      "body": "These are useful checks when you are trying a time blocking planner for the first time or moving between a screen and paper."
     },
     {
       "id": "start-now",
-      "title": "Ready for today?",
-      "body": "Your day is a few estimates away."
+      "title": "What has to be ready by your next meeting?",
+      "body": "Add the smallest task that would let someone else take the next step. Give it a realistic estimate and check the finish time."
     }
   ],
   "faq": [
     {
-      "question": "Is this time blocking planner really free?",
-      "answer": "Yes. Planning, auto-fit, the focus timer, the weekly review, local history and printing all work free, with no account. The only paid product is an optional sync add-on for people who use more than one device."
+      "question": "Can I use this time blocking planner without signing in?",
+      "answer": "Yes. Add a task and an estimate directly on this page. The browser can build a day, show unscheduled work and prepare a printout without an account."
     },
     {
-      "question": "Does it work offline?",
-      "answer": "After the first load, yes. The planner runs entirely on your device, so you can plan on a plane or in a dead zone. If the connection drops mid-day, your plan and any edits keep working."
+      "question": "Why does the blank sheet have half-hour rows?",
+      "answer": "The rows are writing guides. You can put a quarter-hour start in the margin. The filled plan prints the actual times instead."
     },
     {
-      "question": "Where are my tasks and plans stored?",
-      "answer": "In your browser's local storage on your own device. They are not uploaded, synced or read by anyone. Clearing the site's data from the planner removes them, which is why the clear-data control sits where you can find it."
+      "question": "How do I leave a gap for travel?",
+      "answer": "Add a fixed block that covers the journey, including the time to leave the building. A gap that has no label is available for another task."
     },
     {
-      "question": "What happens to tasks that do not fit?",
-      "answer": "They stay in the unscheduled list, visible under your day plan. You can drag one into a later block, shrink its estimate, move it to tomorrow, or accept that today was too full — the point is that nothing disappears silently."
+      "question": "Can the time blocking planner split a long task for me?",
+      "answer": "A task needs one continuous opening. If you can pause it safely, enter the two stages separately. A recording or a live call may need to stay in one piece."
     },
     {
-      "question": "Can I print my daily plan?",
-      "answer": "Yes. One action renders your current plan as a print-ready sheet, so paper or PDF comes straight from your browser's print dialog. A blank version for planning by hand is on the [printable template](/printable-template/) page."
+      "question": "What should I check on my phone?",
+      "answer": "After changing a start time, tap outside the field. Confirm both times on the timeline and check the unscheduled list before moving on."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes, in a mobile browser, with no app to install. Many people plan the day on a laptop in the morning and check the plan from their phone during the day."
+      "question": "Can I save my plan as a PDF?",
+      "answer": "Use the print action for the filled day. Choose a PDF destination if your browser offers one. Open the saved file and check the date, lunch and carry-over rows."
     }
   ],
   "schema": {

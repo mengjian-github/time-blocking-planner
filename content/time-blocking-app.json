@@ -2,7 +2,7 @@
   "title": "Time Blocking App: a Free, Offline Day Planner",
   "description": "What a time blocking app is, how free web planners compare with registered apps, and when a free offline day planner is the right choice.",
   "h1": "Time blocking app: free, offline, no sign-up",
-  "heroText": "A time blocking app turns a task list into a schedule: each task gets its own block of hours on the day. This page explains what such an app actually does, how free web planners and registered apps differ, and when a free, offline, no-account planner — which is exactly what this site offers — is the better choice.",
+  "heroText": "A time blocking app gives each task a place in your day. To choose one, try the same awkward schedule in each candidate. Add a meeting, squeeze in a long task and change the meeting time. See what moves, what gets left out and what you can take with you. You can run the first test here in your browser without signing in.",
   "ctas": [
     {
       "label": "Plan your day for free",
@@ -13,81 +13,128 @@
   "sections": [
     {
       "id": "what-counts",
-      "title": "What counts as a time blocking app",
-      "body": "A time blocking app has to do three things. First, it holds your tasks with an estimate of how long each will take — 45 minutes for a draft, 90 for research. Second, it places those tasks into named blocks on the hours of a day, respecting the fixed things you cannot move: a 10:00 meeting, lunch, a school pickup. Third, it shows honestly what did not fit, instead of letting overflow disappear the way it does on a list.\n\nThat third point is what separates a true time blocking app from a to-do list with a due date. If the app never tells you that your day is already full, it is a list manager, not a planner. A good time blocking app makes the shortage visible before the day starts, so you can drop a task or shrink an estimate while you still have the choice.\n\nA calendar comes close, because it is built from time. But a plain calendar holds events agreed with other people; it has no idea that \"draft the proposal\" needs 45 minutes or that the first quiet hour of your morning is the right place for it. That estimate-and-place job is the planner's."
+      "title": "What should a time blocking app do for you?",
+      "body": "Imagine a client asks whether you can send an estimate before lunch. Your task list says you have three things to do. The important questions are how long each one will take and whether the meeting in the middle of the morning leaves a useful opening. A schedule helps you answer while the client is still on the phone.\n\nA time blocking app can handle that question in different ways. In a manual planner you draw a block where you want to work and resize it to fit. In an automatic planner you describe the work and let the software find an opening. The planner on this site uses the second approach and lets you adjust the result.\n\nThere is a third job that people often expect from the same screen. They want an appointment to prevent colleagues from booking over it. That depends on what is connected to the calendar your colleagues actually see. A colored block in a private browser window tells you when to work. If you need a shared busy signal, check it from the other calendar before relying on it."
     },
     {
       "id": "free-vs-registered",
-      "title": "Free web planners versus registered apps",
-      "body": "Most time blocking apps ask for an account before you see anything. An account buys real things: syncing across your devices, history across weeks, reminders on your phone, and sharing with a team. If your week is a moving target that three devices and two colleagues touch, those features earn their sign-up.\n\nBut sign-up has a cost too. You hand over an email, you get a login to remember, your plan lives on someone else's server, and a tool you wanted for one focused morning becomes a subscription decision. For planning a single day, none of that is needed: the day ends, the plan has done its job, and tomorrow deserves a fresh sheet.\n\nA free web planner takes the other trade. Nothing to register, nothing to pay, the plan stays in your browser on your own device, and printing gives you a paper copy that outlives any app. What you give up is sync: finish the plan on your phone and the laptop will not know. For a one-day plan made once and then followed, that trade favours the free planner for most visitors.\n\nThis site is on the free side of that trade on purpose. The planner here is free, runs entirely in your browser, keeps your data on your device, needs no account, and prints a clean day sheet. Syncing to your own devices is the one paid extra — it exists as a plan on the pricing page, not as a gate in front of the tool."
+      "title": "Choose the smallest setup that handles your hardest day",
+      "body": "If your day starts and ends at one desk, a free time blocking app that works in the browser can be enough. You open it, plan, make changes and print. There is no account to set up for that sequence. The cost of keeping the working copy local is that another browser or a replacement device may have no record of it.\n\nA sign-in becomes useful when it solves a specific problem. Perhaps you plan on a laptop at night, leave it at home and want to move a task on the train. Test the exact transition, including whether an edit made while disconnected reaches the original device. An account alone says little about what gets carried across.",
+      "items": [
+        {
+          "title": "One desk and one day",
+          "body": "Try making a plan in a fresh browser profile. Close the tab and open it again in the same profile. Look at the task names, your fixed meeting and any times you adjusted by hand. Record which details survived. That is more informative than a general label about saving."
+        },
+        {
+          "title": "A phone and a laptop",
+          "body": "Use an invented task on the first device. Give it a distinctive start, then look for that exact task and time on the second device. If you only need to read the schedule while away, a PDF may cover the entire trip. If both devices must edit the same record, test sync separately."
+        },
+        {
+          "title": "A shared work calendar",
+          "body": "Find out who needs to see your availability. For a private writing block, try a neutral title. Check whether the right calendar shows the time as busy, whether a change propagates and whether anyone else can read the private task name. Keep client details out of the trial."
+        }
+      ]
     },
     {
       "id": "when-this-tool",
-      "title": "When this free planner is the right choice",
-      "body": "Pick this tool when the job is one day and the plan is for you alone:\n\n- You want a realistic schedule for today before you start working, not a system to maintain for months.\n- You are between tools, or trying time blocking for the first time, and do not want to commit an account or a card to find out.\n- Your day is mostly fixed commitments plus a handful of tasks you keep pushing to tomorrow — the classic case a blocked day fixes.\n- You want a printable sheet to pin beside your screen; paper does not need a battery or a login.\n\nReach for a registered app instead when the plan must follow you across devices, when a team shares one schedule, or when you want last month's plans to inform this month's. Those are real needs; this single-day planner does not pretend to meet them, and there is no hidden sync button behind a signup wall here.\n\nThe honest summary: if you can describe what you need as \"lay out today, see what fits, print it\", the free planner below does it in about a minute. Anything beyond that — cross-device sync, shared calendars, week views — belongs to the bigger registered apps."
+      "title": "When to use the planner on this site",
+      "body": "Use this time blocking app to answer a narrow question. Given the hours you want to work today, which tasks fit around the time you have already promised? Enter your fixed appointments and breaks. Add tasks with estimates and priorities. Review the proposed order and adjust the starts you care about.\n\nThe planner can run its scheduling calculation on your device after the page has loaded. It prepares a blank grid if you like writing by hand and a filled day if you want to take your actual plan with you. The [printable page](/printable-template/) shows how to distinguish the two outputs.\n\nLook further if your essential task is inviting an entire team, sending reminders to another person or keeping a permanent record of billable hours. Run your own acceptance test for each feature. The appearance of a block on a timeline does not prove that a notification was sent or a time entry was recorded."
     },
     {
       "id": "worked-example",
-      "title": "A real example you can reproduce in the planner",
-      "body": "Here is an ordinary Thursday, planned with exactly the inputs the free planner takes: a workday of 9:00–17:00, one fixed block for lunch at 12:00–13:00, and four tasks with honest estimates. Nothing below uses a feature the tool does not have.\n\nTry it yourself: open the planner, add the tasks below with the same estimates, mark lunch as fixed, and compare your result with this table. It should match — same inputs, same blocks.",
+      "title": "Test a whole workday with four tasks",
+      "body": "The following trial gives a time blocking app a choice to make. On a new schedule, use a 09:00–17:00 workday and enter Lunch as a fixed break from 12:00 to 13:00. Add the four tasks in the order below. Keep their names and durations distinct so you can check each placement without guessing.",
       "items": [
         {
-          "title": "Fixed: lunch — 12:00–13:00",
-          "body": "Added as a fixed item, not a task, so no estimate is needed and the planner never schedules a task through it."
+          "title": "1. Prepare the lesson",
+          "body": "Set High priority and 120 minutes. With no appointments before lunch, the block should run from 09:00 to 11:00. Check the end of the block as well as the start. You have one free hour left before lunch."
         },
         {
-          "title": "Draft project proposal — 10:00–10:45",
-          "body": "Estimated at 45 minutes and placed first thing after the morning's email sweep, because the first quiet hour is where focused work goes."
+          "title": "2. Record the demonstration",
+          "body": "Set Medium priority and 90 minutes. A continuous recording needs a longer opening than the remaining hour. In the time blocking app on this site it should start at 13:00, immediately after lunch, and finish at 14:30."
         },
         {
-          "title": "Answer client questions — 09:00–09:30",
-          "body": "Estimated at 30 minutes and placed at 9:00, before the deep work block, so it cannot be blamed for pushing the proposal into lunch."
+          "title": "3. Answer questions",
+          "body": "Set Low priority and 45 minutes. This job fits in the opening at 11:00 and ends at 11:45. A lower-priority job appearing above the recording on the timeline is sensible. It uses time that the recording could never occupy."
         },
         {
-          "title": "Review analytics dashboard — 10:45–11:15",
-          "body": "Estimated at 30 minutes and slotted right after the proposal, while the numbers from yesterday are still fresh."
+          "title": "4. Edit the recording",
+          "body": "Set Low priority and 165 minutes. The plan has 15 minutes free before lunch and 150 after the recording. Taken together, the minutes add up exactly. There is still no opening long enough for a continuous edit. Check the unscheduled list for the full 165 minutes."
         },
         {
-          "title": "Prepare slide deck outline — 13:00–14:15",
-          "body": "Estimated at 75 minutes and placed at the start of the afternoon, the day's second deep-work window."
+          "title": "5. Try a change",
+          "body": "On a fresh run, replace the edit with a 30-minute rough cut and a separate 120-minute review. Both can now fit after the recording. Notice what you have changed. You have taken 15 minutes of work out of the original estimate. Decide which part of the job accounts for the difference."
         },
         {
-          "title": "Not fitting today: research competitor pricing",
-          "body": "Estimated at 90 minutes, and the planner shows it as overflow — 14:15 to 17:00 holds only 165 minutes and two smaller tasks still need space. Seeing that at 9 a.m. is the whole point of time blocking."
+          "title": "6. Restore the missing work",
+          "body": "If the missing 15 minutes are for preparing project folders, add that as a separate task that can happen before recording. It can use 11:45–12:00. If those minutes are for the final upload, they depend on the edit being finished. An opening at 11:45 cannot help with that. Leave the upload for a later window instead."
         }
       ]
     },
     {
       "id": "reading-the-example",
-      "title": "Reading the example: gaps and overflow",
-      "body": "Notice what the example shows without any extra features. The gaps — 09:30–10:00 and 11:15–12:00 — are left open on purpose: they absorb replies, corridor conversations and the overrun every estimate hides. The overflow task is named, not dropped: it moves to tomorrow as the first thing you plan, instead of resurfacing as a Friday-night surprise.\n\nIf you replay the example and your planner produces something different, the inputs differ — check the lunch block is fixed, and that each estimate was entered in minutes, not hours. The tool on this site's home page is the same planner described here; nothing on this page requires the paid sync plan."
+      "title": "What the example tells you about automatic scheduling",
+      "body": "At first glance the unplaced edit looks like a bug. An eight-hour day contains 480 minutes. After lunch there are 420 minutes of working time. Preparing the lesson, recording, answering questions and editing require exactly 420. The reason the last job cannot fit is the shape of the available time.\n\nTry the same list in another time blocking app. Watch what happens to a task that crosses lunch. One tool might split it, another might leave it out, and a manual grid might let you draw a block across the meeting. Decide which result represents the way you work. Splitting an edit may be fine. Splitting a live interview usually is not.\n\nThere is also a sequence to respect. The lesson must exist before the demonstration can be recorded. The recording must exist before you edit it. A time blocking app that considers only priority and duration has no way to discover those relationships from plain task names. Check the order before you send anyone a finish time."
+    },
+    {
+      "id": "compare-the-output",
+      "title": "Compare the result on a phone and on paper",
+      "body": "When two tools make a similar plan, look at what happens after the first calculation. These checks help you choose a time blocking app you can still use after something interrupts the day.",
+      "items": [
+        {
+          "title": "Change a task on a small screen",
+          "body": "Find the start field for a scheduled task. Set a new time and tap outside it. Confirm the final time by reading the timeline again. If moving a block requires precise dragging, check whether a keyboard or time field gives you another way to make the same change."
+        },
+        {
+          "title": "Test an impossible move",
+          "body": "Try to put a task in the middle of lunch. The free time blocking app here keeps the break fixed and can choose an available opening instead. The displayed result is the part to trust. Check that the rest of the work still appears in a usable order."
+        },
+        {
+          "title": "Take the plan away",
+          "body": "Print a filled schedule with one task left over. In the preview, find the day, the break and the unfinished job. A clean PDF that omits the job you still owe someone can be a poor record of the day. Put the three versions side by side if you are choosing between tools."
+        },
+        {
+          "title": "Check what a reload changes",
+          "body": "In a separate test we moved a budget review from 13:00 to 14:00. The printed plan showed 14:00. Reloading the page brought the task back at its automatic start of 13:00. If a manual adjustment matters, keep the printed version or save the PDF before you close the working page."
+        }
+      ]
+    },
+    {
+      "id": "app-or-calendar",
+      "title": "Should you use a time blocking app alongside a calendar?",
+      "body": "Keep one place authoritative for appointments involving other people. If your team already sends invitations through a shared calendar, begin there. Bring the relevant times into the day planner as fixed commitments. Check for travel, setup and cleanup around each invitation.\n\nUse the time blocking app for the parts of the day you control. For example, a planning call might occupy 14:00–14:30 in your calendar. You might need an hour in the morning to review a brief and 20 minutes afterward to write the decision. The invitation covers neither piece of work. Giving both explicit space is often the most useful change you can make.\n\nIf a colleague moves the call, update your working schedule too. A printed copy cannot reflect later edits. Mark the update time in the corner so you can tell which copy you used. For a walkthrough that starts from calendar events, see [planning with Google Calendar](/google-calendar-time-blocking/)."
     },
     {
       "id": "related",
-      "title": "Go deeper",
-      "body": "If you want the method behind the example, the guide to what time blocking is explains the ideas in the same plain terms. If you plan inside Google Calendar already, the calendar guide shows how blocks and events differ there. And if you would rather work on paper, the printable template prints a blank day sheet — same fixed-block idea, no browser needed."
+      "title": "Make a choice after one realistic trial",
+      "body": "Write down the one thing your current method gets wrong. Perhaps you say yes to too much work before lunch. Perhaps a shift changes and your paper schedule becomes hard to read. Perhaps the plan is fine at your desk and missing when you leave. Each points to a different decision about a time blocking app.\n\nTry the [day planner](/) with one day that actually gave you trouble. If you can explain what did not fit, change the most important block and leave with a readable plan, you have covered the basic job. If one of those checks fails, keep the example. It is a ready-made test for the next app you try.\n\nIf you already know which tool you want, [how to plan your day](/time-block-planner/) covers the decisions to make before entering the tasks. The [time blocking method](/time-blocking-method/) goes into estimation, interruptions and adjusting the plan as the day changes."
+    },
+    {
+      "id": "test-before-switching",
+      "title": "Keep a short record when you compare two apps",
+      "body": "Run the trial before you import a real week. Write down four observations for each time blocking app. Where did the recording start? Which work was left out? Could you spot the problem without adding the minutes yourself? How much did you have to enter a second time when the meeting changed?\n\nOne way to score the results is to give the most important observation a veto. A teacher using a classroom computer might need to take a printed schedule out of the room and leave no private tasks behind. A producer working across two studios might need the same plan on a phone. If the printout drops an unscheduled recording, the first person needs a separate note. If the phone shows an old meeting time, the second person needs an agreed place to check changes. Test the handoff that would cause the most trouble on a real day.\n\nKeep the trial names generic. A time blocking app does not need a client name or the contents of a lesson to demonstrate how it handles a scheduling conflict. Once you have compared the results, remove the test entries. Use the next quiet morning to try one real project in the tool you prefer. Give yourself time to change back before you commit to a busy day."
     }
   ],
   "faq": [
     {
-      "question": "Is this time blocking app really free?",
-      "answer": "Yes. Planning a day — tasks, estimates, fixed blocks, the schedule and printing — is free to use, with no account. The only paid thing on this site is optional syncing of your plans across your own devices, listed on the pricing page."
+      "question": "Is this a time blocking app I can try for free?",
+      "answer": "Yes. Open the planner in your browser to add tasks, schedule breaks and try the print actions without signing in."
     },
     {
-      "question": "Do I need to register or install anything?",
-      "answer": "No. The planner runs in your browser: open it, add tasks, get a schedule. There is no sign-up, no app store, and your plan stays on your own device."
+      "question": "Will it create events in my work calendar?",
+      "answer": "The day planning steps on this page produce a local schedule. Treat adding or synchronizing events with a separate calendar as a different action."
     },
     {
-      "question": "Does the free planner work offline?",
-      "answer": "Yes. Once the page has loaded, planning and printing work without a connection, and your data never leaves the device. Syncing between devices is the part that needs an account, and it is the paid extra."
+      "question": "What does unscheduled mean?",
+      "answer": "The task did not find a continuous opening of the requested length. Check the remaining gaps and decide whether the work can be divided."
     },
     {
-      "question": "How is this different from a calendar app?",
-      "answer": "A calendar holds events agreed with other people; it has no estimate for \"draft the proposal\" and will not tell you the day is full. A time blocking app takes estimates and places them into the free hours around your fixed commitments, and shows what did not fit."
+      "question": "Can I work on a phone?",
+      "answer": "The planner opens in a mobile browser. Use the start fields to check and change times when a drag is awkward."
     },
     {
-      "question": "Can I use it for a whole week or a team schedule?",
-      "answer": "This planner is deliberately a single-day tool. For week views, shared schedules and cross-device sync, a registered time blocking app is the better fit — this site does not pretend to offer those."
+      "question": "How should I compare a paid time blocking app with a free one?",
+      "answer": "Run the same schedule in both and test the one extra action you need, such as editing on a second device. Confirm the result before deciding whether the difference is worth paying for."
     }
   ]
 }

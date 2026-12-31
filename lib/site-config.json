@@ -247,7 +247,7 @@
       "description": "What is time blocking? Giving each task its own slot on your day, around fixed appointments. Definition, a worked example, and how to start free today.",
       "index": true,
       "navLabel": "What is time blocking",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-30",
       "canonical": "/what-is-time-blocking/"
     },
     {
@@ -258,7 +258,7 @@
       "description": "Plan a day of time blocks in Google Calendar: create events with start and end times, add buffers and switching time, then check the week against a planner.",
       "index": true,
       "navLabel": "Google Calendar",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-30",
       "canonical": "/google-calendar-time-blocking/"
     },
     {
@@ -291,7 +291,7 @@
       "description": "Plan a real day with a time block planner: a task inbox with estimates, fixed appointments, visible overflow and a weekly review that sharpens your estimates.",
       "index": true,
       "navLabel": "Time Block Planner Guide",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-30",
       "canonical": "/time-block-planner/"
     },
     {

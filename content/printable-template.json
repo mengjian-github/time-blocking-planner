@@ -2,7 +2,7 @@
   "title": "Free Printable Time Blocking Template — Print or PDF",
   "description": "Print a blank time blocking template or your filled-in day plan on paper or as a PDF. Nothing leaves your device. Free, no sign-up.",
   "h1": "Free Printable Time Blocking Template",
-  "heroText": "This page gives you a time blocking template already set up for printing: open it, lay out your day, and press print. You get a clean sheet on paper or a PDF copy, and nothing leaves your device. Need the full tool first? The [offline time blocking planner](/) is one click away. New to the method? Start with [what time blocking is](/what-is-time-blocking/).",
+  "heroText": "Need a blank sheet for a pen, or a copy of a day you’ve already planned? Use **Print my day** to open the planner. Choose your hours, then print the blank grid or fill the schedule first. This printable time blocking template uses the print dialog in your browser, so you can keep a PDF instead of using paper.",
   "ctas": [
     {
       "label": "Print my day",
@@ -13,76 +13,178 @@
   "sections": [
     {
       "id": "blank-sheet",
-      "title": "What the blank sheet contains",
-      "body": "Use the hour lines on your **blank time blocking template** to mark fixed appointments first. Beside each task, write the same priority you would choose in the planner: **High**, **Medium** or **Low**.\n\nFor example, block 10:00–10:30 for a meeting. Write “Prepare slides — High” at 9:00–9:45 and “Check notes — Medium” at 9:45–10:00. If filing receipts takes 20 minutes, mark it “Low” and move it to the next open 20-minute slot after the meeting."
+      "title": "What the blank page looks like",
+      "body": "The printable time blocking template has a narrow Time column, a wider What column and a line for notes. Set a start of 10:00 and an end of 15:00. On the blank sheet you’ll see ten half-hour rows starting at 10:00 and ending at 14:30. The last row covers the final half hour of the day. The right column starts empty, even if the planner already contains tasks.",
+      "items": [
+        {
+          "title": "Use the first line as a time check",
+          "body": "Write the date above the table if you are printing an undated blank. Put a small mark beside the first hour you can actually use. You can keep a stack of identical sheets for regular shifts, then date just the top copy each morning."
+        },
+        {
+          "title": "Put a line through commitments first",
+          "body": "If lunch runs from noon to 13:00, draw a bracket next to 12:00 and 12:30. Write Lunch once in the middle. For a 90-minute studio session at 10:00, bracket the first three rows. You should still have a free line at 11:30."
+        },
+        {
+          "title": "Give the bottom line a specific job",
+          "body": "Use Notes for one decision that needs an answer, one phone number you must find, or the first thing to move if an appointment runs late. A catch-all list in the margin can easily take over the page. Keeping a single prompt there makes it useful at the end of the day."
+        }
+      ]
     },
     {
-      "id": "formats",
-      "title": "Paper sizes and margins it prints on",
-      "body": "The template is drawn to fit a single portrait page, and your browser's print dialog decides the rest. On A4 and US Letter alike the hour lines span the full printable width inside the printer's default margins, so nothing is cut off at the edge. If your printer uses another local size, the dialog scales the sheet to it the same way. For a **time blocking template PDF** instead of paper, choose \"Save as PDF\" in the same dialog: the file keeps the A4-style proportions and prints identically later.",
+      "id": "paper-example",
+      "title": "A worked sheet for a short day",
+      "body": "Here is a compact transcription of a filled sheet. You can recreate it from a blank printable time blocking template using the hours above. The browser prints each scheduled task once on a filled plan. The blank grid uses half-hour lines, so the same task might take several lines on paper.",
       "table": {
-        "caption": "How the sheet maps onto common paper",
+        "caption": "The same five hours on two types of printout",
         "columns": [
-          "Paper",
-          "Orientation",
-          "What fits"
+          "Time",
+          "On the filled plan",
+          "On a blank sheet"
         ],
         "rows": [
           {
             "cells": [
-              "A4",
-              "Portrait",
-              "A full day, hour lines top to bottom"
+              "10:00–11:30",
+              "Draft proposal",
+              "Bracket 10:00, 10:30 and 11:00"
+            ]
+          },
+          {
+            "cells": [
+              "11:30–12:00",
+              "File receipts",
+              "Use the single 11:30 row"
+            ]
+          },
+          {
+            "cells": [
+              "12:00–13:00",
+              "Lunch (Break)",
+              "Reserve 12:00 and 12:30"
+            ]
+          },
+          {
+            "cells": [
+              "13:00–14:00",
+              "Leave this hour open",
+              "Keep two rows empty"
+            ]
+          },
+          {
+            "cells": [
+              "14:00–15:00",
+              "Review budget",
+              "Join the last two lines"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Check the missing row",
+          "body": "The software’s filled printout lists scheduled blocks. An opening between two tasks can appear simply as a jump in times. A gap from 13:00 to 14:00 is easy to miss if you are scanning only the task names. Mark the gap in pencil if you plan to use it for travel or a call."
+        },
+        {
+          "title": "Make one genuine trade-off",
+          "body": "Suppose a 75-minute contract review arrives before lunch. The one free hour cannot hold it. Put a short note at the bottom to carry it forward. On a filled plan, an unscheduled entry appears under Carry over with its estimate. That is different from an appointment that starts late."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Pick paper, orientation and a readable scale",
+      "body": "Start with portrait orientation for the printable time blocking template. In the print dialog, choose the paper actually in the tray. A preview for A4 can look fine on the screen while the bottom line lands on an extra page when a printer expects Letter. Check the page count again after selecting the destination.",
+      "table": {
+        "caption": "Set up a print preview",
+        "columns": [
+          "Destination",
+          "First setting to try",
+          "What to check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A4 paper",
+              "Portrait, A4",
+              "Last time and Notes line"
             ]
           },
           {
             "cells": [
               "US Letter",
-              "Portrait",
-              "The same day at Letter height"
+              "Portrait, Letter",
+              "Bottom margin and page count"
             ]
           },
           {
             "cells": [
-              "Save as PDF",
-              "Portrait",
-              "A copy for later, same proportions"
+              "PDF file",
+              "Your usual paper size",
+              "Time column and the longest task"
             ]
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "If the last line is on page two",
+          "body": "Check for headers and footers added by the browser. A date at the top and the full web address at the bottom can use space meant for writing. Turn those extras off if you have that option. Try the default margins again before reducing the scale."
+        },
+        {
+          "title": "If the words look too small",
+          "body": "Print a single test copy and write in one row. Try shortening the day on the printable time blocking template before making the type smaller. A separate morning and afternoon sheet can be easier to use than a long grid compressed onto one side."
+        },
+        {
+          "title": "If a name wraps onto three lines",
+          "body": "Replace a long project title with an action and a reference that makes sense to you. “Revise page 6” is short and specific. Put background notes in your project documents. Keep enough information on the sheet to distinguish two similar jobs without a trip back to your screen."
+        }
+      ]
     },
     {
       "id": "whole-week",
-      "title": "Printing a whole week on several sheets",
-      "body": "One sheet holds one day, so a week is several sheets — and that is deliberate: a day-at-a-time sheet stays readable, where a cramped week grid does not. Print five blank templates on Sunday evening and fill one in each morning by hand, or plan each day in the planner first and print the filled plan. Either way the sheet is the same size, so the week stacks neatly in a folder."
+      "title": "Make a paper week without losing the days",
+      "body": "Print the same blank layout several times if your hours repeat. For a changing schedule, prepare a separate printable time blocking template for each kind of day. A long Monday and a short Friday deserve different end times. Write the day and date in the same corner on every sheet before laying them out in order.",
+      "items": [
+        {
+          "title": "Example for a split week",
+          "body": "Try three copies with a 09:00–17:00 window for office days and two with a 10:00–15:00 window for days at home. At half-hour intervals the first layout has sixteen rows and the second has ten. That difference is a good reason to put a long report on an office day, provided meetings leave a real opening."
+        },
+        {
+          "title": "Check deadlines from right to left",
+          "body": "Write a Friday delivery on the Friday page, then find the last time another person can review the work on Thursday. Mark the draft on an earlier page. This catches a common paper-planning mistake, where every day looks possible by itself but the work appears in the wrong order."
+        },
+        {
+          "title": "Keep one copy clean",
+          "body": "If you reuse a schedule, save a blank PDF before you write on the first sheet. Make changes on the dated pages. When a new term or shift starts, replace the saved layout with one that matches the new hours. You can use the [weekly planning walkthrough](/time-block-planning/) to decide where the larger blocks belong."
+        }
+      ]
     },
     {
       "id": "export-tool",
-      "title": "Blank sheet or filled plan: which to print when",
-      "body": "Two print buttons cover both uses. Pick the one that matches how you plan.",
+      "title": "Choose between the blank grid and your filled plan",
+      "body": "Both print actions live in the [daily planner](/). A printable time blocking template works well when the content of the day is still open. The second action is useful after you have decided how long the work should take and in what order it fits.",
       "steps": [
         {
-          "title": "How a printed sheet is made",
-          "text": "Type each task with its estimate, press **Plan my day**, then drag any block where you want it."
+          "title": "Print a blank page",
+          "text": "Open **Hours & fixed blocks**, set Day starts and Day ends, then choose **Print blank template**. Read the first and last labels in the preview."
         },
         {
-          "title": "What comes out",
-          "text": "The printed sheet matches the timeline, including anything left under Unscheduled."
+          "title": "Print scheduled tasks",
+          "text": "Add a task with its duration. Check the timeline, then choose the day plan print action beside the blank option. Check that you can see your task name and both times."
         }
       ],
       "items": [
         {
-          "title": "**Print blank template**",
-          "body": "The empty day sheet with the hour lines already drawn, with no tasks added — for planning away from the screen."
+          "title": "Reproduce the filled example",
+          "body": "Use 10:00–15:00 with a fixed lunch from noon to 13:00. Enter Draft proposal for 90 minutes at High, Review budget for 60 at Medium and File receipts for 30 at Low. Move the review to 14:00 by editing its start and leaving the field. The timeline should now match the five-hour example."
         },
         {
-          "title": "**Print day plan / PDF**",
-          "body": "The plan you built in the tool, exactly as arranged."
+          "title": "Print while the adjustment is visible",
+          "body": "Reloading the planner can rebuild the automatic times from the saved tasks. In this example the review can return to 13:00 on reload. Check the final hour in the preview before you leave the page. If you prefer to keep revising on paper, save one filled copy and a second blank grid."
         }
       ],
       "paragraphs": [
-        "For the digital version of the same day, the guide to [time blocking in Google Calendar](/google-calendar-time-blocking/) shows how to turn each planned block into a calendar event with matching start and end times."
+        "If the preview shows this article, close the print dialog and return to the planner. Use its own print control to prepare the sheet. Printing the web page directly can include explanations and menus."
       ],
       "table": {
         "caption": "Choosing between the two sheets",
@@ -118,53 +220,110 @@
     },
     {
       "id": "no-internet",
-      "title": "Why the blank sheet works with no internet",
-      "body": "The sheet is drawn by the page that is already open in your browser, not fetched from a server when you press print. Nothing is uploaded either way: the sheet goes straight from your device to the print dialog or the PDF file.",
+      "title": "Take your printable time blocking template offline",
+      "body": "A saved PDF is handy when you have a printer at work and no connection on the train. On the device where you are planning, choose the browser’s PDF destination if available. Save the document somewhere you can find without opening a web page, then open the file itself to check it.",
       "items": [
-        "After your first visit the planner and its print output run entirely on your device, so you can open it before a flight and print a **printable time blocking template** or a filled plan with the Wi-Fi off.",
-        "If you would rather keep the whole day on screen, the same [time blocking online](/) planner is one click away."
+        "Check the destination. A browser can remember the last physical printer you used. Read the destination name before you press the final button. If you only want a file, select a PDF option first. On a phone, the equivalent option can be part of the print preview or the system share menu.",
+        "Keep the useful version. Give a saved printable time blocking template a filename that describes its hours. Use a date for a filled plan. Before sending one to someone else, open it and look for client names, private appointments or a carry-over line that was meant only for you. A blank grid makes a safer starting point for a group exercise."
+      ]
+    },
+    {
+      "id": "paper-changes",
+      "title": "Make a change without rewriting the sheet",
+      "body": "Leave the original start legible when you move something. A fine line through an old entry and a small arrow to a new row show both the decision and its cost. When two arrows would cross, number the task and write its number at the new time.",
+      "items": [
+        {
+          "title": "A meeting ends at 11:45",
+          "body": "Your printable time blocking template has a row for 11:30 and another for noon. Write 11:45 beside the second half of the first line. A 30-minute phone call will not fit before noon. Use the remaining 15 minutes for a shorter job or hold the line as an open buffer."
+        },
+        {
+          "title": "A task is taking twice as long",
+          "body": "Mark where you stopped. If you protected a class at 14:00, leave that start alone. Write the next small action under Notes and look for a later opening. On the next copy of the printable time blocking template, reserve the longer duration or divide the task at the point you just marked."
+        },
+        {
+          "title": "An appointment is cancelled",
+          "body": "Read the bottom of the page before you fill the new space. A job you already postponed may be a better use of the opening than a new request. Keep the gap if you need rest or time to get to the next place. An unused line can be a deliberate choice."
+        }
+      ]
+    },
+    {
+      "id": "desk-check",
+      "title": "Three ways to use one grid",
+      "body": "Choose the spacing to match the kind of decisions you need to make. You can adapt a printable time blocking template without drawing another calendar. Write a key on the back of the first copy so the marks mean the same thing when you pick it up again.",
+      "items": [
+        {
+          "title": "For a study session",
+          "body": "Use the 09:00 and 09:30 lines for one chapter. Next to 09:00, write a question you should be able to answer from memory. Use the second line for the page range. At 10:00, close the book and try the question. Give yourself a separate line to check the answer. That last line protects the part of the session that often gets squeezed out when reading runs long."
+        },
+        {
+          "title": "For a shift with several handoffs",
+          "body": "Mark the people or locations you must meet in the margin, using short codes if the sheet is visible to others. Put the next action in the writing column. When you hand a task over, mark the actual time beside the planned one. If it takes 12 minutes to move between locations, book that time before assigning yourself another job."
+        },
+        {
+          "title": "For an afternoon with children",
+          "body": "Draw a border around school pickup and the journey home. Put jobs you can stop at short notice in the lines just before the border. A bag that needs packing can be left half full for a few minutes. A live interview usually cannot pause in the same way. This distinction is often more useful than marking both tasks “important”."
+        }
+      ]
+    },
+    {
+      "id": "check-copy",
+      "title": "Check a saved file before you reuse it",
+      "body": "Open the downloaded document in a PDF viewer. On the ten-row printable time blocking template above, you should be able to see both 10:00 and 14:30 as well as the line for Notes. Look at the page thumbnails, too. A second page containing only a footer is easy to miss on a small screen.",
+      "items": [
+        {
+          "title": "Check a filled file separately",
+          "body": "For the short day example, look for Draft proposal, File receipts, Lunch and Review budget. Confirm that the review starts at 14:00 if you moved it. If you added Review contract, find its 75-minute estimate in Carry over. Missing all the names usually means you selected the blank version."
+        },
+        {
+          "title": "Run a print test at the size you use",
+          "body": "A document can look sharp when enlarged on a laptop and still be awkward to write on. Put a pen to the actual sheet and write your longest ordinary task name. If it fits but your handwriting touches the next line, use taller writing spaces by grouping two rows into an hour."
+        }
       ]
     },
     {
       "id": "plan-it-online",
-      "title": "Prefer to plan it online?",
-      "body": "The same blocks this sheet holds can be planned online instead, free and without sign-up, in the [daily time blocking planner](/). Add your tasks and fixed appointments, and the planner arranges the day on a timeline you can print from the same page."
+      "title": "When to return to the online version",
+      "body": "An eraser is enough for a couple of changes. If the page is covered with arrows by lunchtime, open the [time blocking planner](/) and set the start to the next usable hour. Bring in only the remaining tasks and the appointments still ahead. Compare the last meeting on the old sheet with the new timeline before you put the old one away."
     },
     {
       "id": "faq",
-      "title": "Printing questions",
-      "body": "Short answers to what people ask before they print."
+      "title": "Questions before you print",
+      "body": "If you are handing out a printable time blocking template, run through these checks on one copy before printing a stack."
     },
     {
       "id": "print-now",
-      "title": "Print your day",
-      "body": "Open the [planner](/#plan), add a task and press **Print day plan / PDF** to take today's sheet with you — or **Print blank template** for a clean sheet to fill in by hand. If you are not sure how to divide the day into blocks before you print, the guide to [planning your day with a time block planner](/time-block-planner/) walks through it step by step."
+      "title": "Choose your hours and make a test copy",
+      "body": "Open the [planner](/#plan) and print the first sheet for an ordinary day. Circle any line that was too cramped or any time you had to add by hand, then adjust the next copy."
     }
   ],
   "faq": [
     {
-      "question": "Is the printable template really free?",
-      "answer": "Yes. The planner and every sheet it prints are free to use, with no sign-up, no account and no limit on how many sheets you print."
+      "question": "Can I print a blank page after adding tasks?",
+      "answer": "Yes. Select the blank action in the planner. The sheet contains time labels and room to write. Use the filled-plan action if you want your task names."
     },
     {
-      "question": "Do I need an internet connection to print?",
-      "answer": "No, not after your first visit. The planner and its print output run entirely in your browser, so once the page has loaded you can plan and print with the network off."
+      "question": "Can I get a printable time blocking template with a morning start?",
+      "answer": "Set the start and end of the day before printing. A 07:00–11:00 window produces eight half-hour starts, from 07:00 through 10:30."
     },
     {
-      "question": "Can I type into the template before printing?",
-      "answer": "Yes. That is the filled-in plan: add your tasks and appointments in the tool, drag them into order on the timeline, and press Print day plan / PDF. The blank template is there for planning by hand."
+      "question": "Do I need an account to print?",
+      "answer": "You can make a day and open the print dialog without signing in. Your printer or device may have its own permission requirements."
     },
     {
-      "question": "How long can a task estimate be?",
-      "answer": "Between 5 and 480 minutes. Anything outside that range is refused with a message so a mistyped estimate never silently breaks the plan."
+      "question": "Will the planner print a full week on a single grid?",
+      "answer": "The planner prepares one day at a time. For a paper week, choose a daily layout and print the number of copies you need."
     },
     {
-      "question": "Does printing work on a phone or tablet?",
-      "answer": "The planner is built to work on mobile, and the print sheet comes out of your browser's own print dialog, which handles [AirPrint](https://support.apple.com/en-us/109349) and other mobile printing. For a consistent page, save a PDF and print from there."
+      "question": "Can I print a sheet from my phone?",
+      "answer": "Check the print preview on your device first. For an iPhone or iPad, see the [AirPrint](https://support.apple.com/en-us/109349) instructions for compatible printers and network setup. For other devices, check the print service in your browser or operating system."
     },
     {
-      "question": "Where does my plan go when I print it?",
-      "answer": "Nowhere. The sheet is drawn on your device and handed straight to your browser's print dialog; there is no upload and no stored copy online. The [privacy page](/privacy/) explains the same local-first approach."
+      "question": "How do I tell a filled sheet from a blank one?",
+      "answer": "The filled sheet shows a date and named entries with actual start and end times. The blank grid has regular time labels and an empty writing column."
+    },
+    {
+      "question": "Does a printed time have to start on the half hour?",
+      "answer": "No. Use the margin for exact times on paper. The filled plan uses the start and end of each scheduled task."
     }
   ],
   "schema": {
