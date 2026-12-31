@@ -769,9 +769,18 @@ async function route(request, env, ctx, { url, path, method }) {
     const plan = await activePlan(env, user?.id);
     const proof = plan?.source_order_id && await entitlementReceipt(env,"order",plan.source_order_id);
     if (!proof?.customer || !proof.subscription) {
-      // A browser navigation always lands on a page, never on raw JSON.
+      // A signed-out buyer's navigation goes through sign-in first, and sign-in
+      // returns straight to the portal, the way checkout does. A signed-in
+      // visitor without a subscription is never sent round the sign-in loop.
+      if (isNavGet && !user && signInReady(env)) {
+        const start = new URL("/api/auth/google/start", siteOrigin(env, request));
+        start.searchParams.set("returnTo", url.pathname);
+        return Response.redirect(start.toString(), 302);
+      }
+      // A browser navigation always lands on a page, never on raw JSON, and
+      // the page says why: no subscription on this account, or no sign-in.
       if (isNavGet) {
-        return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=signin`, 302);
+        return Response.redirect(`${siteOrigin(env, request)}/pricing/?portal=${user ? "nosub" : "signin"}`, 302);
       }
       return err(401, "auth_required");
     }

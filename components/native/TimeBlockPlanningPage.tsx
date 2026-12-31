@@ -2,6 +2,14 @@ import { Closing, Faq, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { rich, type CopyFaq, type CopySection } from "./sections";
 
+// The page's own last-modified date, shown where the visitor reads it.
+function UpdatedLine({ date }: { date?: string }) {
+  const label = date
+    ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : null;
+  return label ? <p className="ss-updated">Last updated <time dateTime={date}>{label}</time></p> : null;
+}
+
 // The week-level workflow guide: carrying unscheduled work over and running the
 // weekly planned-vs-actual review. Same family as /what-is-time-blocking/ and
 // /time-blocking-method/ — same header, footer, reading column and section
@@ -27,6 +35,7 @@ export default function TimeBlockPlanningPage({ content, config }: { content: an
             <p>{rich(content.heroText)}</p>
           </div>
         </section>
+        <UpdatedLine date={content.dateModified} />
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {(section.body ?? "")

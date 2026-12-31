@@ -1,5 +1,6 @@
 import { Closing, Section, Plans, PlanCard, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import PortalNotice from "@/components/native/PortalNotice";
 
 // Pricing: the plans side by side, the comparison table the copy carries,
 // the billing questions, and one way back to the free planner. Selling is on
@@ -147,6 +148,7 @@ export default function PricingPage({ content, config }: { content: any; config:
                 Change card, switch plan or cancel — signs you in with the same Google account.
               </span>
             </p>
+            <PortalNotice />
           </Section>
         ) : null}
         {faqSection && content.faq?.length ? (
