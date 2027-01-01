@@ -120,6 +120,19 @@
       ]
     },
     {
+      "id": "time-blocking-website",
+      "title": "What a time blocking website can do before you install anything",
+      "body": "An online time blocking website opens in the tab you already have and asks for nothing. Add a task, give it minutes and a priority, mark a meeting or a break, and the page lays out a timeline for today. There is no download and no account. The answers to the three questions people ask before they start are below.",
+      "items": [
+        { "title": "What works free and without an app", "body": "On the free planner you can build a day, move a block by hand, see anything that does not fit under **Unscheduled**, run the focus timer and print or save the finished day as a PDF. Nothing to install, no sign-up, and it keeps working offline after the page has loaded once." },
+        { "title": "Where the free planner stops", "body": "The free day lives in this browser on this device only. Opening the site on another phone or computer will not bring that day across by itself; the optional [sync option](/pricing/) is the paid route for a shared copy. The [free versus paid section](#free-versus-paid) shows the exact steps to test first." },
+        { "title": "Where your data is stored", "body": "Your task names, estimates and fixed blocks are saved in this browser's own storage, not uploaded to a server. Clearing site storage or using a private window can erase them, so print the day or save the PDF before you clear anything. The [privacy page](/privacy/) describes the same local-first approach." }
+      ],
+      "paragraphs": [
+        "Try it with one real task: open the [planner](#plan), set today's hours, add a 45-minute job and look at the end time before you promise anything. A 12-15 minute example you can copy is in the section above."
+      ]
+    },
+    {
       "id": "tool-support",
       "title": "How the time blocking planner handles awkward days",
       "body": "A day can have enough minutes in total and still lack a long enough opening. The fastest way to diagnose a surprising result is to look at the gaps between fixed events first, then at how you described the work.",
@@ -249,6 +262,10 @@
     {
       "question": "Can I save my plan as a PDF?",
       "answer": "Use the print action for the filled day. Choose a PDF destination if your browser offers one. Open the saved file and check the date, lunch and carry-over rows."
+    },
+    {
+      "question": "Do I need to install an app to use this time blocking website?",
+      "answer": "No. The planner runs in your browser with no download and no sign-up, and your day is stored on your device rather than on a server."
     }
   ],
   "schema": {
