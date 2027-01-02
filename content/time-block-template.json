@@ -96,6 +96,11 @@
       "body": "At 15:00 look for the largest surprise in the time block template. Say the gallery took an hour to build. The plan allowed 45 minutes. Write “60, slow upload” beside that row. In the next row note when you actually began testing. This distinguishes the job that ran late from the job that simply started late.\n\nIf the check still took 30 minutes, the two jobs ended at 14:00. The twenty minutes you had put aside are now five. You can send the link on time if the check passes. If a replacement takes ten minutes, work out where the extra five will come from. Moving the archive work is a choice you have already made easy.\n\nBefore changing your usual estimate, look at a second day with a similar number of images. An outage can turn one upload into an outlier. If the same delay appears for several galleries, build the extra time into the next time block template. Keep the reserve for surprises you have yet to see."
     },
     {
+      "id": "pdf-or-printable",
+      "title": "Save the time block template as a PDF or print it",
+      "body": "You do not need an app, an account or a plug-in to turn this time block template into a printable time blocking template. Any browser can do it in three steps.\n\n- Select the example day, the blank rows, or both, and copy them into a plain note or document.\n- Open the browser's print dialog and choose **Save as PDF** as the destination, or pick your printer for paper.\n- Set the paper size to A4 or Letter — whichever is actually in the tray — and keep the default margins so no row lands on a second page.\n\nCheck the preview before you save. The last time label and the notes column should sit on page one; if they do not, shorten the day rather than shrinking the type. Because a saved PDF keeps the layout, it makes a reusable printable time blocking template: print a fresh copy each morning and write the date at the top.\n\nFor a ready-made blank grid instead of copying this text, open the [printable time blocking template](/printable-template/) and print or save it from the planner — still no sign-up. If you plan in Google Calendar as well as on paper, the [Google Calendar time blocking guide](/google-calendar-time-blocking/) shows how to mirror the same blocks as calendar events. And when you would rather have the day fitted for you, the [free time blocking planner](/) does the scheduling in the browser before you print it."
+    },
+    {
       "id": "paper-or-planner",
       "title": "Use paper for custom rows and the planner for finding gaps",
       "body": "The text version is especially useful when the order of the tasks matters. You can keep a handoff note, show two possible pickup times or specify which file to open after lunch. A paper time block template can also travel to a workshop where you prefer to leave your phone in a bag.\n\nIf you want to check how much work fits, open the [day planner](/). Enter the working hours and the commitments that cannot move. Then add tasks with their durations and priorities. For travel that must stay next to an appointment, reserve the whole absence as one fixed interval. The planner has no way to infer the route to the print shop from a task name.\n\nCheck the result against your time block template before you use it. A task can fit in an early opening even when its materials will only be available later. Move that task or hold it back until the prerequisite is finished. On a day with many dependencies, keeping the sequence on paper and using the tool to check the available minutes is often the simplest combination."
@@ -113,6 +118,10 @@
     {
       "question": "Can I print a clean page without the explanations?",
       "answer": "Open the printable template and use the blank sheet option in the planner. Check the page preview before printing. Keep the [step-by-step section](#how-to-time-block-your-day) open on screen while you fill in your first copy."
+    },
+    {
+      "question": "Is there a time blocking template PDF I can download and print?",
+      "answer": "Yes. Print this page's template with your browser's Save as PDF destination for a copy you can reuse, or open the [printable template](/printable-template/) for a blank sheet straight from the planner — both are free and need no account."
     },
     {
       "question": "How should I handle work that crosses midnight?",
