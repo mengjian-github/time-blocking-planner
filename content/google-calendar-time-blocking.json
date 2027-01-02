@@ -74,6 +74,25 @@
       ]
     },
     {
+      "id": "generic-calendars",
+      "title": "Step-by-step: time blocking in Outlook, Apple Calendar, and on paper",
+      "body": "Whichever surface you use, the block shape stays the same: one row or event per task, a real start, a real end, and the fixed commitments drawn in first. Here is how to set that up in each place.\n\n**Outlook.** Switch to the day or week view of the calendar you actually use for work invitations. Create the fixed commitments first — lunch, meetings, school pickup — as ordinary appointments and mark them Busy. Then add one appointment per task, typing the exact start and end from your plan instead of accepting the default duration. Give each task event a result-shaped title such as \u201cDraft proposal \u2014 three paragraphs\u201d, and use a category colour for task blocks so they read differently from meetings. If colleagues share the calendar, set task blocks to Show as Free so a plan does not look like an unmovable meeting.\n\n**Apple Calendar.** Open the calendar you sync with your other devices, check its time zone, and create a separate calendar (for example \u201cFocus blocks\u201d) so task events can carry their own colour and be hidden at will. Add the fixed commitments first, then one event per task with both a start and an end time typed in full. Double-click an event to adjust its end when an estimate changes, and keep alerts off task blocks — a reminder that interrupts the block defeats the point of it.\n\n**Paper.** Draw the day's first and last time across the top or down the side of the page, then mark each fixed commitment as a line you cannot move. Write one task per remaining stretch with its start and end beside the name, largest or most deadline-bound first. Leave a deliberate gap before each fixed line, and keep a narrow column for what actually happened so the next day's estimates improve. The [time block template](/time-block-template/) gives you a ready-made row layout to copy, and the [time blocking method](/time-blocking-method/) explains how to choose, order and estimate the tasks before any of this copying begins.",
+      "items": [
+        {
+          "title": "Outlook: categories do the scanning",
+          "body": "One colour for task blocks, one for meetings. At a glance you can see whether the day holds any real work time at all."
+        },
+        {
+          "title": "Apple Calendar: one dedicated calendar",
+          "body": "Keeping task events on their own calendar lets you toggle them off for a clean meeting view without deleting the plan."
+        },
+        {
+          "title": "Paper: the fixed lines come first",
+          "body": "Draw every unmovable commitment before writing a single task. A plan built around the gaps is the whole idea of time blocking, on paper as anywhere else."
+        }
+      ]
+    },
+    {
       "id": "buffers-and-switching",
       "title": "Build buffers and switching time into the day",
       "body": "The easiest part of Google Calendar time blocking to lose is the margin between tasks. The three morning tasks touch each other. There are fifteen minutes between the review and lunch and thirty minutes after the afternoon messages. If a proposal usually needs five minutes of cleanup after the writing ends, decide whether cleanup belongs inside the estimate or needs extra time before you promise a reply at 10:45.\n\nSuppose the draft really takes fifty minutes including cleanup. Changing the estimate to fifty moves the earliest email start to 10:50. With the original two thirty-minute tasks following it, the last review can finish at 11:50. You have spent five minutes of the original margin. Check all three morning events before you accept another invitation. Merely dragging the proposal’s end across a neighboring event leaves two promises for the same five minutes.\n\nOne way to measure a transition is to note when you finish typing, then when you can actually begin the next task. Save the document, send the link, find the message thread and open the reference material. If you regularly spend eight minutes on that sequence, round the next estimate up to a useful interval. Give the extra time a purpose that you can remember when the calendar looks crowded.\n\nA gap can also have an owner. If the designer expects you to be available for questions between the review and lunch, reserve that quarter hour as a separate event. When you have no such commitment, leave the slot open and use it to absorb a late finish. On a shared calendar, choose how to represent that availability according to whether you could actually take a meeting.",
